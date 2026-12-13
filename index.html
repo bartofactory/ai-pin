@@ -88,7 +88,7 @@ a{color:var(--ac2)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
-svg.i{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -122,13 +122,13 @@ svg.i{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   <div class="kick"><svg class="i" width="14" height="14"><use href="#i-wifi"/></svg> Versione Semplice con Wi-Fi</div>
   <h1>Il tuo <span>AI pin</span></h1>
   <p class="sub">Un ciondolo tondo che registra sempre, tiene l'audio in memoria e lo manda da solo al tuo server via Wi-Fi quando sei a casa o in ufficio. Il telefono, via Bluetooth, gli dà l'ora e la posizione. Ha un display a colori con occhi e scritte, e vibra. Prezzi e consumi sono stime da controllare.</p>
-  <div class="stats"><div><b>38 mm</b><span>disco, 12 mm di spessore</span></div><div><b>2-3 gg</b><span>autonomia stimata</span></div><div><b>Wi-Fi 6 + BLE</b><span>nRF5340 + nRF7002</span></div></div>
+  <div class="stats"><div><b>38 mm</b><span>disco, 12 mm di spessore</span></div><div><b>2-3 gg</b><span>autonomia stimata</span></div><div><b>Wi-Fi+BT</b><span>nRF5340 + nRF7002</span></div></div>
 </header>
 
 <!-- ================= 3D ================= -->
 <section id="d3">
 <h2><span class="ic"><svg class="i"><use href="#i-cube"/></svg></span>Il ciondolo in 3D</h2>
-<div id="v3d"><div class="hint">trascina per ruotare · due dita per lo zoom</div><div class="err" id="err3d">Il 3D non si è caricato (serve la connessione per three.js). Ricarica la pagina.</div></div>
+<div id="v3d"><div class="hint">trascina per ruotare · due dita per lo zoom</div><div class="err" id="err3d">Il 3D non è partito: serve la connessione e un browser con WebGL. Ricarica la pagina.</div></div>
 <div class="btns"><button id="bx">Esplodi</button><button id="bs">Gira da solo</button></div>
 <div class="chips" id="chips"></div>
 <div id="pdesc">Disco da 38 mm, spesso circa 12 mm. Dall'alto: vetro bombato, display, la scheda con nRF5340, nRF7002 e antenna Wi-Fi, la batteria, il motorino e dietro i contatti di ricarica. Tocca un nome per vedere a cosa serve.</div>
@@ -737,13 +737,15 @@ function mkList(id,items,key){let st={};try{st=JSON.parse(localStorage.getItem(k
  l.querySelector("input").onchange=e=>{st[t]=e.target.checked;l.className=st[t]?"done":"";try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}};ck.append(l)})}
 mkList("chk",LIST,"aipin-chk-v2");mkList("chk2",LIST2,"aipin-chk2-v2");
 function tab(c){document.getElementById("tab-s").hidden=c;document.getElementById("tab-c").hidden=!c;document.getElementById("nl-s").hidden=c;document.getElementById("nl-c").hidden=!c;
- document.getElementById("ts").classList.toggle("on",!c);document.getElementById("tc").classList.toggle("on",c);history.replaceState(null,"",c?"#charm":location.pathname);scrollTo(0,0);dispatchEvent(new Event("resize"));showVisible()}
+ document.getElementById("ts").classList.toggle("on",!c);document.getElementById("tc").classList.toggle("on",c);if(!(c&&location.hash.startsWith("#c-")))history.replaceState(null,"",c?"#charm":location.pathname);scrollTo(0,0);dispatchEvent(new Event("resize"));showVisible()}
 document.getElementById("ts").onclick=()=>tab(false);document.getElementById("tc").onclick=()=>tab(true);
 // comparsa allo scroll
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
 function showVisible(){document.querySelectorAll(".reveal:not(.in)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")})}
-if(location.hash.startsWith("#charm")||location.hash.startsWith("#c-"))tab(true);
+const isC=()=>location.hash.startsWith("#charm")||location.hash.startsWith("#c-");
+if(isC()){const h=location.hash;tab(true);if(h.startsWith("#c-"))setTimeout(()=>document.querySelector(h)?.scrollIntoView(),50)}
+addEventListener("hashchange",()=>{const h=location.hash;if(isC()&&document.getElementById("tab-c").hidden){tab(true);h.startsWith("#c-")&&setTimeout(()=>document.querySelector(h)?.scrollIntoView(),50)}});
 // nav attiva
 const links=[...document.querySelectorAll("nav a")];
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id));const a=links.find(a=>a.classList.contains("on")&&a.offsetParent);a&&a.parentElement.scrollTo({left:a.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}})},{rootMargin:"-40% 0px -55% 0px"});
