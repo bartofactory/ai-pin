@@ -394,8 +394,8 @@ const BTN={a:-58,y0:10.5,y1:14};
  PARTS.forEach(p=>{if(!p.b)return;const b=p.b;
    const add=(z0,z1,y0,y1,c,st)=>rects.push({z0,z1,y0,y1,c,st});
    if(b.cyl&&b.cz==null)add(-b.cyl,b.cyl,b.y0,b.y1,p.col,p);else if(b.cyl)add(b.cz-b.cyl,b.cz+b.cyl,b.y0,b.y1,p.col,p);else add(b.z0,b.z1,b.y0,b.y1,p.col,p);
-   (b.sub||[]).forEach(q=>add(q.z0,q.z1,q.y0,q.y1,q.c||p.col,p));
-   if(b.lens)add(b.lens.z-b.lens.r,b.lens.z+b.lens.r,b.lens.y0,b.lens.y1,"#111827",p)});
+   (p.sub||[]).forEach(q=>add(q.z0,q.z1,q.y0,q.y1,q.c||p.col,p));
+   if(p.lens)add(p.lens.z-p.lens.r,p.lens.z+p.lens.r,p.lens.y0,p.lens.y1,"#52525b",p)});
  rects.forEach(r=>mk(L,"rect",Object.assign({x:X(r.z0),y:Y(r.y1),width:(r.z1-r.z0)*s,height:Math.max((r.y1-r.y0)*s,1),fill:r.c,opacity:.88,rx:1},stroke(r.st))));
  mk(L,"polyline",{points:FLAT.map(([z,y])=>`${X(z)},${Y(y)}`).join(" "),fill:"none",stroke:byK.flat.col,"stroke-width":2,"stroke-linejoin":"round"});
  // foro obiettivo
@@ -422,7 +422,7 @@ const BTN={a:-58,y0:10.5,y1:14};
  ["bat","mot","drv","sd","sense","xiao","cam","led"].forEach(k=>{const p=byK[k],b=p.b,dash=deep.includes(k)?{"stroke-dasharray":"3 2",stroke:p.col,"fill-opacity":.25}:{};
    if(b.cyl)mk(F,"circle",Object.assign({cx:FX(b.cx||0),cy:FZ(b.cz||0),r:b.cyl*f,fill:p.col,opacity:.85},dash));
    else mk(F,"rect",Object.assign({x:FX(b.x0),y:FZ(b.z0),width:(b.x1-b.x0)*f,height:(b.z1-b.z0)*f,fill:p.col,opacity:.8,rx:1.5},dash))});
- const u=byK.xiao.b.sub[1];mk(F,"rect",{x:FX(u.x0),y:FZ(u.z0),width:(u.x1-u.x0)*f,height:(u.z1-u.z0)*f,fill:"#9ca3af",rx:1.5});
+ const u=byK.xiao.sub[1];mk(F,"rect",{x:FX(u.x0),y:FZ(u.z0),width:(u.x1-u.x0)*f,height:(u.z1-u.z0)*f,fill:"#9ca3af",rx:1.5});
  mk(F,"circle",{cx:FX(0),cy:FZ(-27),r:2*f,fill:"#0a0c12",stroke:"#fff","stroke-width":.8});
  // antenna e tasto
  const ap=[];for(let a=ANT.a0;a<=ANT.a1;a+=4){const r=a*Math.PI/180;ap.push(`${FX(ANT.r*Math.cos(r))},${FZ(-ANT.r*Math.sin(r))}`)}
@@ -441,7 +441,7 @@ const BTN={a:-58,y0:10.5,y1:14};
  const tb=document.getElementById("tab");PARTS.forEach(p=>{const tr=document.createElement("tr");tr.innerHTML=`<td><b>${p.num}</b></td><td><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${p.col};margin-right:6px"></i>${p.n}</td><td>${p.dim}</td><td class="${p.src=="stima"?"s":"f"}">${p.src=="STEP"?"STEP":p.src=="datasheet"?"Datasheet":"Stima"}</td>`;tb.append(tr)});
  // spazio libero
  const inner=(Math.PI*T.Ri*T.Ri+2*T.eyeWi*(T.eyeTopi-Math.sqrt(T.Ri*T.Ri-T.eyeWi*T.eyeWi)))*(T.front-T.wall);
- let used=0;PARTS.forEach(p=>{const b=p.b;if(!b)return;used+=b.cyl?Math.PI*b.cyl*b.cyl*(b.y1-b.y0):(b.x1-b.x0)*(b.y1-b.y0)*(b.z1-b.z0);(b.sub||[]).forEach(q=>used+=(q.x1-q.x0)*(q.y1-q.y0)*(q.z1-q.z0))});
+ let used=0;PARTS.forEach(p=>{const b=p.b;if(!b)return;used+=b.cyl?Math.PI*b.cyl*b.cyl*(b.y1-b.y0):(b.x1-b.x0)*(b.y1-b.y0)*(b.z1-b.z0);(p.sub||[]).forEach(q=>used+=(q.x1-q.x0)*(q.y1-q.y0)*(q.z1-q.z0))});
  used+=40*9*.15+30*8*.2+6*3.5*3.5;
  document.getElementById("free").innerHTML=`Dentro ci sono circa <b>${(inner/1000).toFixed(1).replace(".",",")} cm³</b>; i pezzi (misurati come scatole) ne occupano <b>${(used/1000).toFixed(1).replace(".",",")}</b>. Resta libero circa il <b>${Math.round((1-used/inner)*100)}%</b>, soprattutto nei due spicchi a destra e a sinistra del XIAO (circa 12 mm di larghezza per 8 di altezza) e attorno alla batteria. Lì si può provare una batteria più grande dopo aver misurato il pacco vero; lo spessore no, quello lo decidono gli strati uno sopra l'altro.`;
 })();
@@ -490,22 +490,22 @@ const lc=grp("lcd",5),bl=byK.lcd.b;cyl3(lc,21.5,bl.y0,bl.y1-.5,M(0x0b0b0b));
 const fc=new THREE.Mesh(new THREE.CircleGeometry(16.4,72),new THREE.MeshBasicMaterial({map:tex,transparent:true}));fc.rotation.x=-Math.PI/2;fc.position.y=bl.y1-.49;lc.add(fc);
 cyl3(lc,21.5,bl.y1-.5,bl.y1,M(0xbfd7ff,{opacity:.2,roughness:0,depthWrite:false}));
 // 3 scheda display
-const rd=grp("rd",4);cyl3(rd,19.5,byK.rd.b.y0,byK.rd.b.y1,M(0x0b1f4d));byK.rd.b.sub.forEach(q=>box3(rd,q,M(0x111827)));
+const rd=grp("rd",4);cyl3(rd,19.5,byK.rd.b.y0,byK.rd.b.y1,M(0x0b1f4d));byK.rd.sub.forEach(q=>box3(rd,q,M(0x111827)));
 // 4 XIAO
-const xi=grp("xiao",3);box3(xi,byK.xiao.b,M(0x0f3d2e));byK.xiao.b.sub.forEach(q=>box3(xi,q,M(q.c||0x0f3d2e,{metalness:q.m||.1,roughness:.3})));
+const xi=grp("xiao",3);box3(xi,byK.xiao.b,M(0x0f3d2e));byK.xiao.sub.forEach(q=>box3(xi,q,M(q.c||0x0f3d2e,{metalness:q.m||.1,roughness:.3})));
 // file di pin tra XIAO e display
 [-7.62,7.62].forEach(x=>{for(let i=0;i<7;i++)cyl3(xi,.32,14.7,17.2,M(0xd4a017,{metalness:.9,roughness:.2}),x,-7.62+i*2.54,10);box3(xi,{x0:x-1.27,x1:x+1.27,y0:14.7,y1:17.2,z0:-8.9,z1:8.9},M(0x1f2937))});
 // 5 Sense (+ microfono)
-const se=grp("sense",2);box3(se,byK.sense.b,M(0x3b2a70));byK.sense.b.sub.forEach(q=>box3(se,q,M(q.c||0x3b2a70)));
+const se=grp("sense",2);box3(se,byK.sense.b,M(0x3b2a70));byK.sense.sub.forEach(q=>box3(se,q,M(q.c||0x3b2a70)));
 // 6 microSD
-const sd=grp("sd",1.6);box3(sd,byK.sd.b,M(0x1f2937));box3(sd,{x0:-6.86,x1:5.23,y0:6.2,y1:6.35,z0:9,z1:13.59},M(0xf97316));byK.sd.b.sub.forEach(q=>box3(sd,q,M(q.c,{metalness:.7,roughness:.3})));
+const sd=grp("sd",1.6);box3(sd,byK.sd.b,M(0x1f2937));box3(sd,{x0:-6.86,x1:5.23,y0:6.2,y1:6.35,z0:9,z1:13.59},M(0xf97316));byK.sd.sub.forEach(q=>box3(sd,q,M(q.c,{metalness:.7,roughness:.3})));
 // 7 fotocamera nell'occhio
-const cm=grp("cam",5);box3(cm,byK.cam.b,M(0x18181b));const ln=byK.cam.b.lens;cyl3(cm,ln.r,ln.y0,ln.y1-.3,M(0x0b0b0b),ln.x,ln.z,40);cyl3(cm,1.6,ln.y1-.3,ln.y1,M(0x3b82f6,{metalness:.6,roughness:.05}),ln.x,ln.z,32);
+const cm=grp("cam",5);box3(cm,byK.cam.b,M(0x18181b));const ln=byK.cam.lens;cyl3(cm,ln.r,ln.y0,ln.y1-.3,M(0x0b0b0b),ln.x,ln.z,40);cyl3(cm,1.6,ln.y1-.3,ln.y1,M(0x3b82f6,{metalness:.6,roughness:.05}),ln.x,ln.z,32);
 // 8 flat (segmenti nel piano x=-4.5..4.5)
 const fl=grp("flat",2.5);const fm=M(0xd97706,{side:THREE.DoubleSide});const F=FLAT;
 for(let i=0;i<F.length-1;i++){const[a,b]=[F[i],F[i+1]];const dz=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dz,dy);const m=new THREE.Mesh(new THREE.BoxGeometry(9,.15,len+.1),fm);m.position.set(0,(a[1]+b[1])/2,(a[0]+b[0])/2);m.rotation.x=-Math.atan2(dy,dz);fl.add(m)}
 // 9 antenna curva sulla parete destra
-const an=grp("ant",3);{const geo=new THREE.CylinderGeometry(ANT.r,ANT.r,ANT.y1-ANT.y0,64,1,true,(ANT.a0+90)*Math.PI/180,(ANT.a1-ANT.a0)*Math.PI/180);const m=new THREE.Mesh(geo,M(0xd4a017,{metalness:.5,side:THREE.DoubleSide}));m.position.y=(ANT.y0+ANT.y1)/2;an.add(m)}
+const an=grp("ant",3);{const geo=new THREE.CylinderGeometry(ANT.r,ANT.r,ANT.y1-ANT.y0,64,1,true,(ANT.a0+90)*Math.PI/180,(ANT.a1-ANT.a0)*Math.PI/180);const m=new THREE.Mesh(geo,M(0xd4a017,{metalness:.5,side:THREE.DoubleSide,opacity:.65}));m.position.y=(ANT.y0+ANT.y1)/2;an.add(m)}
 // 10 batteria
 const bt=grp("bat",0.6);box3(bt,byK.bat.b,M(0xc9cfd8,{metalness:.6,roughness:.3}));box3(bt,{x0:-15,x1:-10,y0:3,y1:5.4,z0:10,z1:12},M(0xf5b84b));
 // 11 motorino, 12 DRV
@@ -521,7 +521,7 @@ const btg=grp("btn",3);{const a=BTN.a*Math.PI/180,r=21.1;const m=new THREE.Mesh(
 const ug=grp("usb",0);{const m=new THREE.Mesh(new THREE.BoxGeometry(9.5,4,1.7),M(0x05060a));m.position.set(0,12.25,22.4);ug.add(m);const pl=new THREE.Mesh(new THREE.BoxGeometry(8.9,3.2,.3),M(0x9ca3af,{metalness:.8}));pl.position.set(0,12.25,21.1);ug.add(pl)}
 // etichette numerate
 const tags=new THREE.Group();root.add(tags);
-const TAGPOS={cassa:[-19,2,-14],lcd:[0,22.4,4],rd:[-14,18.6,-6],xiao:[0,15.5,-2],sense:[4,9.9,-5],sd:[-1,5.6,12],cam:[0,22.6,-27],flat:[0,5.2,-16],ant:[19,17.6,-11],bat:[8,0.8,4],mot:[0,1.1,15.6],drv:[0,0.9,-15],led:[7.8,22.2,-27],btn:[13,15.5,19.6],usb:[0,12.2,25]};
+const TAGPOS={cassa:[-23.8,9,8],lcd:[0,22.4,4],rd:[-14,18.6,-6],xiao:[0,15.5,-2],sense:[4,9.9,-5],sd:[-1,5.6,12],cam:[0,22.6,-27],flat:[0,5.2,-16],ant:[19,17.6,-11],bat:[8,0.8,4],mot:[0,1.1,15.6],drv:[0,0.9,-15],led:[7.8,22.2,-27],btn:[13,15.5,19.6],usb:[0,12.2,25]};
 function spr(t){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.fillStyle="#2a2550";g.beginPath();g.arc(32,32,28,0,Math.PI*2);g.fill();g.strokeStyle="#8b7cff";g.lineWidth=4;g.stroke();g.fillStyle="#fff";g.font="700 30px system-ui";g.textAlign="center";g.textBaseline="middle";g.fillText(t,32,34);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(3.6,3.6,1);s.renderOrder=10;return s}
 list.forEach(g=>{if(g===lipG)return;const k=g.userData.k,p=TAGPOS[k];if(!p)return;const s=spr(String(byK[k].num));s.position.set(...p);s.userData={k,lev:g.userData.lev,base:p[1]};tags.add(s)});
@@ -531,9 +531,9 @@ function lbl(t,px,py,pz){const c=document.createElement("canvas");c.width=320;c.
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(15,3.8,1);s.position.set(px,py,pz);s.renderOrder=9;dims.add(s)}
 const lm=new THREE.LineBasicMaterial({color:0x8b7cff,depthTest:false});
 const line=a=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(a.map(p=>new THREE.Vector3(...p))),lm);l.renderOrder=8;dims.add(l)};
-line([[-23,23,8],[23,23,8]]);lbl("Ø 46 mm",0,26,8);
-line([[27,0,-32.6],[27,0,23]]);lbl("56 mm",32,1,-5);
-line([[-27,0,23],[-27,T.lip,23]]);lbl("≈ 22 mm",-34,11,23);
+line([[-23,0,27],[23,0,27]]);line([[-23,0,25],[-23,0,29]]);line([[23,0,25],[23,0,29]]);lbl("Ø 46 mm",0,-3,31);
+line([[27,0,-32.6],[27,0,23]]);line([[25,0,-32.6],[29,0,-32.6]]);line([[25,0,23],[29,0,23]]);lbl("56 mm",29,-3,-5);
+line([[-26,0,18],[-26,T.lip,18]]);line([[-28,0,18],[-24,0,18]]);line([[-28,T.lip,18],[-24,T.lip,18]]);lbl("≈ 22 mm",-29,11,22);
 // stato
 let ex=0,exT=0,caseMode=0,showNum=true,showDims=false,sel=null,shutT=0,shutX=0;
 const ctr=new THREE.Vector3(0,10,-4);
@@ -544,11 +544,12 @@ function apply(){list.forEach(g=>{const k=g.userData.k;g.position.y=g.userData.l
   if(isCase){vis=caseMode<2;op=caseMode==0?1:.2}
   if(sel){if(k!==sel){op=isCase?(vis?.1:0):.07}}
   g.visible=vis;setOp(g,op)});
- tags.children.forEach(s=>{const k=s.userData.k;s.position.y=s.userData.base+s.userData.lev*ex*9+(k=="cassa"?0:0);s.visible=showNum&&(!sel||sel===k)&&!(k=="cassa"&&caseMode==2);
+ const OUT=["cassa","lcd","cam","led","btn","usb"];
+ tags.children.forEach(s=>{const k=s.userData.k;s.position.y=s.userData.base+s.userData.lev*ex*9;s.visible=showNum&&(!sel||sel===k)&&!(k=="cassa"&&caseMode==2)&&(sel||caseMode>0||ex>.05||OUT.includes(k));
   const base=TAGPOS[k];s.position.z=base[2]-((k=="cam"||k=="led")?ex*10:0)});
  dims.visible=showDims&&ex<.05&&!sel;shutX+=(shutT-shutX)*.2;shut.position.x=-4.9+shutX*4.9;ctr.y=10+ex*24}
 // vista e gesti
-let yaw=.55,pitch=.62,dist=150,auto=true,yawT=null,pitchT=null;const pts=new Map();let pd=0;const cvs=R.domElement;
+let yaw=.35,pitch=.8,dist=150,auto=true,yawT=null,pitchT=null;const pts=new Map();let pd=0;const cvs=R.domElement;
 cvs.addEventListener("pointerdown",e=>{cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);auto=false;yawT=pitchT=null;if(pts.size==2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 cvs.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
  if(pts.size==1){yaw-=(e.clientX-o[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-o[1])*.01))}
@@ -563,9 +564,9 @@ const setEx=v=>{exT=v/100;exr.value=v;exv.textContent=Math.round(v)+"%"};exr.oni
 const bC=document.getElementById("bC"),CM=["Cassa: piena","Cassa: trasparente","Cassa: nascosta"];
 const setCase=m=>{caseMode=m;bC.textContent=CM[m];bC.classList.toggle("on",m<2)};bC.onclick=()=>setCase((caseMode+1)%3);
 document.getElementById("bN").onclick=e=>{showNum=!showNum;e.target.classList.toggle("on",showNum)};
-document.getElementById("bQ").onclick=e=>{showDims=!showDims;e.target.classList.toggle("on",showDims)};
+document.getElementById("bQ").onclick=e=>{showDims=!showDims;e.target.classList.toggle("on",showDims);dist=showDims?205:150;if(showDims){setEx(0);sel=null;[...chips.children].forEach(c=>c.classList.remove("on"))}};
 document.getElementById("bS").onclick=e=>{shutT=shutT?0:1;e.target.classList.toggle("on",!!shutT);e.target.textContent=shutT?"Scopri obiettivo":"Copri obiettivo"};
-const VW={fuori:{yaw:.55,pitch:.62,c:0,ex:0},dentro:{yaw:.7,pitch:.75,c:2,ex:0},retro:{yaw:Math.PI+.5,pitch:-.55,c:1,ex:0},lato:{yaw:Math.PI/2,pitch:.08,c:1,ex:0}};
+const VW={fuori:{yaw:.35,pitch:.8,c:0,ex:0},dentro:{yaw:.9,pitch:.38,c:2,ex:55},retro:{yaw:Math.PI+.5,pitch:-.55,c:1,ex:0},lato:{yaw:Math.PI/2,pitch:.08,c:1,ex:0}};
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{const v=VW[b.dataset.v];document.querySelectorAll("#views button").forEach(x=>x.classList.toggle("on",x===b));auto=false;yawT=v.yaw;pitchT=v.pitch;setCase(v.c);setEx(v.ex);dist=150});
 const chips=document.getElementById("chips"),pdesc=document.getElementById("pdesc"),DEF=pdesc.textContent;
 PARTS.forEach(p=>{const b=document.createElement("button");b.innerHTML=`<b>${p.num}</b><i style="background:${p.col}"></i>`;b.append(p.n);
