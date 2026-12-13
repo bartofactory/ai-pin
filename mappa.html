@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>AI pin: dove comprare a Huaqiangbei</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--bg:#0a0c12;--bg2:#10131c;--card:#151925;--card2:#1a1f2e;--line:#262c3d;--tx:#eef1f7;--mu:#9ba4b8;--ac:#8b7cff;--ac2:#4fd1ff;--ok:#34d399;--wa:#f5b84b;--mt:#ef4444;--grad:linear-gradient(135deg,#8b7cff 0%,#4fd1ff 100%);--sh:0 10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.03) inset}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(79,209,255,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Inter,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+body.lock{overflow:hidden}
+nav{position:sticky;top:0;z-index:1200;background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:720px;margin:0 auto}
+.seg a{flex:1;text-align:center;font-size:14px;color:var(--mu);text-decoration:none;border-radius:10px;padding:9px 2px;font-weight:600}
+.seg a.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
+main{max-width:720px;margin:0 auto;padding:12px 14px 30px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2);margin-top:14px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 6px;letter-spacing:-.02em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:0 0 14px;font-size:15px}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:24px 4px 8px}
+.box{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+#map{height:420px;background:#0d1018}
+#svgmap{display:none;padding:6px}
+#svgmap svg{width:100%;height:auto;display:block}
+.mapbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mu)}
+.mapbar i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:5px;vertical-align:-1px}
+.leg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 2px 0;font-size:12px;color:var(--mu)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;vertical-align:1px}
+.t-f{background:rgba(52,211,153,.14);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+.t-g{background:rgba(245,184,75,.12);color:var(--wa);border:1px solid rgba(245,184,75,.35)}
+.t-d{background:rgba(155,164,184,.12);color:var(--mu);border:1px solid rgba(155,164,184,.3)}
+/* edifici */
+.bld{margin:10px 0;padding:14px 16px}
+.bld .hd{display:flex;gap:12px;align-items:center}
+.bld .num{width:34px;height:34px;border-radius:17px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0c12;background:var(--grad)}
+.bld .num.alt{background:#3a4157;color:var(--tx)}
+.bld h3{margin:0;font-size:18px;line-height:1.2}
+.bld h3 small{display:block;font-size:14px;color:var(--mu);font-weight:500}
+.bld .go{margin:10px 0 4px;font-size:14.5px}
+.bld .go b{color:var(--ac2)}
+.fl{margin:10px 0 0;border-top:1px solid var(--line)}
+.fl div{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.fl div:last-child{border-bottom:0}
+.fl .p{font-weight:800;color:var(--ac2);font-size:15px}
+.fl .chips{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:12.5px;padding:3px 8px;border-radius:9px;background:rgba(139,124,255,.16);border:1px solid rgba(139,124,255,.4);color:var(--tx);cursor:pointer}
+.links{display:flex;gap:8px;margin-top:12px}
+.links a{flex:1;text-align:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);text-decoration:none;font-weight:600;font-size:14px}
+.links a.pri{background:var(--grad);color:#0a0c12;border:0}
+/* tabella pezzi */
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:active{background:rgba(139,124,255,.08)}
+.row .n{width:28px;height:28px;border-radius:14px;flex:none;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mu);font-weight:700}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;font-size:15px;line-height:1.25}
+.row .nm small{color:var(--mu);font-size:13px}
+.row .wh{text-align:right;flex:none;font-size:13px;color:var(--mu);max-width:42%}
+.row .wh b{display:block;color:var(--tx);font-size:14px}
+.card{padding:12px 16px;font-size:14.5px}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:20px}
+.card li{margin:4px 0}
+.zh{background:var(--bg2);border:1px solid rgba(139,124,255,.45);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:24px;line-height:1.35}
+.zh small{display:block;font-size:12.5px;color:var(--mu);line-height:1.4}
+.phr .zh{font-size:21px;margin:8px 0}
+/* bottom sheet */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:1300}
+#ov.on{opacity:1;pointer-events:auto}
+#sh{position:fixed;left:0;right:0;bottom:0;z-index:1301;max-width:720px;margin:0 auto;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
+#sh.on{transform:none}
+#sh .grab{width:42px;height:5px;border-radius:3px;background:#3a4157;margin:4px auto 10px}
+#sh .x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-size:18px;line-height:1}
+#sh h3{font-size:20px;margin:6px 40px 4px 0;letter-spacing:-.01em}
+#sh .why{color:var(--mu);margin:0 0 10px;font-size:14.5px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14.5px}
+dt{color:var(--mu)}dd{margin:0}
+#sh .lk{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:14px;background:var(--grad);color:#0a0c12;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){#sh,#ov{transition:none}}
+.leaflet-container{font:inherit}
+.leaflet-popup-content{font-size:14px;line-height:1.4;margin:10px 12px}
+.pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:15px;font-weight:800;font-size:14px;color:#0a0c12;background:linear-gradient(135deg,#8b7cff,#4fd1ff);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pin.alt{background:#3a4157;color:#fff}
+.mx{display:flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 4px;border-radius:6px;font-weight:800;font-size:11px;color:#fff;background:var(--mt);border:1.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+footer{color:var(--mu);font-size:12.5px;text-align:center;padding:24px 10px}
+footer a{color:var(--mu)}
+</style>
+</head>
+<body>
+<nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a><a class="on" href="mappa.html">Mappa</a></div></nav>
+<main>
+<div class="kick">Huaqiangbei, Shenzhen</div>
+<h1>Dove comprare <span>ogni pezzo</span></h1>
+<p class="sub">Quasi tutto sta in un edificio solo: SEG Plaza (赛格广场), ai piani 1, 2 e 3. Le due schede Seeed conviene ordinarle su Taobao. Tocca un pezzo per il piano e la frase in cinese da mostrare al banco.</p>
+<div class="leg"><span class="tag t-f">fonte</span> da guide o mappe con più conferme <span class="tag t-g">guida 2026</span> una sola guida recente, da confermare <span class="tag t-d">deduzione</span> mia stima</div>
+
+<h2>La mappa</h2>
+<div class="box">
+  <div id="map"></div>
+  <div id="svgmap"></div>
+  <div class="mapbar"><span><i style="background:linear-gradient(135deg,#8b7cff,#4fd1ff)"></i>Edifici con i pezzi</span><span><i style="background:#ef4444"></i>Uscite metro</span><span>Posizioni da OpenStreetMap</span></div>
+</div>
+
+<h2>Come arrivare</h2>
+<div class="box card">
+  <p><b>Metro linea 1, fermata Huaqiang Road (华强路), uscita A.</b> Esci su Shennan Road all'angolo con Huaqiang North Road. SEG Plaza è a circa 150 m, la torre alta subito a destra (a est). Huaqiang Electronic World è sull'altro lato della strada.</p>
+  <p><b>Metro linee 2 e 7, fermata Huaqiangbei (华强北), uscita D1 o D2.</b> Esci sul lato est di Huaqiang North Road. Cammina verso sud per circa 120 m fino a SEG Plaza.</p>
+  <p>Le lettere delle uscite vengono da OpenStreetMap, ma le guide non sono d'accordo: segui i cartelli 赛格广场. Huaqiang North Road è pedonale: dall'uscita si va solo a piedi.</p>
+  <p>Orari: i banchi aprono tra le 9:30 e le 10:00 e chiudono verso le 18:00-18:30. Il momento migliore è tra le 11 e le 17. Molti banchi del Feiyang Times aprono solo alle 13.</p>
+</div>
+
+<h2>Gli edifici</h2>
+<div id="blds"></div>
+
+<h2>Pezzo per pezzo</h2>
+<div class="box" id="tab"></div>
+
+<h2>Frasi utili</h2>
+<div class="box card phr" id="phr"></div>
+
+<h2>Prima di pagare</h2>
+<div class="box card">
+  <ul>
+    <li>Porta con te la Sense e il Round Display (ordinati su Taobao): prima di comprare, prova la fotocamera, la batteria e il connettore direttamente sulla scheda.</li>
+    <li>Batteria: guarda bene la presa e la polarità (rosso = +) rispetto al connettore del Round Display. Se sono invertite, la scheda si brucia.</li>
+    <li>Ai banchi spesso c'è un minimo d'acquisto. Chiedi se ti vendono un pezzo solo: di solito sì, ma a un prezzo più alto.</li>
+    <li>Paghi con Alipay o WeChat Pay. Tieni un po' di contanti per i banchi più piccoli.</li>
+  </ul>
+</div>
+
+<footer>Fonti: OpenStreetMap (posizioni, uscite metro); Wikipedia "Huaqiang North station"; <a href="https://dev.to/miao_wang_7e31edc1240a088/hardware-founders-2026-field-guide-to-shenzhen-huaqiangbei-navigating-the-7-active-component-halls-39eg">guida 2026 su dev.to</a> e <a href="https://github.com/sanshui-123/shenzhen-huaqiangbei-field-guide">field guide su GitHub</a> (piani SEG, orari); <a href="https://www.travelchinaguide.com/cityguides/guangdong/shenzhen/huaqiangbei-electronics-market.htm">travelchinaguide</a>; <a href="https://www.kinghelm.com.cn/newDetail/19025">elenco dei 35 mercati (kinghelm)</a>; <a href="https://www.gochinatravel.org/en/shenzhen/huaqiangbei">gochinatravel</a>; articoli cinesi su SEG 1F (batterie e alimentatori). I piani dei banchi cambiano spesso: all'ingresso c'è la mappa dell'edificio.</footer>
+</main>
+
+<div id="ov"></div>
+<div id="sh" role="dialog" aria-modal="true"><div class="grab"></div><button class="x" aria-label="Chiudi">✕</button><div id="shc"></div></div>
+
+<script>
+// Edifici: coordinate WGS84 da OpenStreetMap
+const B=[
+{id:"seg",k:"1",n:"SEG Plaza",zh:"赛格广场 · 赛格电子市场",ll:[22.54406,114.08234],addr:"华强北路1002号",
+ go:"<b>Linea 1 Huaqiang Road, uscita A</b>: circa 150 m, 2 minuti. Oppure <b>linee 2/7 Huaqiangbei, uscita D1</b>: circa 120 m verso sud.",
+ hrs:"circa 10:00-18:30",
+ fl:[
+  {p:"1F",t:"Componenti: resistenze, connettori, interruttori, LED, cavi. Anche batterie e alimentatori.",tag:"f",pz:["btn","led","bat","ant","usb"]},
+  {p:"2F",t:"Schede di sviluppo (ESP32, STM32, RP2040), moduli, display OLED/TFT, strumenti.",tag:"g",pz:["drv","xiao","round"]},
+  {p:"3F",t:"Sensori, moduli fotocamera, micromotori, batterie LiPo.",tag:"g",pz:["cam","mot","bat"]},
+  {p:"4-10F",t:"Computer, portatili, memorie, periferiche. Le guide non sono d'accordo su quale piano: per la lista non serve.",tag:"d",pz:["sd"]}
+ ]},
+{id:"hew",k:"2",n:"Huaqiang Electronic World",zh:"华强电子世界 (深圳一店)",ll:[22.54424,114.08096],addr:"华强北路1015号",
+ go:"Di fronte a SEG, lato ovest della strada. <b>Linea 1 Huaqiang Road, uscita A</b>: circa 100 m.",
+ hrs:"circa 9:30-18:30",
+ fl:[
+  {p:"1-2F",t:"Componenti elettronici e chip: alternativa a SEG per i pezzi piccoli.",tag:"f",pz:["btn","led"]},
+  {p:"3-4F",t:"Computer, indossabili, prodotti finiti.",tag:"g",pz:[]}
+ ]},
+{id:"hqp",k:"3",n:"Huaqiang Plaza",zh:"华强广场 · 华强电子世界 (深圳二店)",ll:[22.54575,114.08108],addr:"华强广场 1-6楼",
+ go:"Lato ovest, circa 170 m a nord di Huaqiang Electronic World. <b>Linee 2/7 Huaqiangbei, uscita A</b>: circa 120 m.",
+ hrs:"circa 9:30-18:30",
+ fl:[
+  {p:"1F",t:"Componenti elettronici.",tag:"f",pz:["led"]},
+  {p:"6F",t:"Connettori, cavi, strumenti di misura: utile per l'antenna IPEX se al SEG non la trovi.",tag:"g",pz:["ant"]}
+ ]},
+{id:"fy",k:"4",n:"Feiyang Times",zh:"飞扬时代大厦",ll:[22.54204,114.08449],addr:"华强北 南端, 振华路 附近",alt:true,
+ go:"Piano B se al SEG non trovi la fotocamera con il flat lungo. A sud-est di SEG, circa 300 m a piedi. <b>Linea 7 Huaqiangnan, uscita B</b>: circa 300 m.",
+ hrs:"molti banchi aprono alle 13",
+ fl:[
+  {p:"",t:"Ricambi per telefoni: schermi, moduli fotocamera, flat, microsaldatura. Possono anche allungarti il flat o saldarlo.",tag:"g",pz:["cam"]}
+ ]}
+];
+// Uscite metro (OpenStreetMap)
+const M=[
+ {r:"A",s:"Huaqiang Road (华强路), linea 1",ll:[22.54341,114.08089]},
+ {r:"D1",s:"Huaqiangbei (华强北), linee 2 e 7",ll:[22.54511,114.08191]},
+ {r:"D2",s:"Huaqiangbei (华强北), linee 2 e 7",ll:[22.54536,114.08190]},
+ {r:"A",s:"Huaqiangbei (华强北), linee 2 e 7",ll:[22.54683,114.08062]},
+ {r:"B",s:"Huaqiangnan (华强南), linea 7",ll:[22.54107,114.08184]}
+];
+// Pezzi della lista
+const P=[
+{id:"xiao",n:"XIAO ESP32S3 Sense",q:2,b:"Taobao",f:"Seeed 矽递科技",tag:"f",alt:"Forse al SEG 2F, banchi schede (deduzione)",
+ why:"Non ho trovato negozi Seeed a Huaqiangbei. Al SEG puoi trovare dei cloni o niente. Ordinala sul negozio ufficiale Seeed su Taobao, con consegna in albergo.",
+ zh:"有 Seeed XIAO ESP32S3 Sense 吗？",it:"Avete la Seeed XIAO ESP32S3 Sense?"},
+{id:"round",n:"Round Display 1.28\"",q:2,b:"Taobao",f:"Seeed 矽递科技",tag:"f",alt:"Forse al SEG 2F (deduzione)",
+ why:"Lo stesso discorso del XIAO: è un pezzo Seeed. Ordinalo insieme alla Sense.",
+ zh:"有 XIAO 1.28寸 圆形触摸屏 扩展板 吗？",it:"Avete il display tondo touch da 1,28\" per XIAO?"},
+{id:"drv",n:"DRV2605L",q:2,b:"SEG",f:"2F",bid:"seg",tag:"d",alt:"Taobao",
+ why:"Moduli e schede stanno al 2F, secondo la guida 2026. Il DRV2605L è un modulo comune, ma non ho una fonte per un banco preciso.",
+ zh:"有 DRV2605L 振动马达驱动模块 吗？要最小的。",it:"Avete il modulo DRV2605L per il motorino? Il più piccolo."},
+{id:"mot",n:"Motorino 1027",q:4,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"SEG 1F, banchi componenti",
+ why:"Alla guida 2026 i micromotori stanno al 3F.",
+ zh:"1027 扁平振动马达 3V，带线，要4个。",it:"Motorino piatto 1027, 3 V, con fili, ne prendo 4."},
+{id:"bat",n:"Batteria LiPo 402030",q:3,b:"SEG",f:"1F o 3F",bid:"seg",tag:"f",alt:"Le fonti cinesi dicono 1F, la guida 2026 dice 3F",
+ why:"Porta il Round Display: la presa deve entrare (JST 1.25 o 2.0, è da verificare) e il rosso deve andare sul +.",
+ zh:"402030 聚合物锂电池 3.7V，带保护板，要 1.25 插头。可以对一下这个插座吗？",it:"Batteria LiPo 402030 3,7 V con protezione e presa 1.25. Posso provarla su questa presa?"},
+{id:"sd",n:"microSD 32 GB",q:2,b:"Negozio di marca",f:"qualsiasi",tag:"d",alt:"SEG piani alti (memorie)",
+ why:"Ai banchi ci sono molte schede false. Comprala da un negozio di marca (SanDisk, Samsung, Kingston) o da Taobao/JD ufficiali.",
+ zh:"要正品 32G TF 卡，闪迪或三星。",it:"Una microSD 32 GB originale, SanDisk o Samsung."},
+{id:"cam",n:"Fotocamera con flat 40 mm",q:2,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"Feiyang Times (dalle 13) per allungare il flat",
+ why:"I moduli fotocamera stanno al 3F, secondo la guida 2026. Porta la Sense e falla provare al banco: deve scattare una foto.",
+ zh:"OV2640 摄像头模组，24P 排线，长度 40mm。或者 24P 0.5间距 同向 延长排线 加转接板。",it:"Modulo fotocamera OV2640 con flat 24 pin da 40 mm. Oppure una prolunga 24 pin passo 0,5 con contatti dallo stesso lato e la schedina di giunzione."},
+{id:"ant",n:"Antenna FPC 2,4 GHz",q:2,b:"SEG",f:"1F",bid:"seg",tag:"d",alt:"Huaqiang Plaza 6F (connettori e cavi)",
+ why:"Al 1F ci sono connettori e cavi. Non ho una fonte per i banchi di antenne: chiedi al primo banco di connettori.",
+ zh:"2.4G FPC 内置天线，小尺寸，IPEX 一代接头，线长 5cm。",it:"Antenna FPC 2,4 GHz piccola, connettore IPEX 1, cavo 5 cm."},
+{id:"btn",n:"Tasto laterale",q:4,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
+ why:"Interruttori e passivi al 1F.",
+ zh:"侧按轻触开关，贴片，3x6mm 左右。",it:"Microswitch laterale SMD, circa 3x6 mm."},
+{id:"led",n:"LED rosso + resistenze 1 kΩ",q:1,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
+ why:"Componenti passivi al 1F. Ti venderanno una bustina, non un pezzo solo.",
+ zh:"0603 红色贴片 LED，还有 1K 电阻，各一小包。",it:"LED rossi SMD 0603 e resistenze da 1 kΩ, una bustina di ciascuno."},
+{id:"usb",n:"Cavo USB-C dati",q:2,b:"Ovunque",f:"SEG 1F",bid:"seg",tag:"d",alt:"",
+ why:"Deve passare i dati, non solo la ricarica.",
+ zh:"Type-C 数据线，要能传数据的。",it:"Cavo USB-C che trasmette i dati."}
+];
+const PH=[
+ ["请问，开发板和模块在几楼？","Scusi, a che piano ci sono le schede e i moduli?"],
+ ["电池在几楼？","A che piano ci sono le batterie?"],
+ ["可以只买一个吗？","Posso comprarne uno solo?"],
+ ["多少钱？","Quanto costa?"],
+ ["可以试一下吗？","Posso provarlo?"],
+ ["可以用支付宝吗？","Posso pagare con Alipay?"]
+];
+const TG={f:'<span class="tag t-f">fonte</span>',g:'<span class="tag t-g">guida 2026</span>',d:'<span class="tag t-d">deduzione</span>'};
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const amap=b=>"https://uri.amap.com/search?keyword="+encodeURIComponent(b.zh.split(" ")[0])+"&city=440300";
+const apple=b=>"https://maps.apple.com/?q="+encodeURIComponent(b.zh.split(" ")[0])+"&sll="+b.ll.join(",");
+
+// Edifici
+document.getElementById("blds").innerHTML=B.map(b=>`
+<div class="box bld" id="b-${b.id}">
+ <div class="hd"><div class="num${b.alt?" alt":""}">${b.k}</div><h3>${b.n}<small>${b.zh}</small></h3></div>
+ <div class="go">${b.go}</div>
+ <div style="font-size:13px;color:var(--mu)">Orari: ${b.hrs}${b.alt?" · piano B":""}</div>
+ <div class="fl">${b.fl.map(f=>`<div><span class="p">${f.p||"·"}</span><span>${f.t} ${TG[f.tag]}${f.pz.length?`<span class="chips">${f.pz.map(id=>`<span class="chip" data-p="${id}">${byId[id].n}</span>`).join("")}</span>`:""}</span></div>`).join("")}</div>
+ <div class="links"><a class="pri" href="${amap(b)}">Amap</a><a href="${apple(b)}">Apple Maps</a></div>
+</div>`).join("");
+
+// Tabella
+document.getElementById("tab").innerHTML=P.map((p,i)=>`
+<div class="row" data-p="${p.id}"><span class="n">${i+1}</span><span class="nm"><b>${p.n}</b><small>${p.q} pezzi · ${TG[p.tag]}</small></span><span class="wh"><b>${p.b}</b>${p.f}</span></div>`).join("");
+
+// Frasi
+document.getElementById("phr").innerHTML=PH.map(x=>`<div class="zh">${x[0]}<small>${x[1]}</small></div>`).join("");
+
+// Sheet
+const ov=document.getElementById("ov"),sh=document.getElementById("sh"),shc=document.getElementById("shc");
+function open(id){const p=byId[id];if(!p)return;const b=B.find(x=>x.id===p.bid);
+ shc.innerHTML=`<h3>${p.n}</h3><p class="why">${p.why}</p>
+ <div class="zh">${p.zh}<small>${p.it}</small></div>
+ <dl><dt>Dove</dt><dd><b>${p.b}</b>${p.f&&p.b!=="Taobao"?", "+p.f:" · "+p.f} ${TG[p.tag]}</dd>
+ ${p.alt?`<dt>Altrimenti</dt><dd>${p.alt}</dd>`:""}<dt>Quanti</dt><dd>${p.q}</dd></dl>
+ ${b?`<a class="lk" href="#b-${b.id}" data-close>Vai all'edificio: ${b.n}</a>`:""}`;
+ ov.classList.add("on");sh.classList.add("on");document.body.classList.add("lock");sh.scrollTop=0}
+function close(){ov.classList.remove("on");sh.classList.remove("on");document.body.classList.remove("lock")}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-p]");if(t){open(t.dataset.p);return}
+ if(e.target.closest("[data-close]")){close()}});
+ov.onclick=close;sh.querySelector(".x").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+// Mappa SVG di riserva (stesse coordinate, proiezione semplice)
+function svgMap(){
+ const x0=114.0790,x1=114.0870,y0=22.5470,y1=22.5405,W=360,H=W*((y0-y1)*111)/((x1-x0)*102.8);
+ const X=l=>((l-x0)/(x1-x0)*W).toFixed(1),Y=l=>((y0-l)/(y0-y1)*H).toFixed(1);
+ let s=`<svg viewBox="0 0 ${W} ${H.toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+ <rect width="${W}" height="${H}" fill="#0d1018"/>
+ <line x1="${X(114.08150)}" y1="0" x2="${X(114.08150)}" y2="${H}" stroke="#2b3246" stroke-width="12"/>
+ <text x="${+X(114.0815)+9}" y="16" fill="#9ba4b8" font-size="10">Huaqiang North Rd (pedonale)</text>
+ <line x1="0" y1="${Y(22.5431)}" x2="${W}" y2="${Y(22.5431)}" stroke="#2b3246" stroke-width="16"/>
+ <text x="6" y="${+Y(22.5431)+4}" fill="#9ba4b8" font-size="10">Shennan Road</text>`;
+ M.forEach(m=>{s+=`<rect x="${+X(m.ll[1])-11}" y="${+Y(m.ll[0])-8}" width="22" height="16" rx="4" fill="#ef4444" stroke="#fff"/><text x="${X(m.ll[1])}" y="${+Y(m.ll[0])+4}" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">${m.r}</text>`});
+ B.forEach(b=>{const cx=X(b.ll[1]),cy=Y(b.ll[0]);s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="${b.alt?"#3a4157":"#8b7cff"}" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${+cy+5}" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">${b.k}</text><text x="${+cx+17}" y="${+cy+4}" fill="#eef1f7" font-size="11">${b.n}</text>`});
+ s+=`<text x="${W-6}" y="${H-8}" fill="#9ba4b8" font-size="9" text-anchor="end">↑ nord · rosso = uscite metro</text></svg>`;
+ const el=document.getElementById("svgmap");el.innerHTML=s;el.style.display="block";document.getElementById("map").style.display="none";
+}
+function leaflet(){
+ if(!window.L){svgMap();return}
+ const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([22.5442,114.0825],17);
+ const tl=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+ let ok=false;tl.on("tileload",()=>ok=true);setTimeout(()=>{if(!ok){map.remove();svgMap()}},8000);
+ B.forEach(b=>L.marker(b.ll,{icon:L.divIcon({className:"",html:`<div class="pin${b.alt?" alt":""}">${b.k}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map)
+  .bindPopup(`<b>${b.k}. ${b.n}</b><br>${b.zh}<br><a href="#b-${b.id}">Piani e pezzi</a> · <a href="${amap(b)}">Amap</a>`));
+ M.forEach(m=>L.marker(m.ll,{icon:L.divIcon({className:"",html:`<div class="mx">${m.r}</div>`,iconSize:[24,20],iconAnchor:[12,10]})}).addTo(map).bindPopup(`Uscita ${m.r}<br>${m.s}`));
+ const g=L.latLngBounds(B.map(b=>b.ll).concat(M.map(m=>m.ll)));map.fitBounds(g,{padding:[24,24]});
+}
+const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.crossOrigin="";
+s.onload=leaflet;s.onerror=()=>{const s2=document.createElement("script");s2.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";const c2=document.createElement("link");c2.rel="stylesheet";c2.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c2);s2.onload=leaflet;s2.onerror=svgMap;document.head.appendChild(s2)};
+document.head.appendChild(s);
+</script>
+</body>
+</html>
