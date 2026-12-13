@@ -55,7 +55,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t td,table.t th
  <tr><td>Bluetooth col telefono, notifiche</td><td>Invio dei file al server via Wi-Fi</td></tr>
  <tr><td>Vibrazione DRV2605L</td><td>Gira solo con l'interruttore acceso</td></tr>
 </table>
-<p class="mu" style="font-size:13.5px;margin:10px 0 0">Seriale a 921600 baud: la scheda AMOLED manda comandi brevi (REC, FOTO, STOP), il XIAO risponde con righe di stato (PRONTO, CLIP nome). Quando l'interruttore è spento la scheda AMOLED mette il suo TX in ingresso, così non alimenta il XIAO attraverso il filo.</p>
+<p class="mu" style="font-size:13.5px;margin:10px 0 0">Seriale a 921600 baud, una riga per messaggio: il XIAO dice PRONTO e CLIP nome-del-file. I comandi dalla scheda AMOLED (REC, FOTO, STOP) sono il passo successivo: nello sketch di partenza il XIAO registra e basta. Quando l'interruttore è spento la scheda AMOLED mette il suo TX in ingresso, così non alimenta il XIAO attraverso il filo.</p>
 </div>
 
 <h2>Il firmware della scheda AMOLED</h2>
