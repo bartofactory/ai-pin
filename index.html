@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>AI pin: la guida</title>
+<style>
+:root{--bg:#0e1014;--card:#171a21;--line:#262b36;--tx:#e9ecf2;--mu:#9aa3b5;--ac:#7c9cff;--ok:#34d399;--wa:#f5b84b;--rd:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,16,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+.nl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.nl::-webkit-scrollbar{display:none}
+.nl[hidden]{display:none}
+.seg{display:flex;background:#1d2130;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;font:inherit;font-size:15px;color:var(--mu);background:none;border:0;border-radius:9px;padding:7px}
+.seg button.on{background:var(--ac);color:#0b0d12;font-weight:600}
+nav a{flex:none;color:var(--tx);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:#1d2130;border:1px solid var(--line)}
+nav a.on{background:var(--ac);color:#0b0d12;border-color:var(--ac);font-weight:600}
+main{max-width:720px;margin:0 auto;padding:12px}
+h1{font-size:26px;margin:14px 2px 4px}
+h2{font-size:21px;margin:30px 2px 10px}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mu);margin:0 2px 12px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px;margin:10px 0}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:20px}
+.card li{margin:3px 0}
+.mu{color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:4px;vertical-align:middle}
+.t1{background:#3a2a10;color:var(--wa)}.t2{background:#13304a;color:#7cc4ff}.t3{background:#123826;color:var(--ok)}.t4{background:#3a1717;color:var(--rd)}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:6px 0;font-size:14px}
+.row:first-of-type{border-top:0}
+.row b{font-weight:600}
+.k{color:var(--mu)}
+.prz{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.prz div{background:#11141a;border-radius:10px;padding:6px 8px;font-size:13px}
+.prz div b{display:block;font-size:15px}
+.verd{margin-top:8px;font-size:14px;padding:6px 10px;border-radius:10px;background:#102a1f;color:#a7f3d0}
+.verd.on{background:#13253f;color:#bfdbfe}
+code,pre{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:#0b0d12;border:1px solid var(--line);padding:1px 5px;border-radius:6px}
+pre{background:#0b0d12;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;margin:8px 0;white-space:pre}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:34px!important;margin:10px 0!important}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:12px;background:var(--ac);color:#0b0d12;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.warn{border-color:#5a4313;background:#1c170c}
+.warn h3{color:var(--wa)}
+#v3d{position:relative;height:min(78vw,420px);border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1e2433,#0b0d12);border:1px solid var(--line);touch-action:none}
+#v3d canvas{display:block;width:100%!important;height:100%!important}
+#v3d .hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mu);pointer-events:none}
+#v3d .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mu)}
+.btns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.btns button{flex:1;min-width:120px;font:inherit;font-size:15px;color:var(--tx);background:#1d2130;border:1px solid var(--line);border-radius:12px;padding:10px}
+.btns button.on{background:var(--ac);color:#0b0d12;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;color:var(--tx);background:#1d2130;border:1px solid var(--line);border-radius:99px;padding:5px 10px;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:5px;display:inline-block}
+.chips button.on{border-color:var(--tx);background:#2a3042}
+#pdesc{min-height:3em;font-size:14px;color:var(--mu);margin-top:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line);font-size:15px}
+.chk label:first-child{border-top:0}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.chk label.done span{text-decoration:line-through;color:var(--mu)}
+.zh{font-size:20px;line-height:1.35}
+.zh small{display:block;font-size:13px;color:var(--mu)}
+.diag{width:100%;height:auto;display:block;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+td,th{border-top:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:500}
+a{color:var(--ac)}
+footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="seg"><button id="ts" class="on">Semplice</button><button id="tc">Stile Meta Charm</button></div>
+  <div class="nl" id="nl-s"><a href="#idea">Idea</a><a href="#d3">3D</a><a href="#compra">Compra</a><a href="#spesa">Lista</a><a href="#hqb">Huaqiangbei</a><a href="#collega">Collega</a><a href="#firmware">Firmware</a><a href="#ota">OTA</a><a href="#milano">Milano</a></div>
+  <div class="nl" id="nl-c" hidden><a href="#c-cosa">Cos'è</a><a href="#c-confronto">Confronto</a><a href="#c-arch">Come</a><a href="#c-compra">Compra</a><a href="#c-lista">Lista</a><a href="#c-fw">Firmware</a></div>
+</nav>
+<main>
+
+<h1>AI pin: la guida</h1>
+<div id="tab-s">
+<p class="sub">Un ciondolo tondo che ascolta, tiene l'audio in memoria e lo passa al telefono via Bluetooth. Il telefono lo manda al tuo server, che trascrive e annota. Ha un display a colori con occhi e scritte, e vibra. Qui trovi cosa comprare a Shenzhen, come collegare i pezzi e come caricare il firmware. Tutti i prezzi sono stime da controllare sul posto.</p>
+
+<!-- ================= IDEA ================= -->
+<section id="idea">
+<h2>L'idea in 5 card</h2>
+
+<div class="card">
+  <h3>Un chip solo, solo Bluetooth</h3>
+  <p>Un <b>Nordic nRF5340</b> (o un chip simile) fa tutto: ascolta i microfoni, tiene solo i pezzi in cui qualcuno parla, li comprime in Opus, li salva in una flash e li passa al telefono via Bluetooth appena si riconnette. Sul pin non ci sono né Wi-Fi né ESP32: è così che dura giorni.</p>
+  <p class="mu">Stima: 3-4 giorni con 300 mAh registrando solo la voce, circa 2 giorni registrando sempre. Da misurare con il PPK2. Il Wi-Fi resta un'opzione per la versione 2.</p>
+</div>
+
+<div class="card">
+  <h3>Il viaggio dell'audio</h3>
+  <ol>
+    <li>2 microfoni TDK T5838: si svegliano da soli quando c'è suono.</li>
+    <li>nRF5340: il VAD tiene solo la voce, poi la comprime in Opus a 16 kbps (circa 7 MB all'ora).</li>
+    <li>Flash esterna da 8-16 MB: 1-2 ore di parlato, che bastano perché il telefono di solito è vicino.</li>
+    <li>Bluetooth: appena il telefono è collegato, il pin gli passa i pezzi e li cancella.</li>
+    <li>App sul telefono: aggiunge ora e posizione e manda tutto al tuo server, che trascrive, riconosce chi parla e annota. Al pin torna solo una riga di testo o una vibrazione.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>Il display</h3>
+  <p>AMOLED tondo da 1.2-1.32" in SPI, oppure un LCD tondo GC9A01 da 1.28" (240x240), più economico. Sullo sfondo nero l'AMOLED tiene i pixel spenti e consuma quasi zero: restano accesi solo gli occhi e le scritte. Si accende al tocco o a una notifica e si spegne dopo 5-10 secondi.</p>
+  <p class="mu">Lo pilota l'nRF5340 con LVGL, disegnando una fetta di schermo alla volta perché la RAM non basta per l'immagine intera. Le animazioni saranno semplici e fluide (occhi, icone, una riga di testo), non da smartwatch. Le schede ESP32-S3 con display tondo servono solo per provare la grafica.</p>
+</div>
+
+<div class="card">
+  <h3>Posizione: niente GPS sul pin</h3>
+  <p><b>Perché:</b> un GPS costa 8-15 euro in più, prende spazio e consuma 10-30 mA quando cerca i satelliti (stima). Il pin durerebbe molto meno, e il telefono che hai in tasca il GPS ce l'ha già.</p>
+  <p><b>Come si fa:</b> l'app sul telefono resta collegata al pin via Bluetooth. A ogni pezzo audio che arriva aggiunge ai metadati ora esatta (UTC + fuso), latitudine, longitudine e precisione. Se il telefono era lontano mentre il pin registrava, il pezzo arriva dopo con l'ora di registrazione scritta dal pin. In quel caso l'app usa la posizione più vicina a quell'ora tra quelle che ha salvato, oppure la lascia vuota.</p>
+  <p class="mu">Opzione futura: un modulo GNSS piccolo come Quectel L76K o u-blox MAX-M10 (circa 10x10 mm). Il MAX-M10 dichiara pochi mA in tracciamento a basso consumo, ma i numeri sono da verificare sul datasheet. Lo si accende un attimo ogni N minuti, solo se serve davvero senza telefono.</p>
+</div>
+
+<div class="card">
+  <h3>Privacy (serve anche per la legge)</h3>
+  <p>Registrare chi ti sta intorno in Italia ricade nel GDPR. Mettici un segnale visibile quando registra (LED o un'animazione), una pausa con un tocco e una cancellazione facile.</p>
+</div>
+</section>
+
+<!-- ================= 3D ================= -->
+<section id="d3">
+<h2>Il ciondolo in 3D</h2>
+<p class="sub">Ruotalo con un dito e allarga con due dita. Premi "Esplodi" per vedere gli strati, tocca un nome per evidenziare il pezzo.</p>
+<div id="v3d"><div class="hint">trascina per ruotare</div><div class="err" id="err3d">Il 3D non si è caricato (serve la connessione per three.js). Ricarica la pagina.</div></div>
+<div class="btns"><button id="bx">Esplodi</button><button id="bs">Gira da solo</button></div>
+<div class="chips" id="chips"></div>
+<div id="pdesc">Disco da 36 mm, spesso circa 11 mm. Dall'alto: vetro bombato, display, la scheda con l'nRF5340, la flash e l'antenna, la batteria, il motorino e dietro i contatti di ricarica.</div>
+</section>
+
+<!-- ================= COMPRA ================= -->
+<section id="compra">
+<h2>Cosa comprare, in ordine</h2>
+<p class="sub">Per ogni pezzo trovi il prezzo a Shenzhen e quanto costerebbe in Italia comprato online, spedito. Il cambio usato è circa 8 RMB per euro, da controllare. Dal 1/7/2026 la UE applica un dazio di 3 € a ogni articolo che arriva da fuori, più l'IVA al 22%.</p>
+
+<div class="card">
+  <span class="tag t1">Indispensabile 1</span>
+  <h3>Seeed XIAO nRF52840 Sense · 3 pezzi</h3>
+  <p>È la base del pin: scheda minuscola (21x18 mm) con chip Nordic, microfono digitale PDM, 2 MB di flash, Bluetooth e caricatore per la LiPo. Il firmware di Omi (DevKit 2) ci gira già sopra, quindi registri via Bluetooth dal primo giorno senza scrivere codice. Ne prendi tre perché una la rovini saldando.</p>
+  <div class="prz"><div>Shenzhen<b>100-130 RMB l'una</b>Taobao 矽递 (Seeed)</div><div>Online in Italia<b>circa 25 € l'una</b>15,90 $ + spedizione, IVA e dazio</div></div>
+  <div class="verd">Compralo qui: Seeed è di Shenzhen.</div>
+</div>
+
+<div class="card">
+  <span class="tag t1">Indispensabile 2</span>
+  <h3>Flash SPI NOR 16 MB (W25Q128) · 3 moduli</h3>
+  <p>È il buffer dell'audio: 16 MB tengono circa 2 ore di parlato in Opus. Si collega in SPI alla XIAO. Prendi i moduli già saldati su una schedina, più 5 chip sciolti in package SOIC-8 per la scheda finale.</p>
+  <div class="prz"><div>Shenzhen<b>5-15 RMB l'uno</b>SEG, Taobao</div><div>Online in Italia<b>3-6 € l'uno</b>AliExpress, più 3 € di dazio a articolo</div></div>
+  <div class="verd">Compralo qui.</div>
+</div>
+
+<div class="card">
+  <span class="tag t1">Indispensabile 3</span>
+  <h3>Display tondi da provare sul Nordic · 2 + 2</h3>
+  <p>Due LCD tondi GC9A01 da 1.28" (240x240, SPI), economici e con il driver già in Zephyr. Due AMOLED tondi 1.2-1.32" con interfaccia SPI e schedina adattatrice, per la versione bella. Gli AMOLED comprali solo se il venditore ti dà il datasheet e il codice di inizializzazione.</p>
+  <div class="prz"><div>Shenzhen<b>25-40 RMB il GC9A01<br>60-150 RMB l'AMOLED</b>SEG, Taobao</div><div>Online in Italia<b>8-12 € il GC9A01</b>l'AMOLED nudo si trova a fatica</div></div>
+  <div class="verd">Compralo qui.</div>
+</div>
+
+<div class="card">
+  <span class="tag t2">Importante 4</span>
+  <h3>Waveshare ESP32-S3-Touch-AMOLED-1.32 · 1-2 pezzi</h3>
+  <p>Solo per provare la grafica. È il display tondo da 466x466 già montato e funzionante: ci disegni gli occhi e le scritte in pochi minuti con gli esempi LVGL, poi porti sul Nordic quello che ti piace. Nel pin non ci va.</p>
+  <div class="prz"><div>Shenzhen<b>150-180 RMB l'una</b>Taobao 微雪电子 (Waveshare)</div><div>Online in Italia<b>circa 30-35 € l'una</b>22 $ + spedizione, IVA e dazio</div></div>
+  <div class="verd">Compralo qui. Ne basta una.</div>
+</div>
+
+<div class="card">
+  <span class="tag t2">Importante 5</span>
+  <h3>LiPo piatte con protezione · 2 per misura</h3>
+  <p>Misure 302530, 402030, 502030 e 602030, cioè circa 150, 200, 250 e 400 mAh. La misura finale la decide la cassa. Prendile con il circuito di protezione e i fili liberi o il connettore JST 1.0.</p>
+  <div class="prz"><div>Shenzhen<b>10-20 RMB l'una</b>SEG, Taobao</div><div>Online in Italia<b>6-10 € l'una</b>AliExpress, spedizione lenta</div></div>
+  <div class="verd">Comprale qui. In aereo vanno nel bagaglio a mano, con i fili isolati.</div>
+</div>
+
+<div class="card">
+  <span class="tag t2">Importante 6</span>
+  <h3>Vibrazione: motorini LRA 0825/0832 · 6 pezzi, DRV2605L · 3 moduli</h3>
+  <p>L'LRA è il motorino a moneta degli smartwatch: vibrazione secca e precisa. Il DRV2605L lo pilota con più di 100 effetti già pronti, via I2C.</p>
+  <div class="prz"><div>Shenzhen<b>2-5 RMB il motorino<br>10-20 RMB il modulo</b>SEG</div><div>Online in Italia<b>circa 15 € in tutto</b>AliExpress, più 3 € di dazio a articolo</div></div>
+  <div class="verd">Compralo qui: con 9 pezzi online paghi 27 € di dazio.</div>
+</div>
+
+<div class="card">
+  <span class="tag t2">Importante 7</span>
+  <h3>Microfoni PDM · 3-4 pezzi</h3>
+  <p>Meglio i breakout TDK T5838, che si svegliano da soli col suono. Vanno bene anche altri microfoni PDM: l'nRF li legge direttamente. Il secondo microfono serve per ridurre il rumore.</p>
+  <div class="prz"><div>Shenzhen<b>10-30 RMB il breakout</b>SEG, Taobao</div><div>Online in Italia<b>5-12 € l'uno</b>Mouser per il T5838</div></div>
+  <div class="verd">Compralo qui se lo trovi, se no Mouser dall'Italia.</div>
+</div>
+
+<div class="card">
+  <span class="tag t3">Utile</span>
+  <h3>Minuteria e meccanica</h3>
+  <ul>
+    <li>Moduli MAX17048 (misura la batteria) · 2</li>
+    <li>Cavetti JST SH 1.0, filo sottile (AWG 30) e connettori FPC</li>
+    <li>Connettori magnetici pogo a 2-4 pin per la ricarica · 3 coppie</li>
+    <li>Magneti N52 piccoli per la clip</li>
+    <li>Vetri tondi bombati da orologio, 30-35 mm, nei negozi di ricambi per orologi</li>
+    <li>Un registratore o ciondolo AI cinese da 100-300 RMB, da smontare per vedere cassa, batteria e antenna</li>
+  </ul>
+  <div class="prz"><div>Shenzhen<b>150-350 RMB in tutto</b>SEG, negozi di orologi</div><div>Online in Italia<b>il doppio, a causa del dazio</b>molti articoli piccoli</div></div>
+</div>
+
+<div class="card">
+  <span class="tag t3">Se non li hai</span>
+  <h3>Attrezzi</h3>
+  <ul>
+    <li>Saldatore a punta fine USB-C (Pinecil o simile), stagno sottile da 0,5 mm, flussante</li>
+    <li>Pinzette, tester (multimetro), lente o una loupe</li>
+    <li>2 cavi USB-C che trasmettono dati, non solo ricarica</li>
+  </ul>
+  <div class="prz"><div>Shenzhen<b>300-500 RMB</b>SEG, piani alti</div><div>Online in Italia<b>simile</b>Amazon, consegna in un giorno</div></div>
+  <div class="verd on">Indifferente: se non entrano in valigia, comprali a Milano.</div>
+</div>
+
+<div class="card">
+  <span class="tag t4">Online dall'Italia</span>
+  <h3>PPK2, nRF5340 DK, chip nudi e PCB</h3>
+  <ul>
+    <li><b>Nordic PPK2</b>: misura i consumi da 200 nA a 1 A. Costa circa 96 € IVA inclusa su DigiKey, contro i 650-750 RMB di Taobao: stesso prezzo, ma online è originale e garantito.</li>
+    <li><b>nRF5340 DK</b>: scheda di sviluppo con il programmatore J-Link a bordo, che serve per il chip della versione finale e per caricare il firmware sulla tua scheda. Circa 50-60 € su DigiKey o Mouser (stima).</li>
+    <li><b>Chip nudi</b> (nRF5340 o modulo, nPM1300, T5838, flash) e <b>PCB</b>: li monta JLCPCB sulla tua scheda, ordinata dall'Italia.</li>
+    <li>Da evitare ovunque: moduli senza documentazione e batterie senza marca né protezione.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Totale e verdetto</h3>
+  <table>
+    <tr><th></th><th>Shenzhen</th><th>Online in Italia</th></tr>
+    <tr><td>Schede (3 XIAO, 1-2 Waveshare 1.32)</td><td>450-750 RMB<br>circa 55-95 €</td><td>circa 105-145 €</td></tr>
+    <tr><td>Flash, display, batterie, motori, microfoni, minuteria</td><td>500-900 RMB<br>circa 60-110 €</td><td>circa 130-200 €, con il dazio a articolo</td></tr>
+    <tr><td>PPK2 e nRF5340 DK</td><td>non qui</td><td>circa 150 €</td></tr>
+  </table>
+  <p><b>Conviene andare:</b> con circa 1.000-1.600 RMB (125-200 €) porti a casa tutto tranne il PPK2 e il DK, risparmiando il 30-40%. I pezzi li tocchi e li hai subito.</p>
+</div>
+
+<div class="card">
+  <h3>In alternativa: Seeed reSpeaker Clip</h3>
+  <p>Un clip da 3,5 cm già fatto: nRF5340 + Wi-Fi 6, due microfoni, vibrazione, 2 GB di memoria, 14-18 ore dichiarate, firmware aperto. Il display però è un OLED da 0,5" in bianco e nero. Costa 75,90 $ e Seeed lo spedisce da fine dicembre: chiedi al negozio Seeed se ce l'hanno già in città. È un ottimo banco di prova per l'audio.</p>
+</div>
+</section>
+
+<!-- ================= LISTA ================= -->
+<section id="spesa">
+<h2>Lista da spuntare</h2>
+<p class="sub">Si salva su questo telefono: spunta mentre compri.</p>
+<div class="card chk" id="chk"></div>
+</section>
+
+<!-- ================= HUAQIANGBEI ================= -->
+<section id="hqb">
+<h2>Domani a Huaqiangbei</h2>
+
+<div class="card">
+  <h3>Prima di uscire</h3>
+  <ol class="steps">
+    <li>Ordina stasera su Taobao le schede Waveshare e Seeed dai negozi ufficiali (微雪电子, 矽递科技), con consegna all'hotel: l'indirizzo scrivilo in cinese. Così non le cerchi al mercato e sono originali.</li>
+    <li>Pagamenti: Alipay e WeChat Pay accettano la carta straniera. Tieni anche 500-1.000 RMB in contanti per i banchi piccoli.</li>
+    <li>Porta questa pagina, il tester, una LiPo di prova e un cavo USB-C dati.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>Dove</h3>
+  <p><b>SEG Electronics Market</b> (赛格电子市场), Huaqiang North, metro Huaqiang Road (华强路) linea 1 oppure Huaqiang North (华强北) linee 2 e 7. Componenti ai piani bassi, attrezzi e moduli più su. Apre la mattina e chiude verso le 18 (da verificare).</p>
+  <p><a href="https://maps.google.com/?q=SEG+Electronics+Market+Shenzhen">Apri in Google Maps</a> · <a href="https://uri.amap.com/search?keyword=%E8%B5%9B%E6%A0%BC%E7%94%B5%E5%AD%90%E5%B8%82%E5%9C%BA">Apri in Amap</a></p>
+</div>
+
+<div class="card">
+  <h3>Cosa controllare prima di pagare</h3>
+  <ul>
+    <li>Batterie: col tester tra 3,7 e 4,2 V. Controlla il tipo di connettore e la polarità (rosso = +), e che abbiano la protezione.</li>
+    <li>Display nudi: datasheet e codice di inizializzazione, mandati su WeChat prima di pagare.</li>
+    <li>Moduli: chiedi di provarli acceso al banco.</li>
+    <li>Prezzo: chiedilo in 2-3 banchi, per 1 pezzo e per 10.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Frasi da mostrare</h3>
+  <p class="zh">有这个吗？<small>Avete questo? (e mostri la foto o il codice)</small></p>
+  <p class="zh">一个多少钱？十个呢？<small>Quanto costa uno? E dieci?</small></p>
+  <p class="zh">有规格书和初始化代码吗？<small>Avete il datasheet e il codice di inizializzazione?</small></p>
+  <p class="zh">电池带保护板吗？<small>La batteria ha la scheda di protezione?</small></p>
+  <p class="zh">可以测试一下吗？<small>Posso provarlo?</small></p>
+  <p class="zh">可以用支付宝/微信吗？<small>Posso pagare con Alipay o WeChat?</small></p>
+</div>
+</section>
+
+<!-- ================= COLLEGA ================= -->
+<section id="collega">
+<h2>Come si collegano i pezzi</h2>
+
+<div class="card">
+  <h3>Fase 1 · niente saldature</h3>
+  <p>XIAO nRF52840 Sense con il firmware Omi: la colleghi al Mac con l'USB-C, carichi il firmware (vedi Firmware) e l'app Omi sul telefono riceve già l'audio via Bluetooth. Il microfono è già sulla scheda.</p>
+  <p>Waveshare 1.32, solo per la grafica: la colleghi all'USB-C e carichi gli esempi LVGL per disegnare occhi e scritte.</p>
+</div>
+
+<div class="card">
+  <h3>Fase 2 · XIAO nRF52840 Sense + vibrazione</h3>
+  <svg class="diag" viewBox="0 0 360 210" font-family="system-ui" font-size="11">
+    <rect x="10" y="40" width="120" height="130" rx="10" fill="#1d2130" stroke="#7c9cff"/>
+    <text x="70" y="60" fill="#e9ecf2" text-anchor="middle" font-weight="600">XIAO nRF52840</text>
+    <text x="70" y="74" fill="#9aa3b5" text-anchor="middle">Sense</text>
+    <text x="20" y="98" fill="#e9ecf2">3V3</text><text x="20" y="116" fill="#e9ecf2">GND</text>
+    <text x="20" y="134" fill="#e9ecf2">D4 SDA</text><text x="20" y="152" fill="#e9ecf2">D5 SCL</text>
+    <text x="70" y="186" fill="#9aa3b5" text-anchor="middle">sotto: BAT+ BAT-</text>
+    <rect x="200" y="70" width="90" height="100" rx="10" fill="#1d2130" stroke="#f5b84b"/>
+    <text x="245" y="90" fill="#e9ecf2" text-anchor="middle" font-weight="600">DRV2605L</text>
+    <text x="210" y="112" fill="#e9ecf2">VIN</text><text x="210" y="128" fill="#e9ecf2">GND</text>
+    <text x="210" y="144" fill="#e9ecf2">SDA</text><text x="210" y="160" fill="#e9ecf2">SCL</text>
+    <path d="M60 94 C140 94 150 108 205 108" stroke="#f87171" fill="none" stroke-width="2"/>
+    <path d="M60 112 C140 112 150 124 205 124" stroke="#9aa3b5" fill="none" stroke-width="2"/>
+    <path d="M70 130 C140 130 150 140 205 140" stroke="#34d399" fill="none" stroke-width="2"/>
+    <path d="M70 148 C140 148 150 156 205 156" stroke="#7cc4ff" fill="none" stroke-width="2"/>
+    <circle cx="330" cy="120" r="18" fill="#2a3042" stroke="#f5b84b"/><text x="330" y="124" fill="#e9ecf2" text-anchor="middle">LRA</text>
+    <path d="M290 112 L312 112 M290 128 L312 128" stroke="#f5b84b" stroke-width="2"/>
+    <text x="300" y="104" fill="#9aa3b5">OUT+ OUT-</text>
+    <rect x="10" y="4" width="120" height="26" rx="6" fill="#1c170c" stroke="#5a4313"/>
+    <text x="70" y="21" fill="#f5b84b" text-anchor="middle">LiPo → BAT+ / BAT-</text>
+  </svg>
+  <ul>
+    <li>La LiPo va saldata sulle piazzole BAT+ e BAT- sotto la scheda. Si ricarica dall'USB-C, piano (50-100 mA).</li>
+    <li>Il DRV2605L va su I2C: 3V3, GND, SDA su D4, SCL su D5. Il motorino LRA va su OUT+ e OUT-.</li>
+    <li>Il microfono PDM è già sulla scheda.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Fase 3 · flash e display sulla stessa XIAO</h3>
+  <table>
+    <tr><th>Pin XIAO</th><th>Flash W25Q128</th><th>Display tondo SPI</th></tr>
+    <tr><td>3V3 / GND</td><td>VCC / GND</td><td>VCC / GND</td></tr>
+    <tr><td>D8 (SCK)</td><td>CLK</td><td>SCL / SCK</td></tr>
+    <tr><td>D10 (MOSI)</td><td>DI</td><td>SDA / MOSI</td></tr>
+    <tr><td>D9 (MISO)</td><td>DO</td><td>non serve</td></tr>
+    <tr><td>D1</td><td>CS</td><td></td></tr>
+    <tr><td>D2</td><td></td><td>CS</td></tr>
+    <tr><td>D3</td><td></td><td>DC</td></tr>
+    <tr><td>D0</td><td></td><td>RST</td></tr>
+    <tr><td>D6</td><td></td><td>BL (retroilluminazione, solo LCD)</td></tr>
+  </table>
+  <ul>
+    <li>Flash e display condividono lo stesso bus SPI. Ognuno ha il suo pin CS, che dice all'nRF con chi sta parlando.</li>
+    <li>Il DRV2605L resta su D4 e D5, come nella fase 2. Il secondo microfono PDM va sui pin liberi: lo si decide quando si scrive il firmware.</li>
+    <li>Sulla scheda finale tutto questo diventa un circuito unico. I pin restano gli stessi, così il firmware non va riscritto.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Saldare senza danni</h3>
+  <ul>
+    <li>Punta fine a 330-350 °C, un po' di flussante, 2-3 secondi per punto.</li>
+    <li>Le LiPo non si scaldano mai sul corpo: saldi solo i fili, e un filo alla volta per non creare un cortocircuito.</li>
+    <li>Prima di dare corrente, col tester controlla che 3V3 e GND non siano in corto.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Misurare i consumi con il PPK2</h3>
+  <ol class="steps">
+    <li>Installa nRF Connect for Desktop sul Mac e, dentro, l'app Power Profiler. Collega il PPK2 con un cavo micro-USB.</li>
+    <li>Modalità Source meter: il PPK2 fa da batteria. Imposta 3,7 V e collega VOUT al BAT+ della scheda e GND al BAT-, senza la LiPo.</li>
+    <li>Scollega l'USB della scheda: se è collegato, la alimenta lui e la misura è sbagliata.</li>
+    <li>Registra 10 minuti in ogni stato: silenzio, voce, passaggio dei file al telefono via Bluetooth, display acceso. La media in mA ti dà l'autonomia: mAh della batteria diviso mA medi.</li>
+  </ol>
+</div>
+</section>
+
+<!-- ================= FIRMWARE ================= -->
+<section id="firmware">
+<h2>Caricare il firmware dal Mac</h2>
+<p class="sub">Si fa tutto dal Mac, anche di sera in hotel: non servono driver e basta un cavo USB-C dati.</p>
+
+<div class="card">
+  <h3>1 · XIAO nRF52840 con il firmware Omi (trascina e rilascia)</h3>
+  <ol class="steps">
+    <li>Scarica da <a href="https://github.com/BasedHardware/omi/releases">GitHub, release di Omi</a> il firmware DevKit 2 (<code>.uf2</code>) e, la prima volta, <code>bootloader0.9.0.uf2</code>.</li>
+    <li>Collega la XIAO e premi due volte veloce il tastino RST: compare il disco <b>XIAO-SENSE</b>.</li>
+    <li>Solo la prima volta: trascina il bootloader sul disco. Si scollega da solo; ripremi due volte RST.</li>
+    <li>Trascina il firmware <code>.uf2</code>. Se il Mac dice "trasferimento incompleto" è normale: dopo circa 30 secondi la scheda riparte.</li>
+    <li>Apri l'app Omi sul telefono e collegala: l'audio arriva via Bluetooth.</li>
+  </ol>
+  <p class="mu">Guida ufficiale: <a href="https://docs.omi.me/doc/get_started/Flash_device">docs.omi.me, Flash device</a>. Il DevKit 2 vero ha anche la microSD: sulla XIAO nuda alcune funzioni di memoria possono mancare.</p>
+</div>
+
+<div class="card">
+  <h3>2 · Compilare tu il firmware Nordic</h3>
+  <ol class="steps">
+    <li>Installa VS Code e l'estensione nRF Connect for VS Code. Dall'estensione installa l'SDK e la toolchain nella versione giusta: v2.7.0 per il DevKit Omi, v2.9.0 per Omi CV1 (nRF5340).</li>
+    <li>Clona <code>github.com/BasedHardware/omi</code> e apri <code>omi/firmware/devkit</code>.</li>
+    <li>Add Build Configuration, scheda <code>xiao_ble/nrf52840/sense</code>, Build. Esce <code>build/.../zephyr/zephyr.uf2</code>: lo carichi come sopra.</li>
+    <li>Le tue modifiche, in quest'ordine: la flash esterna come buffer, il display (driver <code>gc9x01x</code> di Zephyr con LVGL, un buffer parziale), il DRV2605L per la vibrazione, il secondo microfono.</li>
+  </ol>
+  <p class="mu">Su un Omi CV1 non va mai caricato l'MCUboot standard né il <code>merged.hex</code> completo: si rompe il bootloader. Lì si aggiorna solo dall'app.</p>
+</div>
+
+<div class="card">
+  <h3>3 · La tua scheda finale (nRF5340)</h3>
+  <ol class="steps">
+    <li>Sulla PCB metti 4 piazzole per il programmatore: SWDIO, SWDCLK, VDD e GND, più il reset.</li>
+    <li>Collega l'nRF5340 DK alla piazzola con un cavetto Tag-Connect o dei pogo: il J-Link del DK programma anche le schede esterne.</li>
+    <li>La prima volta carichi bootloader (MCUboot) e firmware dall'estensione VS Code (Flash) o con <code>west flash</code>. Da lì in poi si aggiorna solo via Bluetooth.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>Solo per la grafica · Waveshare ESP32-S3 con Arduino</h3>
+  <ol class="steps">
+    <li>Installa Arduino IDE 2. Da Gestore schede aggiungi "esp32" di Espressif.</li>
+    <li>Scheda: <code>ESP32S3 Dev Module</code>. Imposta USB CDC On Boot su Enabled e PSRAM su OPI.</li>
+    <li>Parti dagli esempi LVGL del <a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.32">wiki Waveshare 1.32</a>.</li>
+    <li>Carica il programma. Se la porta non compare, tieni premuto BOOT, ricollega l'USB e lascia BOOT: entra in modalità download.</li>
+  </ol>
+  <p class="mu">Per un <code>.bin</code> già pronto: <code>pip3 install esptool</code>, poi <code>esptool --chip esp32s3 --port /dev/cu.usbmodemXXXX write-flash 0x0 firmware.bin</code>. La porta la trovi con <code>ls /dev/cu.usb*</code>.</p>
+</div>
+</section>
+
+<!-- ================= OTA ================= -->
+<section id="ota">
+<h2>Aggiornare senza cavo (OTA)</h2>
+
+<div class="card">
+  <h3>Via Bluetooth dal telefono</h3>
+  <ul>
+    <li>Nel firmware Zephyr attivi MCUboot e il servizio SMP su Bluetooth (mcumgr). Il pin ha due slot: uno gira, l'altro riceve l'aggiornamento.</li>
+    <li>La build produce <code>dfu_application.zip</code>. Per le prove lo carichi con l'app gratuita nRF Connect Device Manager (iOS e Android).</li>
+    <li>Nella tua app: quando il server pubblica una versione nuova, l'app la scarica e la passa al pin via Bluetooth, con la libreria di Nordic per iOS e Android.</li>
+    <li>Firma le immagini con la tua chiave: il pin accetta solo il tuo firmware. Se la versione nuova non parte, MCUboot torna da solo alla vecchia.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>L'app sul telefono</h3>
+  <ul>
+    <li>Resta collegata al pin via Bluetooth in background. Appena si ricollega scarica i pezzi audio, e il pin li cancella solo dopo la conferma.</li>
+    <li>A ogni pezzo aggiunge ora esatta e posizione, poi lo manda al tuo server.</li>
+    <li>Passa al pin le risposte brevi: una riga di testo da mostrare o un tipo di vibrazione.</li>
+    <li>Base già pronta: l'app di Omi è open source, nello stesso repo.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Versione 2: Wi-Fi a bordo</h3>
+  <p>Se un giorno vuoi che il pin mandi l'audio al server senza il telefono, si aggiunge un nRF7002 (il chip Wi-Fi di Nordic, come nel reSpeaker Clip), acceso solo in ricarica o su una rete nota. Per la prima versione no: costa batteria e complica la scheda.</p>
+</div>
+</section>
+
+<!-- ================= MILANO ================= -->
+<section id="milano">
+<h2>Il piano a Milano</h2>
+<div class="card">
+  <ol class="steps">
+    <li><b>Settimane 1-2.</b> Firmware Omi sulla XIAO, l'app sul telefono e un server che riceve e trascrive: il percorso dell'audio funziona dal primo giorno. In parallelo disegni gli occhi animati in LVGL sulla Waveshare 1.32.</li>
+    <li><b>Settimane 2-4.</b> Sulla XIAO aggiungi flash esterna, display tondo e vibrazione (vedi Collega) e misuri i consumi con il PPK2. Con i numeri veri scegli tra nRF5340 e nRF54L15.</li>
+    <li><b>Mese 2.</b> Scheda in KiCad partendo da Omi (licenza MIT): nRF5340, 2 T5838, flash da 16 MB, nPM1300, DRV2605L e display tondo. Cinque schede montate da JLCPCB, circa 150-400 € (stima) in circa 2 settimane.</li>
+    <li><b>Mese 2-3.</b> Cassa in resina (JLC3DP o una stampante a casa) con vetro bombato e clip magnetica. Poi si prova indossandolo, si fa la seconda revisione della scheda e la cassa in alluminio CNC.</li>
+  </ol>
+</div>
+<div class="card">
+  <h3>Link utili</h3>
+  <ul>
+    <li><a href="https://github.com/BasedHardware/omi">Omi su GitHub</a> (hardware e firmware aperti)</li>
+    <li><a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.32.htm">Waveshare AMOLED 1.32</a></li>
+    <li><a href="https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html">Seeed XIAO nRF52840 Sense</a> · <a href="https://www.seeedstudio.com/respeaker-clip-wearable-ai-recorder.html">reSpeaker Clip</a></li>
+    <li><a href="https://www.nordicsemi.com/Products/Development-hardware/Power-Profiler-Kit-2">Nordic PPK2</a> · <a href="https://www.nordicsemi.com/Products/Development-hardware/nPM1300-EK">nPM1300 EK</a></li>
+    <li><a href="https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html">Zephyr MCUmgr (aggiornamenti via Bluetooth)</a> · <a href="https://docs.zephyrproject.org/latest/services/display/lvgl.html">LVGL in Zephyr</a></li>
+  </ul>
+</div>
+</section>
+
+</div>
+<div id="tab-c" hidden>
+<p class="sub">La versione "da palmo", ispirata al Muse Charm di Meta. È più grande e fa di più: schermo touch da 2", fotocamera, altoparlante e rete cellulare, quindi funziona anche senza telefono. Dura ore invece che giorni e costa di più da fare. I prezzi sono stime da controllare. Quello che non dice Meta è una mia deduzione, ed è segnato.</p>
+
+<section id="c-cosa">
+<h2>Cos'è il Muse Charm</h2>
+<div class="card">
+  <h3>Quello che dice Meta (dicembre 2026)</h3>
+  <ul>
+    <li>Schermo OLED da 2" tutto per l'assistente; si tocca per scattare.</li>
+    <li>Due fotocamere: davanti 5 MP, dietro 9 MP. Scattano solo quando lo chiedi.</li>
+    <li>Altoparlante, audio anche verso occhiali AI o auricolari.</li>
+    <li>5G (Verizon, solo USA), Wi-Fi e Bluetooth.</li>
+    <li>Fino a 24 ore di batteria.</li>
+    <li>Pulsante con lettore di impronte per sbloccare e fare una richiesta.</li>
+    <li>Laccio: in tasca, al polso, alla borsa o al portachiavi. Costa 299 $.</li>
+  </ul>
+  <p class="mu">Misure, peso, chip e numero di microfoni non sono dichiarati. "Dischetto da palmo" lo deduco dalle foto. <a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/amp/">Fonte: Meta</a></p>
+</div>
+</section>
+
+<section id="c-confronto">
+<h2>Semplice o Charm?</h2>
+<div class="card">
+  <table>
+    <tr><th></th><th>Semplice</th><th>Stile Charm</th></tr>
+    <tr><td>Forma</td><td>disco 36 mm, circa 11 mm</td><td>disco o tessera da 50-60 mm, 12-15 mm (stima)</td></tr>
+    <tr><td>Peso</td><td>circa 15-20 g (stima)</td><td>circa 50-80 g (stima)</td></tr>
+    <tr><td>Schermo</td><td>tondo 1.2-1.3", occhi e una riga</td><td>2" touch, interfaccia vera</td></tr>
+    <tr><td>Fotocamera</td><td>no</td><td>sì, 1 (2 solo con un chip da telefono)</td></tr>
+    <tr><td>Senza telefono</td><td>no, passa dal telefono</td><td>sì, con SIM dati</td></tr>
+    <tr><td>Autonomia</td><td>3-4 giorni (stima)</td><td>8-14 ore con l'ESP32, 3-5 con Linux (stima)</td></tr>
+    <tr><td>Prototipo a Shenzhen</td><td>1.000-1.600 RMB</td><td>700-1.300 RMB + SIM dati</td></tr>
+    <tr><td>Difficoltà</td><td>media</td><td>alta: rete mobile, antenna, fotocamera</td></tr>
+  </table>
+  <p><b>Il mio consiglio:</b> fai prima il Semplice. Del Charm prendi qui i pezzi base (scheda da 2" e modulo 4G), costano poco: ci provi l'interfaccia e la rete mobile senza impegnarti.</p>
+</div>
+</section>
+
+<section id="c-arch">
+<h2>Come lo costruirei</h2>
+<div class="card">
+  <span class="tag t3">Consigliata</span>
+  <h3>A · ESP32-S3 + 4G</h3>
+  <p>Base: <b>Waveshare ESP32-S3-Touch-AMOLED-2.06</b>, già pronta. Ha l'AMOLED touch da 2.06" (410x502), due microfoni, il codec audio, la gestione della batteria, la microSD, il Wi-Fi e il Bluetooth.</p>
+  <ul>
+    <li>Rete: un modulo 4G LTE Cat-1 bis con le bande europee (Air780EU o Quectel EG915U-EU), collegato in UART. Arriva a circa 10 Mbps, abbastanza per voce e foto.</li>
+    <li>Fotocamera: un modulo OV5640 da 5 MP. Sull'ESP32-S3 scatta foto JPEG, niente video fluido.</li>
+    <li>Altoparlante: capsula da 8 Ω 1 W sul codec della scheda o su un MAX98357A.</li>
+    <li>Impronta: modulo capacitivo tondo (Grow R502 o R503) su UART, come pulsante di sblocco.</li>
+    <li>Batteria: LiPo da 1.000-1.500 mAh.</li>
+  </ul>
+  <p class="mu">Da verificare: quanti pin liberi restano sulla 2.06 per fotocamera e 4G insieme. Se non bastano, la fotocamera va su una seconda scheda (XIAO ESP32S3 Sense, che ne ha una da 3 MP).</p>
+</div>
+<div class="card">
+  <span class="tag t2">Più potente</span>
+  <h3>B · Linux leggero</h3>
+  <p>Raspberry Pi Zero 2 W (o Radxa Zero 3W) con Camera Module 3 da 12 MP, display da 2" in SPI e modem 4G su USB. Fa tutto quello che fa un piccolo computer: app in Python, foto belle, interfaccia ricca.</p>
+  <p class="mu">Contro: consuma 1-2 W (stima), quindi 3-5 ore con 1.500 mAh. È più spesso, si accende in 20-30 secondi e gestisce una sola fotocamera MIPI. Due fotocamere e il 5G come il Charm vogliono un chip da telefono (Qualcomm): non è un lavoro da fare in casa.</p>
+</div>
+<div class="card">
+  <h3>Perché 4G e non 5G</h3>
+  <p>Un modem 5G (per esempio Quectel RM520N) è una schedina M.2 da 30x52 mm, consuma vari watt e costa oltre 100 €: in un oggetto da palmo non ci sta e scalda. Per voce, testo e foto basta il 4G Cat-1 bis. Il 5G del Charm è probabilmente più un fatto di marketing con Verizon che una necessità (deduzione).</p>
+</div>
+</section>
+
+<section id="c-compra">
+<h2>Cosa comprare per il Charm</h2>
+
+<div class="card">
+  <span class="tag t1">1</span>
+  <h3>Waveshare ESP32-S3-Touch-AMOLED-2.06 · 1-2 pezzi</h3>
+  <div class="prz"><div>Shenzhen<b>200-250 RMB</b>Taobao 微雪电子 (Waveshare)</div><div>Online in Italia<b>circa 40-45 €</b>30-32 $ + spedizione, IVA e dazio</div></div>
+  <div class="verd">Compralo qui, la versione con la batteria.</div>
+</div>
+
+<div class="card">
+  <span class="tag t1">2</span>
+  <h3>Modulo 4G con bande europee · 2 pezzi</h3>
+  <p>Air780EU (di Luat, 合宙) oppure Quectel EG915U-EU. Bande LTE B1/3/7/8/20/28, quelle usate in Italia. Chiedi esplicitamente la versione <b>EU</b>: quella cinese (CN) in Italia prende male. Prendi la schedina di sviluppo con slot nano-SIM e antenna.</p>
+  <div class="prz"><div>Shenzhen<b>40-90 RMB la schedina</b>Taobao 合宙 / Quectel, SEG</div><div>Online in Italia<b>circa 16-25 €</b>Farnell (DFRobot Air780EU)</div></div>
+  <div class="verd">Compralo qui, versione EU. Antenna FPC LTE inclusa o a parte (5-10 RMB).</div>
+</div>
+
+<div class="card">
+  <span class="tag t2">3</span>
+  <h3>Fotocamera OV5640 5 MP (DVP, FPC 24 pin) · 2 pezzi</h3>
+  <div class="prz"><div>Shenzhen<b>25-45 RMB</b>SEG, Taobao</div><div>Online in Italia<b>circa 10-15 €</b>AliExpress, più dazio</div></div>
+  <div class="verd">Compralo qui. Prendi anche una versione con l'obiettivo grandangolare.</div>
+</div>
+
+<div class="card">
+  <span class="tag t2">4</span>
+  <h3>Altoparlante e amplificatore · 2 + 2</h3>
+  <p>Capsule 8 Ω 1 W piatte (1511, 2030 o 2835) e moduli MAX98357A.</p>
+  <div class="prz"><div>Shenzhen<b>5-15 RMB l'uno</b>SEG</div><div>Online in Italia<b>circa 4-8 € l'uno</b>AliExpress, più dazio</div></div>
+</div>
+
+<div class="card">
+  <span class="tag t2">5</span>
+  <h3>Lettore di impronte capacitivo tondo · 1</h3>
+  <p>Grow R502 (piccolo) o R503 (con anello LED), su UART.</p>
+  <div class="prz"><div>Shenzhen<b>60-120 RMB</b>SEG, Taobao</div><div>Online in Italia<b>circa 15-25 €</b>AliExpress, più dazio</div></div>
+</div>
+
+<div class="card">
+  <span class="tag t2">6</span>
+  <h3>LiPo da 1.000-1.500 mAh · 2-3</h3>
+  <p>Per esempio 503450 (1.000 mAh) o 603450 (1.200 mAh), con protezione e connettore MX1.25.</p>
+  <div class="prz"><div>Shenzhen<b>20-40 RMB l'una</b>SEG, Taobao</div><div>Online in Italia<b>circa 8-12 € l'una</b></div></div>
+  <div class="verd">Comprale qui, nel bagaglio a mano.</div>
+</div>
+
+<div class="card">
+  <span class="tag t3">Opzione B</span>
+  <h3>Kit Linux: Raspberry Pi Zero 2 W + Camera Module 3</h3>
+  <div class="prz"><div>Shenzhen<b>circa 130 + 200 RMB</b>Taobao, negozi ufficiali</div><div>Online in Italia<b>circa 20 + 30 €</b>rivenditori ufficiali europei</div></div>
+  <div class="verd on">Più o meno uguale: se ti interessa la strada Linux, puoi prenderlo anche in Italia.</div>
+</div>
+
+<div class="card">
+  <h3>Totale Charm, opzione A</h3>
+  <p>Shenzhen: circa 700-1.300 RMB (90-165 €). Online in Italia: circa 150-230 €, con il dazio di 3 € per articolo. Poi serve una SIM solo dati: in Italia 5-10 € al mese (stima).</p>
+</div>
+</section>
+
+<section id="c-lista">
+<h2>Lista Charm da spuntare</h2>
+<div class="card chk" id="chk2"></div>
+</section>
+
+<section id="c-fw">
+<h2>Firmware del Charm</h2>
+<div class="card">
+  <ol class="steps">
+    <li>ESP-IDF (o Arduino per iniziare) sulla Waveshare 2.06: si carica dal Mac come le altre ESP32 (BOOT + USB), con gli esempi LVGL del <a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-2.06">wiki Waveshare 2.06</a>.</li>
+    <li>Rete mobile: il componente <code>esp_modem</code> di ESP-IDF parla con il modulo 4G in UART e apre una connessione dati (PPP). Da lì è come il Wi-Fi: HTTPS o WebSocket verso il tuo server.</li>
+    <li>Voce: microfoni, poi Opus, poi streaming al server; la risposta torna come audio sull'altoparlante e come testo sullo schermo.</li>
+    <li>Foto: OV5640 con il componente <code>esp32-camera</code>, JPEG mandato al server solo quando premi o tocchi.</li>
+    <li>Aggiornamenti: OTA via 4G o Wi-Fi dal tuo server, con due slot e il rollback (<code>esp_https_ota</code>).</li>
+  </ol>
+</div>
+</section>
+</div>
+<footer>Prezzi e consumi sono stime: controllali sul posto e misurali con il PPK2.</footer>
+</main>
+
+<script>
+// lista da spuntare
+const LIST=[
+ "3x Seeed XIAO nRF52840 Sense","1-2x Waveshare ESP32-S3-Touch-AMOLED-1.32 (solo grafica)",
+ "3x moduli flash W25Q128 + 5 chip SOIC-8","2x LCD tondi GC9A01 1.28\"","2x AMOLED tondi SPI 1.2-1.32\" + adattatore (con datasheet)",
+ "LiPo 302530 x2","LiPo 402030 x2","LiPo 502030 x2","LiPo 602030 x2",
+ "6x motorini LRA 0825/0832","3x moduli DRV2605L","3-4 microfoni PDM (T5838 se c'è)",
+ "2x MAX17048","Cavetti JST SH 1.0, filo AWG 30, connettori FPC","3 coppie di pogo magnetici","Magneti N52 piccoli",
+ "Vetri da orologio bombati 30-35 mm","1 registratore AI cinese da smontare","2 cavi USB-C dati","Attrezzi (se mancano)"];
+const LIST2=["1-2x Waveshare ESP32-S3-Touch-AMOLED-2.06 (con batteria)","2x modulo 4G versione EU (Air780EU o EG915U-EU) + antenna","2x fotocamera OV5640 5 MP","2x altoparlante 8 ohm + 2x MAX98357A","1x lettore impronte R502/R503","2-3x LiPo 1.000-1.500 mAh","(opzione B) Pi Zero 2 W + Camera Module 3"];
+function mkList(id,items,key){let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}const ck=document.getElementById(id);
+ items.forEach((t,i)=>{const l=document.createElement("label");if(st[i])l.className="done";l.innerHTML=`<input type="checkbox" ${st[i]?"checked":""}><span></span>`;l.querySelector("span").textContent=t;
+ l.querySelector("input").onchange=e=>{st[i]=e.target.checked;l.className=st[i]?"done":"";try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}};ck.append(l)})}
+mkList("chk",LIST,"aipin-chk");mkList("chk2",LIST2,"aipin-chk2");
+function tab(c){document.getElementById("tab-s").hidden=c;document.getElementById("tab-c").hidden=!c;document.getElementById("nl-s").hidden=c;document.getElementById("nl-c").hidden=!c;
+ document.getElementById("ts").classList.toggle("on",!c);document.getElementById("tc").classList.toggle("on",c);history.replaceState(null,"",c?"#charm":location.pathname);scrollTo(0,0);dispatchEvent(new Event("resize"))}
+document.getElementById("ts").onclick=()=>tab(false);document.getElementById("tc").onclick=()=>tab(true);
+if(location.hash.startsWith("#charm")||location.hash.startsWith("#c-"))tab(true);
+// nav attiva
+const links=[...document.querySelectorAll("nav a")];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));a&&a.scrollIntoView({inline:"center",block:"nearest"})}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>obs.observe(s));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const box=document.getElementById("v3d");
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.1,500);C.position.set(55,45,70);
+const ctl=new OrbitControls(C,R.domElement);ctl.enableDamping=true;ctl.minDistance=40;ctl.maxDistance=180;ctl.enablePan=false;
+S.add(new THREE.HemisphereLight(0xdde6ff,0x202030,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(30,60,40);S.add(dl);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.1},o));
+const parts=[];
+// y = altezza di base, e = altezza quando esploso
+function add(name,col,desc,mesh,y,e){mesh.position.y=y;mesh.userData={name,col,desc,y,e};S.add(mesh);parts.push(mesh);return mesh}
+const cyl=(r,h,s=64)=>new THREE.CylinderGeometry(r,r,h,s);
+// cassa
+const caseG=new THREE.CylinderGeometry(18,18,11,64,1,true);
+add("Cassa","#8a93a8","Disco da 36 mm in resina, poi in alluminio. Due fori per i microfoni sul bordo, con una retina antipolvere.",new THREE.Mesh(caseG,M(0x8a93a8,{metalness:.7,roughness:.3,transparent:true,opacity:.35,side:THREE.DoubleSide})),0,0);
+// vetro
+const dome=new THREE.Mesh(new THREE.SphereGeometry(30,64,16,0,Math.PI*2,0,0.6),M(0xbfd7ff,{transparent:true,opacity:.18,roughness:0,metalness:0}));
+dome.scale.set(1,.35,1);const g=new THREE.Group();dome.position.y=-9.3;g.add(dome);
+add("Vetro","#bfd7ff","Vetro da orologio bombato da 30-35 mm, minerale o zaffiro. Lo trovi nei negozi di ricambi per orologi.",g,5.6,30);
+// display con occhi
+const cv=document.createElement("canvas");cv.width=cv.height=256;const x=cv.getContext("2d");
+x.fillStyle="#000";x.fillRect(0,0,256,256);x.fillStyle="#7cf3ff";x.shadowColor="#7cf3ff";x.shadowBlur=18;
+[[88],[168]].forEach(([cx])=>{x.beginPath();x.ellipse(cx,112,22,34,0,0,Math.PI*2);x.fill()});
+x.shadowBlur=0;x.fillStyle="#9aa3b5";x.font="bold 20px system-ui";x.textAlign="center";x.fillText("ti ascolto…",128,190);
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+const disp=new THREE.Group();disp.add(new THREE.Mesh(cyl(16.5,1.2),M(0x111111)));
+const face=new THREE.Mesh(new THREE.CircleGeometry(15.5,64),new THREE.MeshBasicMaterial({map:tex}));face.rotation.x=-Math.PI/2;face.position.y=.62;disp.add(face);
+add("Display AMOLED","#7cf3ff","AMOLED tondo 1.32\", 466x466, driver CO5300 su QSPI, touch CST820. Sullo sfondo nero i pixel sono spenti: si accendono solo occhi e scritte.",disp,4.2,22);
+// nRF5340 board
+const nrf=new THREE.Group();nrf.add(new THREE.Mesh(cyl(15.5,.8),M(0x1e3a8a)));
+const nc=new THREE.Mesh(new THREE.BoxGeometry(6,1.1,6),M(0x222222,{metalness:.5}));nc.position.set(3,.9,-2);nrf.add(nc);
+const nand=new THREE.Mesh(new THREE.BoxGeometry(6,.9,5),M(0x333333));nand.position.set(-6,.8,4);nrf.add(nand);
+const pm=new THREE.Mesh(new THREE.BoxGeometry(3.5,.8,3.5),M(0x3a3a3a));pm.position.set(-5,.8,-5);nrf.add(pm);
+const led=new THREE.Mesh(cyl(.9,.8,16),M(0xff3355,{emissive:0xff2244,emissiveIntensity:1.5}));led.position.set(9,.8,6);nrf.add(led);
+add("Scheda nRF5340","#7c9cff","Nordic nRF5340, sempre acceso: microfoni, VAD, Opus, Bluetooth. Sulla stessa scheda la flash da 16 MB per l'audio, l'antenna Bluetooth, l'alimentatore nPM1300 e il LED rosso che segnala la registrazione.",nrf,.6,9);
+// microfoni
+const mics=new THREE.Group();[[-1],[1]].forEach(([s])=>{const m=new THREE.Mesh(cyl(1.6,1.2,24),M(0xc0c0c0,{metalness:.9,roughness:.2}));m.rotation.z=Math.PI/2;m.position.set(16.3,0,s*5);mics.add(m)});
+add("2 microfoni","#c0c0c0","Due TDK T5838 sul bordo, rivolti in avanti: si svegliano da soli quando c'è suono e permettono di ridurre il rumore (beamforming).",mics,.6,4);
+// batteria
+const bat=new THREE.Mesh(new THREE.BoxGeometry(26,3,18),M(0xb8c2d6,{metalness:.6,roughness:.35}));
+add("Batteria","#b8c2d6","LiPo piatta 502030 o 602030, 250-400 mAh, con protezione. Occupa quasi tutto lo spessore.",bat,-2.2,-9);
+// motore
+const mot=new THREE.Mesh(cyl(4.1,2.5,32),M(0x9a9a9a,{metalness:.8,roughness:.25}));mot.position.x=0;
+const motG=new THREE.Group();mot.position.set(10,0,0);motG.add(mot);
+add("Motore LRA","#f5b84b","Motorino LRA a moneta 0832 con il driver DRV2605L: una vibrazione corta per \"registrato\", una doppia per le notifiche.",motG,-4,-19);
+// retro + pogo
+const back=new THREE.Group();back.add(new THREE.Mesh(cyl(17.5,1),M(0x5b6375,{metalness:.7,roughness:.3})));
+[-3,-1,1,3].forEach(px=>{const p=new THREE.Mesh(cyl(.9,1,16),M(0xd4af37,{metalness:.9,roughness:.2}));p.position.set(px*1.6,-.6,-9);back.add(p)});
+const mag=new THREE.Mesh(cyl(4,1,32),M(0x777777,{metalness:.9}));mag.position.set(0,-.6,5);back.add(mag);
+add("Ricarica magnetica","#d4af37","Dietro: 4 contatti pogo dorati per il dock con USB-C e un magnete per la clip. Fuori non ci sono porte da sporcare.",back,-5.5,-30);
+// UI
+let ex=false,auto=true,sel=null;const bx=document.getElementById("bx"),bs=document.getElementById("bs");bs.classList.add("on");
+bx.onclick=()=>{ex=!ex;bx.classList.toggle("on",ex);bx.textContent=ex?"Richiudi":"Esplodi"};
+bs.onclick=()=>{auto=!auto;bs.classList.toggle("on",auto)};
+ctl.addEventListener("start",()=>{auto=false;bs.classList.remove("on")});
+const chips=document.getElementById("chips"),pd=document.getElementById("pdesc");
+function mats(o,f){o.traverse(m=>{if(m.isMesh&&m.material.emissive)f(m.material)})}
+parts.forEach(p=>{const b=document.createElement("button");b.innerHTML=`<i style="background:${p.userData.col}"></i>`;b.append(p.userData.name);
+ b.onclick=()=>{const same=sel===p;chips.querySelectorAll("button").forEach(z=>z.classList.remove("on"));parts.forEach(q=>mats(q,m=>{if(m.userData.e0===undefined)m.userData.e0=m.emissiveIntensity;if(!(q===led.parent&&m===led.material))m.emissiveIntensity=m.userData.e0}));
+  if(same){sel=null;pd.textContent="Tocca un nome per vedere a cosa serve.";return}
+  sel=p;b.classList.add("on");pd.textContent=p.userData.desc;mats(p,m=>{if(m.userData.e0===undefined)m.userData.e0=m.emissiveIntensity;m.emissive.set(0x334466);m.emissiveIntensity=.9});if(!ex)bx.click()};
+ chips.append(b)});
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener("resize",size);size();
+let t=0;(function loop(){requestAnimationFrame(loop);t+=.016;
+ parts.forEach(p=>{const tg=ex?p.userData.e:p.userData.y;p.position.y+=(tg-p.position.y)*.08});
+ if(auto)S.rotation.y+=.004;led.material.emissiveIntensity=1+Math.sin(t*3)*.8;
+ ctl.update();R.render(S,C)})();
+}catch(e){document.getElementById("err3d").style.display="flex";console.error(e)}
+setTimeout(()=>{if(!box.querySelector("canvas"))document.getElementById("err3d").style.display="flex"},6000);
+</script>
+</body>
+</html>
