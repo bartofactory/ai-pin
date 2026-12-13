@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>AI pin: montaggio e ingombro</title>
+<style>
+:root{--bg:#0a0c12;--bg2:#10131c;--card:#151925;--card2:#1a1f2e;--line:#262c3d;--tx:#eef1f7;--mu:#9ba4b8;--ac:#8b7cff;--ac2:#4fd1ff;--ok:#34d399;--wa:#f5b84b;--rd:#f87171;--grad:linear-gradient(135deg,#8b7cff 0%,#4fd1ff 100%);--sh:0 10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.03) inset}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(79,209,255,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Inter,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:720px;margin:0 auto}
+.seg button{flex:1;font:inherit;font-size:15px;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 6px;font-weight:600;transition:all .25s}
+.seg button.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
+.nl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px auto 0;max-width:720px}
+.nl::-webkit-scrollbar{display:none}
+.nl[hidden]{display:none}
+nav a{flex:none;color:var(--tx);text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);transition:all .2s}
+nav a.on{background:#2a2550;border-color:var(--ac);color:#fff}
+main{max-width:720px;margin:0 auto;padding:12px 14px}
+.hero{padding:18px 2px 4px}
+.kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2)}
+h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.02em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:22px;margin:36px 2px 12px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+h2 .ic{width:34px;height:34px;border-radius:11px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(139,124,255,.3)}
+h2 .ic svg{width:19px;height:19px;stroke:#0a0c12}
+h3{font-size:17px;margin:0 0 6px;letter-spacing:-.005em}
+.sub{color:var(--mu);margin:0 2px 12px;font-size:15px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:20px}
+.card li{margin:4px 0}
+.hl{border-color:rgba(139,124,255,.55);background:linear-gradient(180deg,#1f1b3a,#161a28)}
+.mu{color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;margin:0 4px 6px 0;letter-spacing:.02em}
+.t1{background:#3a2a10;color:var(--wa)}.t2{background:#13304a;color:#7cc4ff}.t3{background:#123826;color:var(--ok)}.t4{background:#3a1717;color:var(--rd)}.t5{background:#2a2550;color:#c4bbff}
+.prz{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.prz div{background:#0d1018;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--mu)}
+.prz div b{display:block;font-size:15px;color:var(--tx);margin:1px 0}
+.verd{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(52,211,153,.1);color:#a7f3d0;border:1px solid rgba(52,211,153,.25)}
+.verd.on{background:rgba(124,196,255,.1);color:#bfdbfe;border-color:rgba(124,196,255,.25)}
+code,pre{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:#0b0d14;border:1px solid var(--line);padding:1px 5px;border-radius:6px;word-break:break-word}
+pre{background:#0b0d14;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;margin:8px 0;white-space:pre}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:36px!important;margin:12px 0!important}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:9px;background:var(--grad);color:#0a0c12;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.warn{border-color:#5a4313;background:linear-gradient(180deg,#221b0e,#1a150b)}
+.warn h3{color:var(--wa)}
+#v3d{position:relative;height:min(92vw,440px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#262d48 0%,#121522 55%,#0a0c12 100%);border:1px solid var(--line);touch-action:none;box-shadow:var(--sh),0 0 60px rgba(139,124,255,.15)}
+#v3d canvas{display:block;width:100%!important;height:100%!important}
+#v3d .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mu);pointer-events:none;background:rgba(10,12,18,.6);padding:3px 8px;border-radius:99px}
+#v3d .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mu)}
+.btns{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.btns button{flex:1;min-width:120px;font:inherit;font-size:15px;font-weight:600;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px;transition:all .2s}
+.btns button.on{background:var(--grad);color:#0a0c12;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 11px;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:5px;display:inline-block}
+.chips button.on{border-color:var(--ac);background:#2a2550}
+#pdesc{min-height:3.2em;font-size:14px;color:var(--mu);margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.chk label:first-child{border-top:0}
+.chk input{width:21px;height:21px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.chk label.done span{text-decoration:line-through;color:var(--mu)}
+.chk .grp{font-size:12px;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 2px}
+.zh{font-size:21px;line-height:1.35}
+.zh small{display:block;font-size:13px;color:var(--mu)}
+.diag{width:100%;height:auto;display:block;margin:8px 0}
+.tw{overflow-x:auto;margin:6px -4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-top:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:600}
+td.y{color:var(--ok)}td.n{color:var(--rd)}
+a{color:var(--ac2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:11.5px;color:var(--mu)}
+.flow{display:grid;gap:8px;margin:8px 0}
+.flow div{display:flex;gap:12px;align-items:flex-start;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.flow svg{width:22px;height:22px;flex:none;stroke:var(--ac2);margin-top:1px}
+.opt{display:grid;gap:10px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.seg a.segl{flex:1;text-align:center;font-size:15px;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 6px;font-weight:600;transition:all .25s}
+.seg a.segl.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
+.big{font-size:19px;line-height:1.35;margin:2px 0 10px;letter-spacing:-.01em}
+.big b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticks{list-style:none;padding:0!important}
+.ticks li{position:relative;padding-left:26px;margin:9px 0!important}
+.ticks li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:4px;background:var(--grad)}
+.tl{position:relative;margin:6px 0 0 8px;padding-left:20px;border-left:2px solid var(--line)}
+.ev{position:relative;display:flex;flex-direction:column;gap:2px;margin:0 0 14px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:var(--sh)}
+.ev:before{content:"";position:absolute;left:-28px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(139,124,255,.6)}
+.ev.bad:before{background:var(--rd);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(248,113,113,.6)}
+.ev.good:before{background:var(--ok);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(52,211,153,.6)}
+.ev.next{border-style:dashed}.ev.next:before{background:var(--ac2)}
+.ev .yr{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac2)}
+.ev p{margin:2px 0 0;color:var(--mu);font-size:14.5px}
+.vs{display:grid;gap:10px}
+@media(min-width:600px){.vs,.grid2{grid-template-columns:1fr 1fr}}
+.vs .card{margin:0}
+.vs ul{list-style:none;padding:0!important}
+.vs li{padding:7px 0 7px 28px!important;position:relative;border-top:1px dashed var(--line);margin:0!important;font-size:15px}
+.vs li:first-child{border-top:0}
+.yes{border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,#10261e,#121a19)}.yes h3{color:var(--ok)}
+.no{border-color:rgba(248,113,113,.35);background:linear-gradient(180deg,#2a1416,#1a1314)}.no h3{color:var(--rd)}
+.yes li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.no li:before{content:"✕";position:absolute;left:4px;color:var(--rd);font-weight:800}
+.pc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:4px 2px 14px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
+.pc::-webkit-scrollbar{display:none}
+.p{flex:0 0 74%;max-width:280px;scroll-snap-align:start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px}
+.ph b{font-size:16.5px;line-height:1.2}
+.ph .tag{margin:0;flex:none}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
+dt{color:var(--mu)}dd{margin:0}
+.grid2{display:grid;gap:10px}.grid2 .card{margin:0}
+.ti{width:38px;height:38px;border-radius:12px;background:rgba(139,124,255,.14);border:1px solid rgba(139,124,255,.35);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ti svg{width:20px;height:20px;stroke:var(--ac2)}
+.ix{display:grid;gap:8px}
+.it{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--sh)}
+.it p{margin:2px 0 0;color:var(--mu);font-size:14.5px}
+.v{flex:none;min-width:54px;text-align:center;font-size:12px;font-weight:800;padding:5px 6px;border-radius:10px;margin-top:1px}
+.v.y{background:rgba(52,211,153,.14);color:var(--ok)}.v.m{background:rgba(124,196,255,.14);color:#7cc4ff}.v.n{background:rgba(245,184,75,.14);color:var(--wa)}
+.flow4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.flow4 div{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:12px 8px;font-size:13.5px}
+.flow4 svg{width:26px;height:26px;stroke:var(--ac2)}
+.uc .tag{margin-bottom:4px}
+.ff{display:grid;gap:10px}@media(min-width:600px){.ff{grid-template-columns:1fr 1fr}}
+.ff .card{margin:0}
+.fh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fh h3{margin:0}
+.fi{width:46px;height:46px;flex:none;fill:none;stroke:var(--ac2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:5px}
+.pp p{margin:5px 0;padding-left:24px;position:relative;font-size:14.5px}
+.pro:before{content:"+";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.con:before{content:"−";position:absolute;left:5px;color:var(--rd);font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pills span{font-size:13.5px;padding:6px 11px;border-radius:99px;background:#2a2550;border:1px solid rgba(139,124,255,.5)}
+.kit h3{font-size:18.5px}
+.try{margin-top:10px;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tot b{font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.src a{display:block;text-decoration:none;color:var(--tx);padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.src a small{display:block;color:var(--ac2);font-size:12px}
+.back{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx);margin:14px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(139,124,255,.25),rgba(79,209,255,.15));border:1px solid rgba(139,124,255,.5);box-shadow:var(--sh)}
+.back svg{width:28px;height:28px;stroke:var(--ac2);flex:none}
+.back small{display:block;color:var(--mu);font-size:13px}
+
+.sl{padding:12px 14px}
+.slh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu)}
+.slh b{font-size:16px;color:var(--tx)}
+input[type=range]{width:100%;margin:10px 0 2px;accent-color:#8b7cff;height:28px}
+.sl .btns{margin:8px 0 0}.sl .btns button{min-width:70px;padding:9px 6px;font-size:14px}
+.seg a.segl{font-size:14px;padding:9px 4px}
+#chips{margin-top:4px}
+.warn ul{padding-left:18px}.warn li{margin:6px 0}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="seg"><a class="segl" href="./">Guida</a><a class="segl" href="mercato.html">Mercato</a><a class="segl" href="lista.html">Lista</a><a class="segl on" href="assemblaggio.html">Montaggio</a></div></nav>
+<main>
+<header class="hero">
+  <div class="kick">Montaggio</div>
+  <h1>Il pin <span>più compatto</span>, strato per strato</h1>
+  <p class="sub">XIAO ESP32S3 Sense sotto il Round Display 1.28", con vibrazione e batteria piatta. Le misure vengono dai file ufficiali Seeed; quelle segnate "stima" vanno controllate col calibro.</p>
+  <div class="stats">
+    <div><b>Ø 46 mm</b><span>diametro esterno</span></div>
+    <div><b>≈ 19 mm</b><span>spessore (stima)</span></div>
+    <div><b>≈ 200 mAh</b><span>LiPo 402030</span></div>
+  </div>
+</header>
+
+<section id="d3">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></span>Il modello 3D</h2>
+<div id="v3d"><div class="hint">Trascina per girarlo · due dita per lo zoom</div><div class="err" id="err3d">Il 3D non si è caricato (serve la connessione). Sotto trovi la sezione disegnata con le stesse misure.</div></div>
+<div class="card sl">
+  <div class="slh"><span>Assemblato</span><b id="exv">0%</b><span>Esploso</span></div>
+  <input type="range" id="ex" min="0" max="100" value="0" aria-label="Vista esplosa">
+  <div class="btns"><button id="bA" class="on">Assemblato</button><button id="bE">Esploso</button><button id="bQ" class="on">Quote</button><button id="bC" class="on">Cassa</button></div>
+</div>
+<div class="chips" id="chips"></div>
+<div id="pdesc">Tocca un pezzo qui sopra per vederlo da solo e leggere cos'è.</div>
+</section>
+
+<section id="minimo">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span>Come si arriva al minimo</h2>
+<div class="card reveal">
+<ul class="ticks">
+  <li><b>Il diametro lo decide il vetro del display:</b> 43 mm (datasheet GJX0128A4). Con pareti da 1,2 mm la cassa fa 45,5-46 mm. Più piccolo di così con questo schermo non si va.</li>
+  <li><b>Niente fotocamera:</b> la Sense si usa solo per microfono e microSD. Stacca la fotocamera e il suo cavo piatto.</li>
+  <li><b>Niente zoccoli alti:</b> al posto delle file di contatti femmina (alte 8,5 mm) saldi il XIAO con le sue file maschio accorciate. Tra display e XIAO restano circa 4 mm, giusto per la scheda Sense (stima).</li>
+  <li><b>Batteria sotto, piatta:</b> una 402030 (4 x 20 x 30 mm) sta dietro al XIAO senza uscire dal cerchio. Con una 302030 guadagni 1 mm e perdi circa un terzo di autonomia.</li>
+  <li><b>Vibrazione e driver nelle "lune":</b> ai lati della batteria restano due spicchi liberi. Il motorino da 10 mm va incollato sul fondo (si sente meglio), il DRV2605L nello spicchio opposto.</li>
+  <li><b>Fili corti e sottili:</b> filo AWG 30, lunghezze di 15-25 mm, niente connettori Dupont dentro la cassa.</li>
+  <li><b>Una sola microSD:</b> scegli quella della Sense o quella del display, non tutte e due.</li>
+</ul>
+</div>
+</section>
+
+<section id="sezione">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span>La sezione, misura per misura</h2>
+<div class="card reveal">
+<svg class="diag" viewBox="0 0 360 250" id="sez" role="img" aria-label="Sezione laterale del pin con gli spessori degli strati"></svg>
+<p class="mu">Dal fondo al vetro, spessori ingranditi per leggerli. In grigio le misure dai file Seeed, in giallo (bordo tratteggiato) le stime.</p>
+</div>
+</section>
+
+<section id="fili">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span>Collegamenti pin a pin</h2>
+<div class="card reveal">
+<h3>Quello che fai tu (4 fili + motore + batteria)</h3>
+<div class="tw"><table>
+<tr><th>Da</th><th>A</th><th>Note</th></tr>
+<tr><td>DRV2605L VIN (o VCC)</td><td>XIAO 3V3</td><td>3,3 V, non 5 V</td></tr>
+<tr><td>DRV2605L GND</td><td>XIAO GND</td><td></td></tr>
+<tr><td>DRV2605L SDA</td><td>XIAO D4</td><td>stesso bus del touch e dell'orologio</td></tr>
+<tr><td>DRV2605L SCL</td><td>XIAO D5</td><td>indirizzo 0x5A, non si scontra</td></tr>
+<tr><td>DRV2605L IN/TRIG</td><td>nulla</td><td>si comanda tutto via I2C</td></tr>
+<tr><td>Motorino rosso</td><td>DRV2605L OUT+ (o "+")</td><td>motore a moneta: modalità ERM nel firmware</td></tr>
+<tr><td>Motorino blu/nero</td><td>DRV2605L OUT− (o "−")</td><td></td></tr>
+<tr><td>Batteria</td><td>presa sul Round Display</td><td>non sui pad BAT del XIAO</td></tr>
+</table></div>
+</div>
+<div class="card reveal">
+<h3>Quello che usa già il display</h3>
+<p class="mu">Dalla documentazione Seeed: tutti gli 11 pin del XIAO sono occupati, per questo la vibrazione va sull'I2C condiviso.</p>
+<div class="tw"><table>
+<tr><th>Pin XIAO</th><th>Funzione</th></tr>
+<tr><td>D0 / A0</td><td>tensione batteria (interruttore KE su ON)</td></tr>
+<tr><td>D1</td><td>CS dello schermo</td></tr>
+<tr><td>D2</td><td>CS della microSD del display</td></tr>
+<tr><td>D3</td><td>DC dello schermo</td></tr>
+<tr><td>D4 / D5</td><td>I2C: touch CHSC6X, orologio PCF8563, e il tuo DRV2605L</td></tr>
+<tr><td>D6</td><td>retroilluminazione (KE su ON)</td></tr>
+<tr><td>D7</td><td>interrupt del touch</td></tr>
+<tr><td>D8 / D9 / D10</td><td>SPI: SCK, MISO, MOSI (schermo e microSD)</td></tr>
+<tr><td>interni</td><td>microfono PDM GPIO41/42 e microSD della Sense (CS GPIO21), via connettore Sense</td></tr>
+</table></div>
+</div>
+<div class="card warn reveal">
+<h3>Polarità della batteria</h3>
+<p>Molte LiPo cinesi hanno la presa con i fili invertiti. Prima di attaccarla guarda la serigrafia "+" vicino alla presa sul display e verifica col tester che il rosso sia +. Se è al contrario, sfila i due contatti dalla presa con uno spillo e scambiali.</p>
+<p>La presa: Seeed scrive JST 1.25 sulla pagina del prodotto, ma lo schema dice JST 2.0. Porta il display al banco e prendi la batteria con la presa che entra davvero.</p>
+</div>
+</section>
+
+<section id="passi">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span>Ordine di montaggio</h2>
+<div class="card reveal">
+<ol class="steps">
+  <li><b>Prova tutto sul tavolo:</b> innesta il XIAO nel display con gli zoccoli originali, carica un esempio e controlla schermo, touch, microfono e microSD. Solo dopo si accorcia.</li>
+  <li><b>Prepara la Sense:</b> stacca la fotocamera, innesta la scheda Sense sotto il XIAO finché fa clic e infila la microSD.</li>
+  <li><b>Accorcia:</b> dissalda o taglia gli zoccoli femmina del display e salda il XIAO con le file maschio, lasciando circa 4 mm tra le schede: la Sense non deve toccare il display. Taglia a filo le punte che sporgono.</li>
+  <li><b>Vibrazione:</b> salda 4 fili corti tra DRV2605L e XIAO (3V3, GND, D4, D5) e i due fili del motorino sul DRV2605L.</li>
+  <li><b>Antenna:</b> attacca l'antenna piatta al connettore U.FL del XIAO e incollala sulla parete della cassa, lontana dalla batteria e dai fili.</li>
+  <li><b>Prova di nuovo:</b> carica il firmware e fai vibrare il motorino da un tocco sullo schermo.</li>
+  <li><b>Batteria:</b> con l'interruttore del display su OFF, verifica la polarità e attacca la LiPo. Interruttore su ON: deve accendersi anche senza cavo.</li>
+  <li><b>Chiudi:</b> batteria, motorino e DRV2605L sul fondo con biadesivo, poi schede e display nella cassa, vetro a filo del bordo.</li>
+</ol>
+</div>
+</section>
+
+<section id="cassa">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg></span>La cassa da stampare</h2>
+<div class="card reveal">
+<div class="tw"><table>
+<tr><th>Misura</th><th>Valore</th></tr>
+<tr><td>Diametro interno</td><td>43,6 mm (vetro 43 + 0,3 di gioco per lato)</td></tr>
+<tr><td>Diametro esterno</td><td>46 mm (parete 1,2 mm)</td></tr>
+<tr><td>Altezza interna</td><td>17,6 mm (stima: misura il tuo pacco prima di stampare)</td></tr>
+<tr><td>Fondo</td><td>1,2 mm, con anello per laccio o clip magnetica</td></tr>
+<tr><td>Battuta del vetro</td><td>gradino da 0,8 mm sul bordo in alto</td></tr>
+<tr><td>Foro USB-C</td><td>9,5 x 4 mm sul lato destro, all'altezza del XIAO</td></tr>
+<tr><td>Fori microfono</td><td>2 da 1 mm in corrispondenza della Sense, con retina</td></tr>
+<tr><td>Interruttore</td><td>finestra 5 x 3 mm in basso a sinistra (vista dal display)</td></tr>
+</table></div>
+<p class="mu">Materiale: resina o PETG, niente metallo (blocca Wi-Fi e Bluetooth). Come base puoi partire dalla cassa ufficiale Seeed per questa coppia: misura Ø 48 x 17,5 mm (dal loro file STL) ed è pensata senza la batteria sotto.</p>
+<p><a href="https://files.seeedstudio.com/wiki/round_display_for_xiao/Seeed_Studio-XIAO-ESP32-S3-Sense-Case-With-Round-Screen.stl">Cassa Seeed (STL)</a> · <a href="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip">Modello 3D XIAO Sense (STEP)</a></p>
+</div>
+</section>
+
+<section id="rischi">
+<h2><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></span>Cosa può andare storto</h2>
+<div class="card warn reveal">
+<ul>
+  <li><b>La presa USB-C è a circa 10 mm dal bordo:</b> il XIAO sta al centro, quindi serve un cavo con la spina lunga o un adattatore magnetico USB-C lasciato inserito. Misuralo col pezzo in mano.</li>
+  <li><b>La Sense potrebbe non entrare in 4 mm:</b> se tocca il display, alza a 5-6 mm (lo spessore sale di 1-2 mm).</li>
+  <li><b>Il motorino disturba il microfono:</b> durante la registrazione meglio vibrazioni brevi, o filtrarle nel firmware.</li>
+  <li><b>Batteria piccola:</b> con schermo e Wi-Fi accesi spesso la 402030 dura poche ore. È un prototipo: misura i consumi prima di disegnare la versione finale.</li>
+</ul>
+</div>
+</section>
+
+<a class="back" href="lista.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></svg><span><b>Lista della spesa</b><small>I pezzi di questo montaggio, da spuntare</small></span></a>
+<a class="back" href="./"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg><span><b>Guida</b><small>Firmware, flash, OTA e le due versioni</small></span></a>
+<footer>Fonti: wiki Seeed del Round Display (schema v1.1, datasheet GJX0128A4), wiki XIAO ESP32S3, file 3D Seeed. Le stime sono segnate.</footer>
+</main>
+<script>
+// misure in mm, y dal fondo esterno (0) al vetro
+const L=[
+ {k:"fondo",n:"Fondo della cassa",y0:0,y1:1.2,w:46,c:"#8a93a8",s:0},
+ {k:"bat",n:"LiPo 402030",y0:1.4,y1:5.4,w:30,c:"#f5b84b",s:0},
+ {k:"mot",n:"Motorino 1027",y0:1.2,y1:3.9,w:10,c:"#f472b6",s:0,x:-17.5},
+ {k:"shield",n:"Schermatura XIAO",y0:5.8,y1:8.2,w:14,c:"#cbd5e1",s:1},
+ {k:"xiao",n:"XIAO ESP32S3",y0:8.2,y1:9.2,w:21,c:"#34d399",s:0},
+ {k:"sense",n:"Sense + microSD",y0:9.2,y1:12.6,w:21,c:"#a78bfa",s:1},
+ {k:"dist",n:"Distanziali",y0:9.2,y1:13.2,w:3,c:"#64748b",s:1,x:9.5},
+ {k:"comp",n:"Componenti display",y0:13.2,y1:14.8,w:30,c:"#7cc4ff",s:1},
+ {k:"rd",n:"Round Display",y0:14.8,y1:15.8,w:39,c:"#2563eb",s:1},
+ {k:"lcd",n:"LCD + touch Ø43",y0:15.8,y1:18.85,w:43,c:"#4fd1ff",s:0},
+ {k:"lip",n:"Battuta del vetro",y0:18.85,y1:19.25,w:46,c:"#8a93a8",s:0}
+];
+(function(){
+ const sv=document.getElementById("sez"),sx=4.6,sy=9,cx=8+23*sx,base=215,ns="http://www.w3.org/2000/svg";
+ const el=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);sv.append(e);return e};
+ // pareti
+ el("rect",{x:cx-23*sx,y:base-19.25*sy,width:1.2*sx,height:19.25*sy,fill:"#8a93a8",opacity:.5,rx:1});
+ el("rect",{x:cx+21.8*sx,y:base-19.25*sy,width:1.2*sx,height:19.25*sy,fill:"#8a93a8",opacity:.5,rx:1});
+ L.forEach(l=>{const xc=l.x!=null?cx+l.x*sx:cx;
+   if(l.k=="dist"){[-1,1].forEach(sg=>el("rect",{x:cx+sg*9.5*sx-1.5*sx,y:base-l.y1*sy,width:3*sx,height:(l.y1-l.y0)*sy,fill:l.c,opacity:.8,rx:1}));return}
+   el("rect",{x:xc-l.w/2*sx,y:base-l.y1*sy,width:l.w*sx,height:Math.max((l.y1-l.y0)*sy,1.5),fill:l.c,opacity:l.k=="lcd"?.85:.9,rx:1.5,stroke:l.s?"#f5b84b":"none","stroke-dasharray":l.s?"3 2":""})});
+ // etichette a destra con spaziatura minima
+ let last=999;const lab=[...L].sort((a,b)=>a.y0-b.y0).map(l=>{let y=base-((l.y0+l.y1)/2)*sy;return{l,y}});
+ const xs=cx+23*sx+6;
+ lab.forEach(o=>{if(o.y>last-12.5)o.y=last-12.5;last=o.y});
+ lab.forEach(o=>{const l=o.l,ty=base-((l.y0+l.y1)/2)*sy,t=String(+(l.y1-l.y0).toFixed(2)).replace(".",",");
+   el("path",{d:`M${cx+(l.x!=null?l.x+l.w/2:l.w/2)*sx} ${ty}H${xs-4}L${xs} ${o.y}`,stroke:"#3b4357",fill:"none","stroke-width":.8});
+   const tx=el("text",{x:xs+2,y:o.y+3.5,fill:l.s?"#f5b84b":"#cbd5e1","font-size":10,"font-family":"system-ui"});tx.textContent=l.n.replace(/ \(.*\)/,"")+" · "+t+" mm"});
+ // quote
+ el("path",{d:`M${cx-23*sx} ${base+12}H${cx+23*sx}`,stroke:"#8b7cff","stroke-width":1.2});
+ el("path",{d:`M${cx-23*sx} ${base+7}v10M${cx+23*sx} ${base+7}v10`,stroke:"#8b7cff"});
+ const t1=el("text",{x:cx,y:base+27,"text-anchor":"middle",fill:"#c4bbff","font-size":12,"font-weight":700,"font-family":"system-ui"});t1.textContent="Ø 46 mm";
+ el("path",{d:`M${cx-23*sx-6} ${base}V${base-19.25*sy}`,stroke:"#8b7cff","stroke-width":1.2});
+ const t2=el("text",{x:cx-23*sx-10,y:base-9.6*sy,"text-anchor":"middle",fill:"#c4bbff","font-size":12,"font-weight":700,"font-family":"system-ui",transform:`rotate(-90 ${cx-23*sx-10} ${base-9.6*sy})`});t2.textContent="≈ 19 mm";
+ sv.setAttribute("viewBox","-12 30 372 225");
+})();
+// comparsa allo scroll
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
+</script>
+<script type="module">
+const box=document.getElementById("v3d"),err=document.getElementById("err3d");
+let THREE=null;
+for(const u of["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","https://unpkg.com/three@0.160.0/build/three.module.js"]){try{THREE=await import(u);break}catch(e){}}
+if(!THREE){err.style.display="flex"}else try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,0.5,800);
+S.add(new THREE.HemisphereLight(0xdde6ff,0x202030,1.15));const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(40,80,50);S.add(dl);
+const rim=new THREE.DirectionalLight(0x8b7cff,.9);rim.position.set(-50,10,-40);S.add(rim);
+const root=new THREE.Group();S.add(root);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1,transparent:true,opacity:1},o));
+const P={};const parts=[];
+// k: chiave, nome, colore chip, descrizione, livello per l'esploso
+function part(k,name,col,desc,lev){const g=new THREE.Group();g.userData={k,name,col,desc,lev,base:0};root.add(g);P[k]=g;parts.push(g);return g}
+const boxm=(g,w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x||0,y,z||0);g.add(m);return m};
+const cylm=(g,r,h,mat,x,y,z,r2)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r2??r,h,72),mat);m.position.set(x||0,y,z||0);g.add(m);return m};
+function ring(g,ro,ri,h,mat,y){const sh=new THREE.Shape();sh.absarc(0,0,ro,0,Math.PI*2);const ho=new THREE.Path();ho.absarc(0,0,ri,0,Math.PI*2,true);sh.holes.push(ho);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:72});geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,mat);m.position.y=y;g.add(m);return m}
+// cassa: fondo + parete con foro USB (simulato) + battuta
+const caseM=M(0x8a93a8,{metalness:.2,roughness:.35,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
+const cs=part("cassa","Cassa","#8a93a8","Cassa stampata in resina o PETG: Ø 46 mm fuori, 43,6 dentro, pareti e fondo da 1,2 mm. Niente metallo, blocca il Wi-Fi.",0);
+cylm(cs,23,1.2,caseM,0,0.6);ring(cs,23,21.8,18.05,caseM,1.2);ring(cs,23,21.1,0.4,caseM,18.85);
+const usbHole=boxm(cs,1.6,4,9.5,M(0x0a0c12,{opacity:.9}),22.4,6.9,0);usbHole.rotation.y=0;
+// batteria
+const bt=part("bat","LiPo 402030","#f5b84b","Batteria piatta 4 x 20 x 30 mm, circa 200 mAh. Sta dietro al XIAO e dentro il cerchio. Si collega alla presa del Round Display, non ai pad del XIAO.",1);
+boxm(bt,30,4,20,M(0xc9cfd8,{metalness:.6,roughness:.3}),0,3.4,0);boxm(bt,6,1,3,M(0xf5b84b),-12,5.0,-11.5);
+// motorino e driver negli spicchi
+const mt=part("mot","Motorino 1027","#f472b6","Motore a moneta Ø10 x 2,7 mm, incollato sul fondo nello spicchio libero: così la vibrazione arriva alla pelle.",1);
+cylm(mt,5,2.7,M(0xb8bec9,{metalness:.7,roughness:.25}),0,2.55,-15.6);boxm(mt,.6,.4,5,M(0xef4444),1.5,3.8,-10.5);
+const dv=part("drv","DRV2605L","#fb7185","Il driver della vibrazione, nello spicchio opposto. Serve un modulo piccolo, al massimo 14 x 10 mm. 4 fili: 3V3, GND, D4 (SDA), D5 (SCL).",1);
+boxm(dv,14,1.2,10,M(0x6d28d9),0,1.8,15.4);boxm(dv,3,1,3,M(0x111111),0,2.9,15.4);
+// XIAO: schermatura verso la batteria, PCB, USB-C
+const xi=part("xiao","XIAO ESP32S3","#34d399","Il cervello, 21 x 17,8 mm: Wi-Fi, Bluetooth, USB-C. Montato con la schermatura verso la batteria e la Sense verso il display. USB-C a destra.",2);
+boxm(xi,21,1,17.8,M(0x0f3d2e),0,8.7,0);boxm(xi,14,2.4,13,M(0xcbd5e1,{metalness:.8,roughness:.25}),-2.5,7.0,0);
+boxm(xi,7.4,2.6,9,M(0x9ca3af,{metalness:.8,roughness:.3}),9.8,6.9,0);
+const ant=part("ant","Antenna piatta","#fbbf24","Antenna FPC del XIAO, sul connettore U.FL: incollala sulla parete, lontana da batteria e fili.",2);
+boxm(ant,.3,6,16,M(0xd4a017,{metalness:.5}),-21.4,12,0);
+// Sense + distanziali
+const se=part("sense","Scheda Sense","#a78bfa","Sotto il XIAO con il connettore a scatto: microfono e microSD. La fotocamera si stacca. Spessore con microSD circa 3,4 mm (stima).",3);
+boxm(se,6,1.2,3,M(0x222222),0,9.8,0);boxm(se,21,.8,17.8,M(0x3b2a70),0,10.8,0);boxm(se,11,1.4,12,M(0xb8bec9,{metalness:.7}),2,11.9,0);cylm(se,1.2,.9,M(0x111111),-7,11.65,4);
+const ds=part("dist","Distanziali","#64748b","Le file di contatti maschio del XIAO, accorciate: 4 mm tra XIAO e display al posto degli zoccoli da 8,5 mm (stima da verificare con la Sense montata).",3);
+[-7.6,7.6].forEach(z=>{boxm(ds,18,2.5,2.5,M(0x1f2937),0,11.2,z);for(let i=0;i<7;i++)boxm(ds,.64,4.6,.64,M(0xd4a017,{metalness:.9}),-7.62+i*2.54,11.2,z)});
+// Round Display
+const rd=part("rd","Round Display","#2563eb","Scheda Ø39 mm del Round Display: ricarica della batteria, interruttore, orologio, microSD, touch. Dietro ha i componenti, davanti lo schermo.",4);
+cylm(rd,19.5,1,M(0x0b1f4d),0,15.3);boxm(rd,14,1.5,15,M(0xb8bec9,{metalness:.7}),-7,14.05,-4);boxm(rd,5,1.4,3,M(0x111111),-12,14.1,12);boxm(rd,4,1,4,M(0x111111),8,14.3,9);
+// LCD + vetro con faccia animata
+const cv=document.createElement("canvas");cv.width=cv.height=256;const x=cv.getContext("2d");
+function face(t){x.fillStyle="#000";x.fillRect(0,0,256,256);const gr=x.createLinearGradient(60,80,200,160);gr.addColorStop(0,"#8b7cff");gr.addColorStop(1,"#4fd1ff");x.fillStyle=gr;x.shadowColor="#6fb8ff";x.shadowBlur=22;
+ const bl=Math.abs(Math.sin(t*.0012))>.97?.15:1;[[92],[164]].forEach(([c])=>{x.beginPath();x.ellipse(c,112,20,32*bl,0,0,Math.PI*2);x.fill()});
+ x.shadowBlur=0;x.fillStyle="#9ba4b8";x.font="600 18px system-ui";x.textAlign="center";x.fillText("ti ascolto…",128,190)}
+face(0);const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+const lc=part("lcd","LCD + touch","#4fd1ff","Schermo GC9A01 240x240 con touch CHSC6X: Ø43 x 3,05 mm dal datasheet. È lui che decide il diametro del pin.",5);
+cylm(lc,21.5,2.1,M(0x0b0b0b),0,16.85);const fc=new THREE.Mesh(new THREE.CircleGeometry(16.4,72),new THREE.MeshBasicMaterial({map:tex}));fc.rotation.x=-Math.PI/2;fc.position.y=17.91;lc.add(fc);
+cylm(lc,21.5,.95,M(0xbfd7ff,{opacity:.22,roughness:0,metalness:0,depthWrite:false}),0,18.38);
+// quote
+const dims=new THREE.Group();root.add(dims);
+function lbl(t,px,py,pz){const c=document.createElement("canvas");c.width=256;c.height=80;const g=c.getContext("2d");g.fillStyle="rgba(42,37,80,.92)";g.beginPath();g.roundRect(4,8,248,64,30);g.fill();
+ g.strokeStyle="#8b7cff";g.lineWidth=3;g.stroke();g.fillStyle="#fff";g.font="700 36px system-ui";g.textAlign="center";g.textBaseline="middle";g.fillText(t,128,42);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(13,4,1);s.position.set(px,py,pz);s.renderOrder=9;dims.add(s)}
+const lm=new THREE.LineBasicMaterial({color:0x8b7cff,depthTest:false});
+const line=(a)=>{const g=new THREE.BufferGeometry().setFromPoints(a.map(p=>new THREE.Vector3(...p)));const l=new THREE.Line(g,lm);l.renderOrder=8;dims.add(l)};
+line([[-23,22,0],[23,22,0]]);line([[-23,20.5,0],[-23,23.5,0]]);line([[23,20.5,0],[23,23.5,0]]);lbl("Ø 46 mm",0,25.5,0);
+line([[27,0,0],[27,19.25,0]]);line([[25.5,0,0],[28.5,0,0]]);line([[25.5,19.25,0],[28.5,19.25,0]]);lbl("≈ 19 mm",35,9.6,0);
+// esploso
+let ex=0,exT=0,showCase=true,showDims=true,sel=null;
+const ctr=new THREE.Vector3(0,9.6,0);
+function apply(){parts.forEach(p=>{p.position.y=p.userData.lev*ex*10;const on=!sel||sel===p.userData.k;
+ p.visible=(p.userData.k!="cassa"||showCase)&&(!sel||on||p.userData.k=="cassa");
+ p.traverse(m=>{if(m.material&&m.material.userData.o==null)m.material.userData.o=m.material.opacity;if(m.material)m.material.opacity=on?m.material.userData.o:.08})});
+ dims.visible=showDims&&ex<.05&&!sel;ctr.y=9.6+ex*25}
+// rotazione col dito
+let yaw=-.7,pitch=.55,dist=125,auto=true;const pts=new Map();let pd=0;
+const cvs=R.domElement;
+cvs.addEventListener("pointerdown",e=>{cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);auto=false;if(pts.size==2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cvs.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
+ if(pts.size==1){yaw-=(e.clientX-o[0])*.01;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-o[1])*.01))}
+ pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size==2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)dist=Math.max(70,Math.min(320,dist*pd/d));pd=d}});
+const up=e=>{pts.delete(e.pointerId);pd=0};cvs.addEventListener("pointerup",up);cvs.addEventListener("pointercancel",up);
+cvs.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(70,Math.min(320,dist*(1+e.deltaY*.001)));auto=false},{passive:false});
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener("resize",size);size();
+// comandi
+const exr=document.getElementById("ex"),exv=document.getElementById("exv"),bA=document.getElementById("bA"),bE=document.getElementById("bE");
+const setEx=v=>{exT=v/100;exr.value=v;exv.textContent=Math.round(v)+"%";bA.classList.toggle("on",v==0);bE.classList.toggle("on",v==100)};
+exr.oninput=()=>setEx(+exr.value);bA.onclick=()=>setEx(0);bE.onclick=()=>setEx(100);
+document.getElementById("bQ").onclick=e=>{showDims=!showDims;e.target.classList.toggle("on",showDims)};
+document.getElementById("bC").onclick=e=>{showCase=!showCase;e.target.classList.toggle("on",showCase)};
+const chips=document.getElementById("chips"),pdesc=document.getElementById("pdesc");
+parts.forEach(p=>{const b=document.createElement("button");b.innerHTML=`<i style="background:${p.userData.col}"></i>`;b.append(p.userData.name);
+ b.onclick=()=>{sel=sel===p.userData.k?null:p.userData.k;[...chips.children].forEach(c=>c.classList.toggle("on",c===b&&sel));pdesc.textContent=sel?p.userData.desc:"Tocca un pezzo qui sopra per vederlo da solo e leggere cos'è."};chips.append(b)});
+// ciclo
+let t0=performance.now();window.__aipin3d={frames:0};
+(function loop(t){requestAnimationFrame(loop);ex+=(exT-ex)*.12;if(Math.abs(exT-ex)<.001)ex=exT;apply();
+ if(auto)yaw+=.004;const cp=Math.cos(pitch);const de=dist*(1+ex*.55);C.position.set(ctr.x+de*cp*Math.sin(yaw),ctr.y+de*Math.sin(pitch),ctr.z+de*cp*Math.cos(yaw));C.lookAt(ctr);
+ if(t-t0>120){face(t);tex.needsUpdate=true;t0=t}R.render(S,C);window.__aipin3d.frames++;window.__aipin3d.ex=ex})(0);
+}catch(e){console.error(e);err.style.display="flex";err.textContent="Il 3D non parte su questo telefono ("+e.message+"). Sotto trovi la sezione con le stesse misure."}
+</script>
+
+</body>
+</html>
