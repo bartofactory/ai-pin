@@ -89,6 +89,9 @@ a{color:var(--ac2)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
 svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mk{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx);margin:14px 0;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(139,124,255,.25),rgba(79,209,255,.15));border:1px solid rgba(139,124,255,.5);box-shadow:var(--sh)}
+.mk svg{width:28px;height:28px;stroke:var(--ac2);flex:none}
+.mk small{display:block;color:var(--mu);font-size:13px}
 </style>
 </head>
 <body>
@@ -108,6 +111,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M3 8l4-5 4 5M13 8l4-5 4 5M3 8a4 4 0 0 0 8 0M13 8a4 4 0 0 0 8 0"/></symbol>
  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+
+ <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
 </svg>
 
 <nav id="nav">
@@ -124,6 +129,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
   <p class="sub">Un ciondolo tondo che registra sempre, tiene l'audio in memoria e lo manda da solo al tuo server via Wi-Fi quando sei a casa o in ufficio. Il telefono, via Bluetooth, gli dà l'ora e la posizione. Ha un display a colori con occhi e scritte, e vibra. Prezzi e consumi sono stime da controllare.</p>
   <div class="stats"><div><b>38 mm</b><span>disco, 12 mm di spessore</span></div><div><b>2-3 gg</b><span>autonomia stimata</span></div><div><b>Wi-Fi+BT</b><span>nRF5340 + nRF7002</span></div></div>
 </header>
+<a class="mk" href="mercato.html"><svg class="i"><use href="#i-trend"/></svg><span><b>Ricerca di mercato</b><small>Cosa vende, cosa è fallito, forme, interazioni e kit minimo</small></span></a>
 
 <!-- ================= 3D ================= -->
 <section id="d3">
@@ -719,6 +725,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 </div>
 </section>
 </div>
+<a class="mk" href="mercato.html"><svg class="i"><use href="#i-trend"/></svg><span><b>Ricerca di mercato</b><small>Cosa vende, cosa è fallito, forme, interazioni e kit minimo</small></span></a>
 <footer>Prezzi e consumi sono stime: controllali sul posto e misurali con il PPK2.</footer>
 </main>
 

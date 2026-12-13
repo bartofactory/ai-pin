@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>AI pin: il mercato</title>
+<style>
+:root{--bg:#0a0c12;--bg2:#10131c;--card:#151925;--card2:#1a1f2e;--line:#262c3d;--tx:#eef1f7;--mu:#9ba4b8;--ac:#8b7cff;--ac2:#4fd1ff;--ok:#34d399;--wa:#f5b84b;--rd:#f87171;--grad:linear-gradient(135deg,#8b7cff 0%,#4fd1ff 100%);--sh:0 10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.03) inset}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(79,209,255,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Inter,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:720px;margin:0 auto}
+.seg button{flex:1;font:inherit;font-size:15px;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 6px;font-weight:600;transition:all .25s}
+.seg button.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
+.nl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px auto 0;max-width:720px}
+.nl::-webkit-scrollbar{display:none}
+.nl[hidden]{display:none}
+nav a{flex:none;color:var(--tx);text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);transition:all .2s}
+nav a.on{background:#2a2550;border-color:var(--ac);color:#fff}
+main{max-width:720px;margin:0 auto;padding:12px 14px}
+.hero{padding:18px 2px 4px}
+.kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2)}
+h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.02em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:22px;margin:36px 2px 12px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+h2 .ic{width:34px;height:34px;border-radius:11px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(139,124,255,.3)}
+h2 .ic svg{width:19px;height:19px;stroke:#0a0c12}
+h3{font-size:17px;margin:0 0 6px;letter-spacing:-.005em}
+.sub{color:var(--mu);margin:0 2px 12px;font-size:15px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:20px}
+.card li{margin:4px 0}
+.hl{border-color:rgba(139,124,255,.55);background:linear-gradient(180deg,#1f1b3a,#161a28)}
+.mu{color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;margin:0 4px 6px 0;letter-spacing:.02em}
+.t1{background:#3a2a10;color:var(--wa)}.t2{background:#13304a;color:#7cc4ff}.t3{background:#123826;color:var(--ok)}.t4{background:#3a1717;color:var(--rd)}.t5{background:#2a2550;color:#c4bbff}
+.prz{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.prz div{background:#0d1018;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--mu)}
+.prz div b{display:block;font-size:15px;color:var(--tx);margin:1px 0}
+.verd{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(52,211,153,.1);color:#a7f3d0;border:1px solid rgba(52,211,153,.25)}
+.verd.on{background:rgba(124,196,255,.1);color:#bfdbfe;border-color:rgba(124,196,255,.25)}
+code,pre{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:#0b0d14;border:1px solid var(--line);padding:1px 5px;border-radius:6px;word-break:break-word}
+pre{background:#0b0d14;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;margin:8px 0;white-space:pre}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:36px!important;margin:12px 0!important}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:9px;background:var(--grad);color:#0a0c12;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.warn{border-color:#5a4313;background:linear-gradient(180deg,#221b0e,#1a150b)}
+.warn h3{color:var(--wa)}
+#v3d{position:relative;height:min(92vw,440px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#262d48 0%,#121522 55%,#0a0c12 100%);border:1px solid var(--line);touch-action:none;box-shadow:var(--sh),0 0 60px rgba(139,124,255,.15)}
+#v3d canvas{display:block;width:100%!important;height:100%!important}
+#v3d .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mu);pointer-events:none;background:rgba(10,12,18,.6);padding:3px 8px;border-radius:99px}
+#v3d .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mu)}
+.btns{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.btns button{flex:1;min-width:120px;font:inherit;font-size:15px;font-weight:600;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px;transition:all .2s}
+.btns button.on{background:var(--grad);color:#0a0c12;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 11px;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:5px;display:inline-block}
+.chips button.on{border-color:var(--ac);background:#2a2550}
+#pdesc{min-height:3.2em;font-size:14px;color:var(--mu);margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.chk label:first-child{border-top:0}
+.chk input{width:21px;height:21px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.chk label.done span{text-decoration:line-through;color:var(--mu)}
+.chk .grp{font-size:12px;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 2px}
+.zh{font-size:21px;line-height:1.35}
+.zh small{display:block;font-size:13px;color:var(--mu)}
+.diag{width:100%;height:auto;display:block;margin:8px 0}
+.tw{overflow-x:auto;margin:6px -4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-top:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:600}
+td.y{color:var(--ok)}td.n{color:var(--rd)}
+a{color:var(--ac2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:11.5px;color:var(--mu)}
+.flow{display:grid;gap:8px;margin:8px 0}
+.flow div{display:flex;gap:12px;align-items:flex-start;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.flow svg{width:22px;height:22px;flex:none;stroke:var(--ac2);margin-top:1px}
+.opt{display:grid;gap:10px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.seg a.segl{flex:1;text-align:center;font-size:15px;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 6px;font-weight:600;transition:all .25s}
+.seg a.segl.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
+.big{font-size:19px;line-height:1.35;margin:2px 0 10px;letter-spacing:-.01em}
+.big b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticks{list-style:none;padding:0!important}
+.ticks li{position:relative;padding-left:26px;margin:9px 0!important}
+.ticks li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:4px;background:var(--grad)}
+.tl{position:relative;margin:6px 0 0 8px;padding-left:20px;border-left:2px solid var(--line)}
+.ev{position:relative;display:flex;flex-direction:column;gap:2px;margin:0 0 14px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:var(--sh)}
+.ev:before{content:"";position:absolute;left:-28px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(139,124,255,.6)}
+.ev.bad:before{background:var(--rd);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(248,113,113,.6)}
+.ev.good:before{background:var(--ok);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(52,211,153,.6)}
+.ev.next{border-style:dashed}.ev.next:before{background:var(--ac2)}
+.ev .yr{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac2)}
+.ev p{margin:2px 0 0;color:var(--mu);font-size:14.5px}
+.vs{display:grid;gap:10px}
+@media(min-width:600px){.vs,.grid2{grid-template-columns:1fr 1fr}}
+.vs .card{margin:0}
+.vs ul{list-style:none;padding:0!important}
+.vs li{padding:7px 0 7px 28px!important;position:relative;border-top:1px dashed var(--line);margin:0!important;font-size:15px}
+.vs li:first-child{border-top:0}
+.yes{border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,#10261e,#121a19)}.yes h3{color:var(--ok)}
+.no{border-color:rgba(248,113,113,.35);background:linear-gradient(180deg,#2a1416,#1a1314)}.no h3{color:var(--rd)}
+.yes li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.no li:before{content:"✕";position:absolute;left:4px;color:var(--rd);font-weight:800}
+.pc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
+.pc::-webkit-scrollbar{display:none}
+.p{flex:0 0 74%;max-width:280px;scroll-snap-align:start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px}
+.ph b{font-size:16.5px;line-height:1.2}
+.ph .tag{margin:0;flex:none}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
+dt{color:var(--mu)}dd{margin:0}
+.grid2{display:grid;gap:10px}.grid2 .card{margin:0}
+.ti{width:38px;height:38px;border-radius:12px;background:rgba(139,124,255,.14);border:1px solid rgba(139,124,255,.35);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ti svg{width:20px;height:20px;stroke:var(--ac2)}
+.ix{display:grid;gap:8px}
+.it{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--sh)}
+.it p{margin:2px 0 0;color:var(--mu);font-size:14.5px}
+.v{flex:none;min-width:54px;text-align:center;font-size:12px;font-weight:800;padding:5px 6px;border-radius:10px;margin-top:1px}
+.v.y{background:rgba(52,211,153,.14);color:var(--ok)}.v.m{background:rgba(124,196,255,.14);color:#7cc4ff}.v.n{background:rgba(245,184,75,.14);color:var(--wa)}
+.flow4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.flow4 div{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:12px 8px;font-size:13.5px}
+.flow4 svg{width:26px;height:26px;stroke:var(--ac2)}
+.uc .tag{margin-bottom:4px}
+.ff{display:grid;gap:10px}@media(min-width:600px){.ff{grid-template-columns:1fr 1fr}}
+.ff .card{margin:0}
+.fh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.fh h3{margin:0}
+.fi{width:46px;height:46px;flex:none;fill:none;stroke:var(--ac2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:5px}
+.pp p{margin:5px 0;padding-left:24px;position:relative;font-size:14.5px}
+.pro:before{content:"+";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.con:before{content:"−";position:absolute;left:5px;color:var(--rd);font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pills span{font-size:13.5px;padding:6px 11px;border-radius:99px;background:#2a2550;border:1px solid rgba(139,124,255,.5)}
+.kit h3{font-size:18.5px}
+.try{margin-top:10px;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tot b{font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.src a{display:block;text-decoration:none;color:var(--tx);padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.src a small{display:block;color:var(--ac2);font-size:12px}
+.back{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx);margin:14px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(139,124,255,.25),rgba(79,209,255,.15));border:1px solid rgba(139,124,255,.5);box-shadow:var(--sh)}
+.back svg{width:28px;height:28px;stroke:var(--ac2);flex:none}
+.back small{display:block;color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+ <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+ <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol>
+ <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></symbol>
+ <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M3 8l4-5 4 5M13 8l4-5 4 5M3 8a4 4 0 0 0 8 0M13 8a4 4 0 0 0 8 0"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+
+ <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-screen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/><path d="M9 15.5c1.8 1.3 4.2 1.3 6 0"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10M12 10V3.5a1.5 1.5 0 0 1 3 0V10M15 10V5.5a1.5 1.5 0 0 1 3 0V14a8 8 0 0 1-8 8h-.5a7 7 0 0 1-5.6-2.8L2.5 16a1.6 1.6 0 0 1 2.4-2.1L9 17V11"/></symbol>
+ <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7L4 12l5 5"/></symbol>
+ <symbol id="i-vib" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+</svg>
+<nav id="nav">
+  <div class="seg"><a class="segl" href="./">Guida</a><a class="segl on" href="mercato.html">Mercato</a></div>
+  <div class="nl"><a href="#sintesi">Sintesi</a><a href="#storia">Storia</a><a href="#esito">Cosa funziona</a><a href="#prodotti">Prodotti</a><a href="#trend">Trend</a><a href="#interazioni">Interazioni</a><a href="#usi">Usi</a><a href="#forme">Forme</a><a href="#scelta">Scelta</a><a href="#kit">Kit</a><a href="#fonti">Fonti</a></div>
+</nav>
+<main>
+<header class="hero">
+  <div class="kick"><svg class="i" width="14" height="14"><use href="#i-trend"/></svg> Ricerca di mercato</div>
+  <h1>AI wearable: <span>dove va il mercato</span></h1>
+  <p class="sub">Cosa vende, cosa è fallito, quali interazioni usano gli altri e quale forma ha senso per il tuo AI pin. In fondo, il kit minimo per provare subito. "Stima" e "deduzione" segnano quello che non viene da una fonte.</p>
+  <div class="stats"><div><b>2 mln+</b><span>registratori Plaud venduti</span></div><div><b>7 mln</b><span>occhiali Meta nel 2025</span></div><div><b>116 mln $</b><span>Humane venduto a HP</span></div></div>
+</header>
+
+<section id="sintesi">
+<h2><span class="ic"><svg class="i"><use href="#i-bulb"/></svg></span>In breve</h2>
+<div class="card hl reveal">
+  <div class="big">Vende chi ha <b>uno scopo chiaro</b>. Chi ha provato a <b>sostituire il telefono</b> è fallito.</div>
+  <ul class="ticks">
+    <li><b>Il registratore che fa una cosa sola vince.</b> Plaud vende note di riunione: oltre 2 milioni di pezzi e 100 milioni di dollari l'anno di abbonamenti.</li>
+    <li><b>I grandi si comprano la categoria.</b> Meta ha preso Limitless e lancia il Muse Charm; Amazon ha preso Bee.</li>
+    <li><b>La prossima ondata sono ciondoli e spille</b>, anche con fotocamera: Apple e OpenAI ci lavorano per il 2027.</li>
+    <li><b>Il telefono resta il centro:</b> rete, GPS e app stanno lì. L'oggetto addosso registra, vibra e mostra poco.</li>
+  </ul>
+</div>
+</section>
+
+<section id="storia">
+<h2><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>Come ci siamo arrivati</h2>
+<div class="tl">
+  <div class="ev reveal"><span class="yr">2024</span><div><b>Humane AI Pin e Rabbit R1</b><p>Le grandi promesse: niente schermo, l'assistente fa tutto. Recensioni pessime.</p></div></div>
+  <div class="ev bad reveal"><span class="yr">feb 2025</span><div><b>Humane spento</b><p>Venduto a HP per 116 milioni di dollari. Rabbit sposta il software in un'app.</p></div></div>
+  <div class="ev reveal"><span class="yr">2025</span><div><b>Gli occhiali Meta decollano</b><p>Oltre 7 milioni venduti, l'84% del mercato. Amazon compra Bee, Friend scatena polemiche a New York.</p></div></div>
+  <div class="ev reveal"><span class="yr">dic 2025</span><div><b>Meta compra Limitless</b><p>Il pendant viene ritirato: la tecnologia passa dentro Meta.</p></div></div>
+  <div class="ev good reveal"><span class="yr">giu 2026</span><div><b>Plaud oltre 2 milioni</b><p>100 milioni di dollari l'anno di software: lo scopo chiaro paga.</p></div></div>
+  <div class="ev reveal"><span class="yr">dic 2026</span><div><b>Meta Muse Charm</b><p>Dischetto da palmo con schermo di circa 2", 5G e fotocamere, 299 dollari, solo USA. Seeed lancia il reSpeaker Clip aperto.</p></div></div>
+  <div class="ev next reveal"><span class="yr">2027</span><div><b>Apple e OpenAI</b><p>Apple lavora a un ciondolo grande come un AirTag con fotocamere; OpenAI con Jony Ive a un oggetto "calmo" senza schermo. Progetti iniziali, possono cambiare.</p></div></div>
+</div>
+</section>
+
+<section id="esito">
+<h2><span class="ic"><svg class="i"><use href="#i-scale"/></svg></span>Cosa ha funzionato e cosa no</h2>
+<div class="vs reveal">
+  <div class="card yes"><h3>Ha funzionato</h3><ul>
+    <li>Uno scopo solo e chiaro: riunioni, memoria</li>
+    <li>Prezzo basso e batteria lunga (Bee, Plaud)</li>
+    <li>Abbonamento software sopra l'hardware (Plaud)</li>
+    <li>Il telefono come compagno: app, GPS, rete</li>
+    <li>Un tasto fisico per registrare</li></ul></div>
+  <div class="card no"><h3>Non ha funzionato</h3><ul>
+    <li>Sostituire il telefono</li>
+    <li>Schermi o proiettori come interfaccia principale</li>
+    <li>Abbonamento obbligatorio senza valore chiaro (Humane)</li>
+    <li>Hardware che scalda e si scarica in poche ore</li>
+    <li>Ascolto sempre attivo senza segnale visibile (Friend)</li></ul></div>
+</div>
+</section>
+
+<section id="prodotti">
+<h2><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span>I prodotti a confronto</h2>
+<p class="sub">Scorri di lato. Prezzi in dollari dalle fonti; "n.d." dove la fonte non lo dice.</p>
+<div class="pc reveal">
+  <div class="p"><div class="ph"><b>Plaud NotePin</b><span class="tag t3">vende</span></div><dl><dt>Forma</dt><dd>spilla, ciondolo, polso</dd><dt>Schermo</dt><dd>no</dd><dt>Interazione</dt><dd>tasto, LED</dd><dt>Scopo</dt><dd>note di riunione</dd></dl></div>
+  <div class="p"><div class="ph"><b>Bee</b><span class="tag t2">Amazon</span></div><dl><dt>Forma</dt><dd>braccialetto o spilla</dd><dt>Schermo</dt><dd>no</dd><dt>Prezzo</dt><dd>circa 75 $</dd><dt>Scopo</dt><dd>memoria, promemoria</dd></dl></div>
+  <div class="p"><div class="ph"><b>Omi</b><span class="tag t5">open source</span></div><dl><dt>Forma</dt><dd>ciondolo</dd><dt>Schermo</dt><dd>no</dd><dt>Prezzo</dt><dd>129-229 $</dd><dt>Scopo</dt><dd>sempre in ascolto</dd></dl></div>
+  <div class="p"><div class="ph"><b>reSpeaker Clip</b><span class="tag t5">aperto</span></div><dl><dt>Forma</dt><dd>clip 35 mm</dd><dt>Schermo</dt><dd>mini OLED</dd><dt>Prezzo</dt><dd>76 $</dd><dt>Chip</dt><dd>nRF5340 + nRF7002</dd></dl></div>
+  <div class="p"><div class="ph"><b>Meta Muse Charm</b><span class="tag t2">nuovo</span></div><dl><dt>Forma</dt><dd>dischetto da palmo</dd><dt>Schermo</dt><dd>circa 2" touch</dd><dt>Prezzo</dt><dd>299 $, solo USA</dd><dt>Extra</dt><dd>5G, fotocamere</dd></dl></div>
+  <div class="p"><div class="ph"><b>Humane AI Pin</b><span class="tag t4">chiuso</span></div><dl><dt>Forma</dt><dd>spilla magnetica</dd><dt>Schermo</dt><dd>proiettore</dd><dt>Problema</dt><dd>scalda, illeggibile fuori</dd><dt>Fine</dt><dd>feb 2025</dd></dl></div>
+  <div class="p"><div class="ph"><b>Rabbit R1</b><span class="tag t1">ridimensionato</span></div><dl><dt>Forma</dt><dd>tascabile</dd><dt>Schermo</dt><dd>sì</dd><dt>Problema</dt><dd>scopo poco chiaro</dd><dt>Oggi</dt><dd>software in un'app</dd></dl></div>
+  <div class="p"><div class="ph"><b>Friend</b><span class="tag t4">polemiche</span></div><dl><dt>Forma</dt><dd>ciondolo</dd><dt>Schermo</dt><dd>no</dd><dt>Problema</dt><dd>ascolto senza segnale</dd><dt>Scopo</dt><dd>compagnia</dd></dl></div>
+</div>
+</section>
+
+<section id="trend">
+<h2><span class="ic"><svg class="i"><use href="#i-trend"/></svg></span>Tendenze da tenere a mente</h2>
+<div class="grid2">
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-mic"/></svg></div><h3>Sempre in ascolto</h3><p>È la funzione che piace e quella che fa paura. Il Garante europeo (EDPB, ottobre 2026) chiede che gli occhiali smart segnalino quando registrano. In Europa: luce visibile, tasto muto fisico, audio non conservato oltre il necessario. <span class="mu">Deduzione sulle regole GDPR, da verificare con un legale se diventa un prodotto.</span></p></div>
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-bolt"/></svg></div><h3>Agenti che fanno cose</h3><p>L'assistente manda e prenota, ma chiede l'ok: il Muse Charm lo fa per acquisti e messaggi. Vibrazione più un tocco per confermare è l'interazione naturale.</p></div>
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-chip"/></svg></div><h3>Un po' di AI sul chip</h3><p>Rilevamento della voce e parola chiave si spostano sul dispositivo; il ragionamento resta sul server. Per te: voce e parola chiave sul pin, tutto il resto sul tuo server.</p></div>
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-wifi"/></svg></div><h3>SIM o telefono</h3><p>Solo il Muse Charm ha il 5G; gli altri usano il telefono. La SIM costa, consuma e complica le certificazioni. Per te: telefono più Wi-Fi.</p></div>
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-screen"/></svg></div><h3>Schermo sì o no</h3><p>Quasi tutti sono senza schermo. Chi lo ha lo usa per dare un volto all'agente o per stato e conferme. Un piccolo display tondo con stato, una faccia e una riga di testo ti distingue, ma va tenuto spento quasi sempre.</p></div>
+</div>
+</section>
+
+<section id="interazioni">
+<h2><span class="ic"><svg class="i"><use href="#i-hand"/></svg></span>Interazioni</h2>
+<p class="sub">Cosa usano gli altri e cosa consiglio per il tuo pin.</p>
+<div class="ix">
+  <div class="it reveal"><span class="v y">Sì</span><div><b>Tasto fisico</b><p>Plaud, Bee, Omi. Premi per avviare o fermare, tieni premuto per parlare all'assistente.</p></div></div>
+  <div class="it reveal"><span class="v y">Sì</span><div><b>Tocco e scorrimento</b><p>Muse Charm, orologi. Scorri per cambiare schermata o conversazione.</p></div></div>
+  <div class="it reveal"><span class="v y">Sì</span><div><b>Vibrazione</b><p>Orologi, reSpeaker Clip. Conferme, avvisi discreti, "ho capito".</p></div></div>
+  <div class="it reveal"><span class="v y">Sì</span><div><b>LED di registrazione</b><p>Plaud, Friend. Serve per dire "sto registrando": in Europa è d'obbligo.</p></div></div>
+  <div class="it reveal"><span class="v y">Sì</span><div><b>Gesti con il sensore di movimento</b><p>Orologi. Quasi gratis: doppio tocco sulla cassa per segnare un momento.</p></div></div>
+  <div class="it reveal"><span class="v m">Dock</span><div><b>Manopola o corona</b><p>Apple Watch, knob Waveshare. Ottima sulla scrivania per scorrere le conversazioni; forse sul ciondolo.</p></div></div>
+  <div class="it reveal"><span class="v m">Con tasto</span><div><b>Voce e parola chiave</b><p>Tutti. Sì, ma sempre con un tasto in alternativa.</p></div></div>
+  <div class="it reveal"><span class="v n">Opz.</span><div><b>Speaker</b><p>Muse Charm, Apple (voci). Meglio le cuffie Bluetooth del telefono.</p></div></div>
+</div>
+<div class="card hl reveal"><h3>Cambiare conversazione</h3>
+<div class="flow4"><div><svg class="i"><use href="#i-swipe"/></svg><span>Scorri o ruoti per scegliere</span></div><div><svg class="i"><use href="#i-hand"/></svg><span>Tocchi per entrare</span></div><div><svg class="i"><use href="#i-vib"/></svg><span>Vibra per confermare</span></div><div><svg class="i"><use href="#i-screen"/></svg><span>Il nome appare sul display</span></div></div>
+<p class="mu">Deduzione: nessuno lo fa ancora così su un ciondolo.</p></div>
+</section>
+
+<section id="usi">
+<h2><span class="ic"><svg class="i"><use href="#i-target"/></svg></span>Casi d'uso</h2>
+<div class="grid2">
+  <div class="card uc reveal"><span class="tag t3">il più forte</span><h3>Memoria personale</h3><p>Registra tutto, il server trascrive e riassume, e tu cerchi "cosa ha detto X martedì". È quello che vendono Omi, Bee e Limitless.</p></div>
+  <div class="card uc reveal"><span class="tag t3">quello che rende</span><h3>Riunioni e ufficio</h3><p>Note e azioni dopo ogni riunione: il caso di Plaud.</p></div>
+  <div class="card uc reveal"><span class="tag t5">nessun leader</span><h3>Scrivania</h3><p>Sul dock lo stesso oggetto diventa un cruscotto: prossima riunione, avvisi, "sto registrando", conversazioni da scorrere con la manopola, conferme dell'agente. I desk companion crescono come gadget (LOONA DeskMate circa 550 mila dollari su Kickstarter, EMO, Eilik).</p></div>
+  <div class="card uc reveal"><span class="tag t2">già tuo</span><h3>Traduzione</h3><p>Due microfoni più il tuo traduttore live: il testo appare sul telefono o sul display.</p></div>
+  <div class="card uc reveal"><span class="tag t2">in giro</span><h3>Mobilità</h3><p>Note vocali al volo, promemoria, posizione presa dal telefono.</p></div>
+  <div class="card uc reveal"><span class="tag t4">non ora</span><h3>Salute</h3><p>Servono sensori e regole mediche: fuori scopo.</p></div>
+</div>
+</section>
+
+<section id="forme">
+<h2><span class="ic"><svg class="i"><use href="#i-circle"/></svg></span>Le forme possibili</h2>
+<div class="ff">
+  <div class="card reveal"><div class="fh"><svg viewBox="0 0 48 48" class="fi"><path d="M14 4c0 10 4 14 10 16M34 4c0 10-4 14-10 16"/><circle cx="24" cy="31" r="11"/></svg><h3>Ciondolo al collo</h3></div><div class="pp"><p class="pro">Audio buono, mani libere, sempre addosso</p><p class="con">Display poco visibile, si gira</p></div></div>
+  <div class="card reveal"><div class="fh"><svg viewBox="0 0 48 48" class="fi"><circle cx="24" cy="26" r="13"/><path d="M18 8h12v6H18z"/></svg><h3>Clip o spilla magnetica</h3></div><div class="pp"><p class="pro">Audio ottimo vicino alla bocca, passa da giacca a borsa</p><p class="con">Il magnete pesa, può cadere</p></div></div>
+  <div class="card reveal"><div class="fh"><svg viewBox="0 0 48 48" class="fi"><circle cx="24" cy="28" r="14"/><circle cx="24" cy="8" r="4"/><path d="M24 12v2"/></svg><h3>Dischetto da tasca o portachiavi</h3></div><div class="pp"><p class="pro">Schermo più grande, niente da indossare</p><p class="con">In tasca registra male</p></div></div>
+  <div class="card reveal"><div class="fh"><svg viewBox="0 0 48 48" class="fi"><circle cx="24" cy="20" r="12"/><path d="M8 40h32l-4-8H12z"/></svg><h3>Dischetto da scrivania o dock</h3></div><div class="pp"><p class="pro">Display grande, manopola, sempre alimentato</p><p class="con">Non ti segue</p></div></div>
+  <div class="card reveal"><div class="fh"><svg viewBox="0 0 48 48" class="fi"><ellipse cx="24" cy="26" rx="12" ry="10"/><ellipse cx="24" cy="26" rx="7" ry="5"/></svg><h3>Anello</h3></div><div class="pp"><p class="pro">Discreto, note sussurrate</p><p class="con">Niente display, batteria minuscola</p></div></div>
+  <div class="card reveal"><div class="fh"><svg viewBox="0 0 48 48" class="fi"><rect x="16" y="14" width="16" height="20" rx="5"/><path d="M19 4h10v10M19 44h10V34"/></svg><h3>Polso</h3></div><div class="pp"><p class="pro">Si guarda bene, vibrazione naturale</p><p class="con">Il posto dell'orologio è già occupato</p></div></div>
+</div>
+</section>
+
+<section id="scelta">
+<h2><span class="ic"><svg class="i"><use href="#i-star"/></svg></span>La raccomandazione</h2>
+<p class="sub">Deduzione dalla ricerca, non da una fonte.</p>
+<div class="card hl reveal"><span class="tag t5">1 · la scelta</span><h3>Dischetto tondo da 35-45 mm, addosso e sul dock</h3><p>Si aggancia con una clip magnetica o come ciondolo e si appoggia su un dock da scrivania. Addosso registra e vibra; sul dock si ricarica, scarica l'audio via Wi-Fi e fa da cruscotto. Oggi nessuno ha questa combinazione.</p></div>
+<div class="card reveal"><span class="tag t2">2 · il primo prototipo</span><h3>Oggetto da scrivania con manopola e display tondo</h3><p>Esiste quasi pronto (kit A): provi le interazioni senza il problema della batteria.</p></div>
+<div class="card warn reveal"><h3>Da evitare per ora</h3><p>SIM, fotocamera, anello.</p></div>
+<div class="card reveal"><h3>Interazioni scelte</h3><div class="pills"><span>Tasto fisico</span><span>Tocco e scorrimento</span><span>Manopola sul dock</span><span>Vibrazione</span><span>LED di registrazione</span><span>Doppio tocco</span></div></div>
+</section>
+
+<section id="kit">
+<h2><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span>Kit minimo per provare subito</h2>
+<p class="sub">Due schede Waveshare (azienda di Shenzhen). Dollari dallo store Waveshare; i prezzi in RMB su Taobao e al SEG sono stime, di solito più bassi del cambio.</p>
+<div class="card kit reveal">
+  <span class="tag t2">Kit A · scrivania</span><h3>ESP32-S3-Knob-Touch-LCD-1.8</h3>
+  <p>Un pezzo solo, tutto incluso: LCD tondo 1.8" 360x360 touch, manopola rotante, vibrazione con driver DRV2605, microfono, microSD, Wi-Fi e Bluetooth, USB-C, cassa in metallo, batteria da 800 mAh. Niente sensore di movimento né speaker (uscita jack 3.5).</p>
+  <div class="prz"><div>Store Waveshare<b>45-47 $</b></div><div>Taobao (stima)<b>280-350 RMB</b></div></div>
+  <div class="verd">Prendi la versione con batteria e cassa.</div>
+  <div class="try"><b>Cosa provi:</b> giri la manopola per cambiare conversazione, tocchi per entrare, vibra per confermare, cambi schermata, registri su microSD e mandi al server via Wi-Fi.</div>
+</div>
+<div class="card kit reveal">
+  <span class="tag t5">Kit B · da indossare</span><h3>ESP32-S3-Touch-AMOLED-1.75C</h3>
+  <p>AMOLED tondo 1.75" 466x466 touch, due microfoni con cancellazione dell'eco, sensore di movimento (gesti e doppio tocco), orologio, gestione batteria AXP2101, cassa in alluminio da badge, due tasti laterali. Vibrazione e microSD non dichiarate.</p>
+  <div class="prz"><div>Store Waveshare<b>40-42 $</b></div><div>Taobao (stima)<b>250-320 RMB</b></div></div>
+  <div class="verd">Prendi lo SKU con batteria (33691).</div>
+  <div class="verd on">Per la vibrazione aggiungi un DRV2605L (10-20 RMB, stima) e 2-3 motorini a moneta da 8-10 mm (2-5 RMB l'uno, stima). Prima controlla sullo schema Waveshare se ci sono pad I2C liberi dove saldarli, o chiedilo al banco.</div>
+  <div class="try"><b>Cosa provi:</b> la versione da indossare: scorri sul display, tasto per parlare, doppio tocco, faccia animata sull'AMOLED, registrazione e invio.</div>
+</div>
+<div class="card reveal" id="lista"><h3>Lista della spesa</h3><div class="chk" id="chk"></div>
+<div class="tot"><span>Totale (stima)</span><b>600-800 RMB</b></div></div>
+<div class="grid2">
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-map"/></svg></div><h3>Dove a Shenzhen</h3><p>Negozio Taobao ufficiale Waveshare (微雪电子) o Seeed, consegna in albergo in 1-2 giorni. Oppure i banchi del SEG Electronics Market a Huaqiangbei: chiedi i codici esatti dei modelli.</p></div>
+  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-home"/></svg></div><h3>Dall'Italia</h3><p>Sullo store Waveshare 45-50 dollari l'uno più spedizione e dogana. Da rivenditori terzi molto di più (Newegg fino a 90-124 dollari).</p></div>
+</div>
+</section>
+
+<section id="fonti">
+<h2><span class="ic"><svg class="i"><use href="#i-link"/></svg></span>Fonti</h2>
+<div class="card reveal src">
+<p class="mu">Molte guide sui wearable sono scritte da produttori o affiliati: i numeri di vendita affidabili sono pochi (Plaud, Meta).</p>
+<a href="https://techcrunch.com/2026/06/16/plaud-says-its-software-business-topped-100m-in-arr-after-shipping-over-2m-ai-notetakers/">Plaud: 2 milioni di dispositivi e 100 milioni di ricavi ricorrenti<small>techcrunch.com</small></a>
+<a href="https://www.layer3labs.io/guides/best-ai-wearable-pendants-2026">Panoramica wearable 2026: Limitless, Bee, Omi, Plaud<small>layer3labs.io</small></a>
+<a href="https://www.intriq.app/blog/best-ai-wearables/">Panoramica AI wearable<small>intriq.app</small></a>
+<a href="https://fortune.com/2025/02/20/the-downfall-of-ai-startup-humane-reveals-the-perils-of-the-ai-race">La caduta di Humane<small>fortune.com</small></a>
+<a href="https://www.engadget.com/ai/the-humane-ai-pin-debacle-is-a-reminder-that-ai-alone-doesnt-make-a-compelling-product-190119112.html">Humane: l'AI da sola non fa un prodotto<small>engadget.com</small></a>
+<a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/amp/">Meta Muse Charm<small>about.fb.com</small></a>
+<a href="https://uploadvr.com/meta-essilorluxottica-sold-7-million-smart-glasses-in-2025/">Occhiali Meta: 7 milioni nel 2025<small>uploadvr.com</small></a>
+<a href="https://www.macrumors.com/2026/02/17/apple-ai-wearable-development/">Apple: ciondolo e altri wearable AI<small>macrumors.com</small></a>
+<a href="https://www.macrumors.com/2026/02/20/jony-ive-openai-smart-speaker-2027/">OpenAI e Jony Ive<small>macrumors.com</small></a>
+<a href="https://fortune.com/2025/10/03/friend-ai-necklace-review-avi-schiffmann/">Friend e le polemiche a New York<small>fortune.com</small></a>
+<a href="https://www.aljazeera.com/news/2026/10/13/eu-watchdog-urges-smart-glasses-to-clearly-signal-when">EDPB: gli occhiali smart devono segnalare quando registrano<small>aljazeera.com</small></a>
+<a href="https://www.cnx-software.com/2026/04/20/loona-deskmate-an-iphone-powered-ai-desk-companion-that-doubles-as-a-165w-gan-charging-station/">LOONA DeskMate, desk companion<small>cnx-software.com</small></a>
+<a href="https://www.seeedstudio.com/respeaker-clip-wearable-ai-recorder.html">Seeed reSpeaker Clip<small>seeedstudio.com</small></a>
+<a href="https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm">Waveshare ESP32-S3-Knob-Touch-LCD-1.8<small>waveshare.com</small></a>
+<a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.75C">Waveshare ESP32-S3-Touch-AMOLED-1.75C<small>docs.waveshare.com</small></a>
+</div>
+<a class="back reveal" href="./"><svg class="i"><use href="#i-cube"/></svg><span><b>Torna alla guida</b><small>3D, lista della spesa, collegamenti, firmware</small></span></a>
+</section>
+
+<footer>Prezzi e numeri sono stime o vengono dalle fonti citate: controllali prima di comprare.</footer>
+</main>
+
+<script>
+const LIST=[["Schede"],"Kit A: ESP32-S3-Knob-Touch-LCD-1.8 con batteria e cassa","Kit B: ESP32-S3-Touch-AMOLED-1.75C con batteria (SKU 33691)",["Vibrazione per il kit B"],"2 moduli DRV2605L","4 motorini a moneta 8-10 mm",["Accessori"],"2 microSD da 32 GB","2 cavi USB-C dati","Saldatore piccolo e fili sottili (se mancano a Milano)"];
+let st={};try{st=JSON.parse(localStorage.getItem("aipin-mercato-kit")||"{}")}catch(e){}
+const ck=document.getElementById("chk");
+LIST.forEach(t=>{if(Array.isArray(t)){const g=document.createElement("div");g.className="grp";g.textContent=t[0];ck.append(g);return}
+ const l=document.createElement("label");if(st[t])l.className="done";l.innerHTML=`<input type="checkbox" ${st[t]?"checked":""}><span></span>`;l.querySelector("span").textContent=t;
+ l.querySelector("input").onchange=e=>{st[t]=e.target.checked;l.className=st[t]?"done":"";try{localStorage.setItem("aipin-mercato-kit",JSON.stringify(st))}catch(e){}};ck.append(l)});
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
+const links=[...document.querySelectorAll(".nl a")];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));a&&a.parentElement.scrollTo({left:a.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
