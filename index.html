@@ -117,7 +117,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 <nav id="nav">
   <div class="seg"><button id="ts" class="on">Semplice · Wi-Fi</button><button id="tc">Stile Meta Charm</button></div>
-  <div class="nl" id="nl-s"><a href="#d3">3D</a><a href="#idea">Idea</a><a href="#scelta">Scelta</a><a href="#compra">Compra</a><a href="#spesa">Lista</a><a href="#hqb">Huaqiangbei</a><a href="#collega">Collega</a><a href="#firmware">Firmware</a><a href="#ota">OTA</a><a href="#milano">Milano</a></div>
+  <div class="nl" id="nl-s"><a href="#d3">3D</a><a href="#idea">Idea</a><a href="#scelta">Scelta</a><a href="#compra">Compra</a><a href="#spesa">Lista</a><a href="#hqb">Huaqiangbei</a><a href="#collega">Collega</a><a href="#firmware">Firmware</a><a href="#imu">IMU</a><a href="#ota">OTA</a><a href="#milano">Milano</a></div>
   <div class="nl" id="nl-c" hidden><a href="#c-cosa">Cos'è</a><a href="#c-confronto">Confronto</a><a href="#c-arch">Come</a><a href="#c-compra">Compra</a><a href="#c-lista">Lista</a><a href="#c-fw">Firmware</a></div>
 </nav>
 <main>
@@ -131,7 +131,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 </header>
 <a class="mk" href="mercato.html"><svg class="i"><use href="#i-trend"/></svg><span><b>Ricerca di mercato</b><small>Cosa vende, cosa è fallito, forme, interazioni e kit minimo</small></span></a>
 <a class="mk" href="lista.html"><svg class="i"><use href="#i-cart"/></svg><span><b>Lista della spesa</b><small>Il pin più piccolo, pezzo per pezzo, da spuntare</small></span></a>
-<a class="mk" href="assemblaggio.html"><svg class="i"><use href="#i-cube"/></svg><span><b>Montaggio in 3D</b><small>Come si collegano i pezzi per il minimo ingombro</small></span></a>
+<a class="mk" href="3d.html"><svg class="i"><use href="#i-cube"/></svg><span><b>Il pin in 3D, forma B</b><small>Il ciottolo con la base tagliata: pezzi, sul tavolo, UI sempre dritta</small></span></a>
+<a class="mk" href="assemblaggio.html"><svg class="i"><use href="#i-plug"/></svg><span><b>Montaggio</b><small>Misure, collegamenti pin a pin, IMU, cassa da stampare</small></span></a>
 <a class="mk" href="mappa.html"><svg class="i"><use href="#i-map"/></svg><span><b>Dove comprare a Huaqiangbei</b><small>Mappa, edifici, piani e frasi in cinese per ogni pezzo</small></span></a>
 
 <!-- ================= 3D ================= -->
@@ -532,6 +533,136 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 <div class="card reveal">
   <h3>Solo per la grafica · Waveshare ESP32-S3</h3>
   <p>Arduino IDE 2, scheda <code>ESP32S3 Dev Module</code>, USB CDC On Boot su Enabled, PSRAM su OPI. Parti dagli esempi LVGL del <a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.32">wiki Waveshare 1.32</a>.</p>
+</div>
+</section>
+
+<!-- ================= IMU ================= -->
+<section id="imu">
+<h2><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span>Sensore di movimento: preso in mano e UI dritta</h2>
+<p class="sub">Per il pin con XIAO ESP32S3 Sense e Round Display, forma B. Il sensore è un LSM6DS3TR-C sull'I2C (D4, D5), indirizzo 0x6A. Lo vedi in 3D nella <a href="3d.html#ui">pagina 3D, modo UI dritta</a>.</p>
+
+<div class="card hl reveal">
+  <h3>Cosa fa il firmware</h3>
+  <ol class="steps">
+    <li><b>Legge</b> accelerometro e giroscopio 50 volte al secondo. Non ci sono pin liberi per gli interrupt, quindi interroga il sensore.</li>
+    <li><b>Trova il basso</b>: la parte della gravità che cade sul piano dello schermo (assi X e Y del sensore) dà l'angolo. Una media mobile toglie il tremolio della mano.</li>
+    <li><b>Gira la UI</b>: disegna tutto in un'immagine 240x240 in memoria (PSRAM) e la manda allo schermo ruotata con <code>pushRotated</code> di TFT_eSPI. Ridisegna solo se l'angolo cambia di almeno 4°.</li>
+    <li><b>Piatto</b>: se lo schermo guarda il soffitto (meno di 18° di inclinazione) la UI resta com'era; riparte sopra 27°.</li>
+    <li><b>Preso in mano</b>: dopo 30 secondi fermo, se il giroscopio supera 40°/s o l'accelerazione cambia di più di 0,15 g, accende lo schermo e dà una vibrazione corta con il DRV2605L.</li>
+  </ol>
+</div>
+
+<div class="card reveal">
+  <h3>Librerie</h3>
+  <ul>
+    <li><b>Seeed Arduino LSM6DS3</b> (Gestore librerie: "Seeed Arduino LSM6DS3"): riconosce sia LSM6DS3 sia LSM6DS3TR-C.</li>
+    <li><b>TFT_eSPI</b>, configurata per il Round Display come negli esempi Seeed (<code>Seeed_Arduino_RoundDisplay</code>).</li>
+    <li><b>Adafruit DRV2605</b> per la vibrazione.</li>
+  </ul>
+  <p class="mu">Scheda <code>XIAO_ESP32S3</code>, PSRAM su OPI: l'immagine da 240x240 occupa 115 KB e va in PSRAM.</p>
+</div>
+
+<div class="card reveal">
+  <h3>Lo sketch, essenziale</h3>
+<pre><code>#include &lt;Wire.h&gt;
+#include &lt;TFT_eSPI.h&gt;
+#include "LSM6DS3.h"
+#include "Adafruit_DRV2605.h"
+
+TFT_eSPI tft;
+TFT_eSprite ui(&amp;tft);
+LSM6DS3 imu(I2C_MODE, 0x6A);
+Adafruit_DRV2605 drv;
+
+// Montaggio: asse X del sensore verso destra, Y verso la punta, Z fuori dallo schermo.
+// Se lo monti girato, cambia solo questi segni.
+const int SX = 1, SY = 1;
+
+float fx = 0, fy = 1;        // gravità filtrata sul piano dello schermo (g)
+int shown = 0;               // angolo della UI ora sullo schermo (gradi, orario)
+bool flat = false, awake = true;
+uint32_t stillSince = 0, lastRead = 0;
+float lastA = 1;
+
+void drawUI() {              // qui disegni la tua UI, sempre dritta
+  ui.fillSprite(TFT_BLACK);
+  ui.setTextDatum(MC_DATUM);
+  ui.setTextColor(TFT_WHITE);
+  ui.drawString("ti ascolto...", 120, 150, 4);
+}
+
+void buzz() {
+  drv.setWaveform(0, 1);     // effetto 1: click forte
+  drv.setWaveform(1, 0);
+  drv.go();
+}
+
+void setup() {
+  tft.begin();
+  tft.fillScreen(TFT_BLACK);
+  tft.setPivot(120, 120);    // il centro dello schermo tondo
+  ui.createSprite(240, 240); // in PSRAM se c'è
+  imu.settings.accelRange = 2;        // ±2 g: più risoluzione
+  imu.settings.accelSampleRate = 52;
+  imu.settings.gyroRange = 245;
+  imu.settings.gyroSampleRate = 52;
+  if (imu.begin() != 0) Serial.println("IMU non trovato su 0x6A");
+  drv.begin();
+  drv.selectLibrary(1);
+  drv.setMode(DRV2605_MODE_INTTRIG);
+  drv.useERM();
+  drawUI();
+  ui.pushRotated(0);
+}
+
+void loop() {
+  if (millis() - lastRead &lt; 20) return;   // 50 volte al secondo
+  lastRead = millis();
+  float ax = SX * imu.readFloatAccelX();
+  float ay = SY * imu.readFloatAccelY();
+  float az = imu.readFloatAccelZ();
+  float gx = imu.readFloatGyroX(), gy = imu.readFloatGyroY(), gz = imu.readFloatGyroZ();
+
+  // 1. preso in mano
+  float a = sqrtf(ax*ax + ay*ay + az*az);
+  float w = sqrtf(gx*gx + gy*gy + gz*gz);
+  bool moving = w &gt; 40 || fabsf(a - lastA) &gt; 0.15;
+  lastA = a;
+  if (!moving &amp;&amp; w &lt; 5) {
+    if (!stillSince) stillSince = millis();
+    if (awake &amp;&amp; millis() - stillSince &gt; 30000) { awake = false; analogWrite(D6, 20); }
+  } else if (moving) {
+    if (!awake) { awake = true; analogWrite(D6, 255); buzz(); }
+    stillSince = 0;
+  }
+
+  // 2. dov'è il basso, con media mobile
+  fx += (ax - fx) * 0.25;
+  fy += (ay - fy) * 0.25;
+  float m = sqrtf(fx*fx + fy*fy);               // 1 = schermo verticale, 0 = piatto
+  if (flat &amp;&amp; m &gt; 0.45) flat = false;           // sin 27°
+  else if (!flat &amp;&amp; m &lt; 0.31) flat = true;      // sin 18°
+  if (flat) return;                              // piatto: la UI resta com'era
+
+  // 3. angolo della UI: il "giù" dello schermo è (-fx, -fy)
+  int target = (int)lroundf(-atan2f(-fy, -fx) * 57.2958f - 90);
+  int d = ((target - shown) % 360 + 540) % 360 - 180;
+  if (abs(d) &gt;= 4) {
+    shown = (shown + d + 360) % 360;
+    drawUI();
+    ui.pushRotated(shown);                       // orario, attorno al centro
+  }
+}</code></pre>
+  <p class="mu">Il codice usa solo funzioni che esistono nelle tre librerie (<code>readFloatAccelX</code>, <code>pushRotated</code>, <code>setWaveform</code>), ma non l'ho compilato né provato su un pin vero. La retroilluminazione su D6 con <code>analogWrite</code> va controllata con lo schema del Round Display.</p>
+</div>
+
+<div class="card reveal">
+  <h3>Prova veloce</h3>
+  <ol class="steps">
+    <li>Carica prima l'esempio <code>I2C_Scanner</code>: deve vedere 0x2E (touch), 0x51 (orologio), 0x5A (vibrazione) e 0x6A (IMU).</li>
+    <li>Stampa ax, ay, az sul monitor seriale. Pin sul dorso, schermo in su: circa 0, 0, 1. In verticale con la punta in alto: ay circa 1. Se è −1, metti <code>SY = -1</code>.</li>
+    <li>Gira il pin come un volante: la scritta deve restare orizzontale. Se gira al contrario, cambia segno a <code>SX</code>.</li>
+  </ol>
 </div>
 </section>
 

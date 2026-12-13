@@ -13,7 +13,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,2
 body.lock{overflow:hidden}
 nav{position:sticky;top:0;z-index:1200;background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
 .seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:720px;margin:0 auto}
-.seg a{flex:1;text-align:center;font-size:14px;color:var(--mu);text-decoration:none;border-radius:10px;padding:9px 2px;font-weight:600}
+.seg a{flex:1 1 auto;text-align:center;font-size:13px;color:var(--mu);text-decoration:none;border-radius:10px;padding:9px 2px;font-weight:600;white-space:nowrap}
 .seg a.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
 main{max-width:720px;margin:0 auto;padding:12px 14px 30px}
 .kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2);margin-top:14px}
@@ -90,7 +90,7 @@ footer a{color:var(--mu)}
 </style>
 </head>
 <body>
-<nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a><a class="on" href="mappa.html">Mappa</a></div></nav>
+<nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a><a href="3d.html">3D</a><a class="on" href="mappa.html">Mappa</a></div></nav>
 <main>
 <div class="kick">Huaqiangbei, Shenzhen</div>
 <h1>Dove comprare <span>ogni pezzo</span></h1>
@@ -146,7 +146,7 @@ const B=[
  fl:[
   {p:"1F",t:"Componenti: resistenze, connettori, interruttori, LED, cavi. Anche batterie e alimentatori.",tag:"f",pz:["btn","led","bat","ant","usb"]},
   {p:"2F",t:"Schede di sviluppo (ESP32, STM32, RP2040), moduli, display OLED/TFT, strumenti. Le schede Seeed forse ci sono, ma è più sicuro Taobao.",tag:"g",pz:["drv","xiao","round"]},
-  {p:"3F",t:"Sensori, moduli fotocamera, micromotori, batterie LiPo.",tag:"g",pz:["cam","mot","bat"]},
+  {p:"3F",t:"Sensori, moduli fotocamera, micromotori, batterie LiPo.",tag:"g",pz:["cam","mot","imu","bat"]},
   {p:"4-10F",t:"Computer, portatili, memorie, periferiche. Le guide non sono d'accordo su quale piano. Per la microSD scegli un negozio di marca.",tag:"d",pz:["sd"]}
  ]},
 {id:"hew",k:"2",n:"Huaqiang Electronic World",zh:"华强电子世界 (深圳一店)",ll:[22.54424,114.08096],addr:"华强北路1015号",
@@ -189,6 +189,9 @@ const P=[
 {id:"drv",n:"DRV2605L",q:2,b:"SEG",f:"2F",bid:"seg",tag:"d",alt:"Taobao",
  why:"Moduli e schede stanno al 2F, secondo la guida 2026. Il DRV2605L è un modulo comune, ma non ho una fonte per un banco preciso.",
  zh:"有 DRV2605L 振动马达驱动模块 吗？要最小的。",it:"Avete il modulo DRV2605L per il motorino? Il più piccolo."},
+{id:"imu",n:"IMU LSM6DS3TR-C",q:2,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"SEG 2F, banchi moduli; oppure Taobao",
+ why:"Alla guida 2026 i sensori stanno al 3F. È un modulo comune (giroscopio e accelerometro), ma non ho una fonte per un banco preciso. Prendi il più piccolo: deve stare in 13 x 10 mm. Va bene anche LSM6DS3 o BMI270.",
+ zh:"有 LSM6DS3TR-C 六轴模块吗？就是陀螺仪加速度计，I2C 接口，3.3V 的，要最小的。",it:"Avete il modulo a 6 assi LSM6DS3TR-C, giroscopio e accelerometro? I2C, 3,3 V, il più piccolo."},
 {id:"mot",n:"Motorino 1027",q:4,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"SEG 1F, banchi componenti",
  why:"Alla guida 2026 i micromotori stanno al 3F.",
  zh:"1027 扁平振动马达 3V，带线，要4个。",it:"Motorino piatto 1027, 3 V, con fili, ne prendo 4."},
