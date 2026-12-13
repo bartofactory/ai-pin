@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>AI Pin · firmware</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+.card{margin:0 0 12px}
+.card ul,.card ol{padding-left:20px;margin:6px 0}.card li{margin:6px 0;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:34px!important;margin:12px 0!important}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font:600 12px/24px var(--font);text-align:center;color:var(--ac)}
+pre{overflow:auto;padding:14px;max-height:520px;line-height:1.45;margin:10px 0}
+.hl{border-color:rgba(167,139,250,.35)!important}
+.flow{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.flow li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.flow li i{font-style:normal;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(196,181,253,.18),rgba(103,232,249,.1));color:#e9e4ff;font-weight:700}
+.flow li small{display:block;color:var(--mu);font-size:13.5px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t td,table.t th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="kick">Guida · firmware</div>
+  <h1>Il software <span>dentro il pin</span></h1>
+  <p class="sub">Due programmi Arduino: uno sulla scheda AMOLED (schermo, movimento, Bluetooth, notifiche) e uno sul XIAO (microfono, fotocamera, microSD). Si parlano con due fili di seriale.</p>
+</header>
+
+<h2>Dalla notifica all'azione</h2>
+<ul class="flow">
+ <li><i>1</i><div><b>Il telefono manda la notifica</b><small>iPhone: la scheda si abbina via Bluetooth e riceve app, titolo e testo con ANCS, anche a schermo bloccato. Android: un'app tua inoltra le notifiche via Bluetooth.</small></div></li>
+ <li><i>2</i><div><b>Il pin la passa all'AI</b><small>Via Wi-Fi al tuo server, oppure al telefono che la gira al server. Il server chiede al modello cosa proporre.</small></div></li>
+ <li><i>3</i><div><b>Tu confermi col pollice</b><small>Sullo schermo la proposta e due tasti: sì o no. Una vibrazione corta quando arriva.</small></div></li>
+ <li><i>4</i><div><b>Il server esegue</b><small>Risponde su Slack o via mail con le loro API, mette il promemoria, prenota. Su iPhone il pin da solo può solo accettare o rifiutare la notifica: le risposte vere passano dal server.</small></div></li>
+</ul>
+
+<div class="card" style="margin-top:12px">
+ <h3>Da dove partire per le notifiche</h3>
+ <ul>
+  <li><b>iPhone</b>: l'esempio ufficiale <code>ble_ancs</code> di ESP-IDF (Bluedroid) o la libreria Arduino <a href="https://github.com/Smartphone-Companions/ESP32-ANCS-Notifications">ESP32-ANCS-Notifications</a> (GPL-3.0). Il pin si abbina una volta dalle impostazioni Bluetooth e iOS gli manda le notifiche finché resta collegato.</li>
+  <li><b>Android</b>: un'app con <code>NotificationListenerService</code> legge il testo completo e può rispondere dalle azioni della notifica. Al pin arriva con un servizio Bluetooth tuo.</li>
+  <li><b>Limite iPhone</b>: ANCS non dà il testo se le anteprime sono nascoste e non permette di scrivere una risposta. Le azioni possibili sono solo quella positiva e quella negativa della notifica.</li>
+ </ul>
+</div>
+
+<h2>Chi fa cosa</h2>
+<div class="card">
+<table class="t">
+ <tr><th>Scheda AMOLED</th><th>XIAO, modulo sensori</th></tr>
+ <tr><td>Schermo LVGL, touch, tasto</td><td>Microfono, registrazione su microSD</td></tr>
+ <tr><td>IMU: preso in mano, UI dritta</td><td>Fotocamera OV2640 o OV3660</td></tr>
+ <tr><td>Bluetooth col telefono, notifiche</td><td>Invio dei file al server via Wi-Fi</td></tr>
+ <tr><td>Vibrazione DRV2605L</td><td>Gira solo con l'interruttore acceso</td></tr>
+</table>
+<p class="mu" style="font-size:13.5px;margin:10px 0 0">Seriale a 921600 baud: la scheda AMOLED manda comandi brevi (REC, FOTO, STOP), il XIAO risponde con righe di stato (PRONTO, CLIP nome). Quando l'interruttore è spento la scheda AMOLED mette il suo TX in ingresso, così non alimenta il XIAO attraverso il filo.</p>
+</div>
+
+<h2>Il firmware della scheda AMOLED</h2>
+<div class="card hl">
+  <h3>Cosa fa la scheda AMOLED</h3>
+  <ol class="steps">
+    <li><b>Schermo scuro</b>: sfondo nero e poche scritte. Sull'AMOLED i pixel neri sono spenti, quindi consuma solo quello che si vede.</li>
+    <li><b>UI dritta</b>: 50 volte al secondo legge l'accelerometro; la parte della gravità che cade sul vetro dice dov'è l'alto. La UI sta in un contenitore LVGL che ruota attorno al centro con <code>lv_obj_set_style_transform_rotation</code>, di qualsiasi angolo: lo schermo è tondo, non si taglia niente.</li>
+    <li><b>Niente balletti</b>: media mobile sulla gravità, rotazione solo oltre 4°; sdraiato sul tavolo (meno di 18° di inclinazione) la UI resta com'era e riparte sopra 27°.</li>
+    <li><b>Preso in mano</b>: il sensore stesso si accorge del movimento e alza il GPIO1; anche il giroscopio sopra 40°/s conta. Schermo acceso e una vibrazione corta.</li>
+    <li><b>Schermo spento</b>: dopo 30 secondi fermo, il pannello AMOLED si spegne del tutto (non solo nero).</li>
+    <li><b>Interruttore della privacy</b>: il GPIO2 legge se il modulo sensori ha corrente. Quando è spento, la scheda chiude la seriale e lo scrive sullo schermo. Non può riaccendere i sensori: l'interruttore è un filo.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>Da dove si parte</h3>
+  <ul>
+    <li>Il <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.32">repository Waveshare della scheda</a>: copia nella cartella delle librerie Arduino la cartella <code>Arduino_Libraries/lvgl9</code> (non insieme a lvgl8) e apri l'esempio <code>Example/Arduino/07_LVGL_V9_Test</code>.</li>
+    <li>Arduino IDE 2 con il pacchetto "esp32" di Espressif, scheda ESP32S3 Dev Module: le impostazioni esatte (PSRAM, flash, partizioni) sono nell'immagine <code>Tools Configuration.png</code> dello stesso repository.</li>
+    <li>Nel <code>lv_conf.h</code> abilita <code>LV_FONT_MONTSERRAT_48</code>.</li>
+    <li>Niente librerie in più per IMU e vibrazione: il codice scrive i loro registri sullo stesso bus I2C degli esempi Waveshare (driver <code>i2c_master</code> di ESP-IDF). Usare <code>Wire</code> sugli stessi pin andrebbe in conflitto.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Lo sketch della scheda AMOLED</h3>
+<pre><code>// Pin AMOLED: UI sempre dritta, preso in mano, schermo spento, interruttore della privacy.
+// Parte dal progetto Waveshare 07_LVGL_V9_Test: copia la cartella, sostituisci il .ino con questo.
+#include &quot;user_config.h&quot;
+#include &quot;lvgl_port.h&quot;
+#include &quot;lvgl.h&quot;
+#include &quot;src/i2c_bsp/i2c_bsp.h&quot;
+#include &lt;math.h&gt;
+
+extern I2cMasterBus i2c_dev;      // il bus I2C del touch (GPIO47, GPIO48), creato in lvgl_port.cpp
+void Lcd_Power(bool on);          // da aggiungere in lvgl_port.cpp, vedi sotto
+
+#define PIN_IMU_INT 1             // SH1.0 GPIO1  &lt;- INT1 dell&#x27;IMU
+#define PIN_PRIVACY 2             // SH1.0 GPIO2  &lt;- partitore sulla corrente dei sensori
+#define SENS_TX    43             // SH1.0 TXD -&gt; 1 kOhm -&gt; XIAO D7 (RX)
+#define SENS_RX    44             // SH1.0 RXD &lt;- XIAO D6 (TX)
+const float SX = 1, SY = 1;       // segni degli assi: si cambiano qui se l&#x27;IMU e&#x27; girato
+
+static i2c_master_dev_handle_t imu, drv;
+static lv_obj_t *ui, *lblOra, *lblStato;
+
+static i2c_master_dev_handle_t addDev(uint8_t addr) {
+  i2c_device_config_t c = {};
+  c.dev_addr_length = I2C_ADDR_BIT_LEN_7; c.device_address = addr; c.scl_speed_hz = 400000;
+  i2c_master_dev_handle_t h = NULL;
+  i2c_master_bus_add_device(i2c_dev.Get_I2cBusHandle(), &amp;c, &amp;h);
+  return h;
+}
+static void wr(i2c_master_dev_handle_t d, uint8_t reg, uint8_t v) { i2c_dev.i2c_write_buff(d, reg, &amp;v, 1); }
+
+void imuInit() {
+  imu = addDev(0x6A);
+  uint8_t who = 0; i2c_dev.i2c_read_buff(imu, 0x0F, &amp;who, 1);
+  Serial.printf(&quot;IMU WHO_AM_I = 0x%02X (atteso 0x6A)\n&quot;, who);
+  wr(imu, 0x10, 0x40);   // CTRL1_XL: accelerometro 104 Hz, +-2 g
+  wr(imu, 0x11, 0x40);   // CTRL2_G: giroscopio 104 Hz, 245 dps
+  wr(imu, 0x5B, 0x02);   // WAKE_UP_THS: soglia di risveglio, circa 62 mg
+  wr(imu, 0x5C, 0x00);   // WAKE_UP_DUR
+  wr(imu, 0x58, 0x80);   // TAP_CFG: interrupt di base abilitati
+  wr(imu, 0x5E, 0x20);   // MD1_CFG: risveglio su INT1, quindi sul GPIO1
+}
+void imuRead(float a[3], float g[3]) {
+  uint8_t b[12]; i2c_dev.i2c_read_buff(imu, 0x22, b, 12);   // giroscopio e accelerometro, X Y Z
+  for (int i = 0; i &lt; 3; i++) {
+    g[i] = (int16_t)(b[2*i]   | b[2*i+1] &lt;&lt; 8) * 0.00875f;  // gradi al secondo
+    a[i] = (int16_t)(b[6+2*i] | b[7+2*i] &lt;&lt; 8) * 0.000061f; // g
+  }
+}
+void drvInit() {                  // DRV2605L, motore ERM, libreria interna
+  drv = addDev(0x5A);
+  wr(drv, 0x01, 0x00);            // MODE: trigger interno, fuori dallo standby
+  wr(drv, 0x03, 0x01);            // LIBRARY: ERM A
+}
+void buzz(uint8_t effetto) { wr(drv, 0x04, effetto); wr(drv, 0x05, 0); wr(drv, 0x0C, 1); }
+
+void uiInit() {
+  lv_obj_t *scr = lv_screen_active();
+  lv_obj_set_style_bg_color(scr, lv_color_black(), 0);      // nero = pixel spenti sull&#x27;AMOLED
+  ui = lv_obj_create(scr);
+  lv_obj_set_size(ui, LCD_H_RES, LCD_V_RES); lv_obj_center(ui);
+  lv_obj_set_style_bg_opa(ui, LV_OPA_TRANSP, 0); lv_obj_set_style_border_width(ui, 0, 0);
+  lv_obj_set_style_transform_pivot_x(ui, LCD_H_RES / 2, 0);
+  lv_obj_set_style_transform_pivot_y(ui, LCD_V_RES / 2, 0);
+  lblOra = lv_label_create(ui); lv_label_set_text(lblOra, &quot;--:--&quot;);
+  lv_obj_set_style_text_font(lblOra, &amp;lv_font_montserrat_48, 0);   // abilitalo in lv_conf.h
+  lv_obj_set_style_text_color(lblOra, lv_color_white(), 0);
+  lv_obj_align(lblOra, LV_ALIGN_CENTER, 0, -20);
+  lblStato = lv_label_create(ui); lv_label_set_text(lblStato, &quot;&quot;);
+  lv_obj_set_style_text_color(lblStato, lv_color_hex(0x9BA4B8), 0);
+  lv_obj_align(lblStato, LV_ALIGN_CENTER, 0, 40);
+}
+
+bool sensori = false;
+void privacy(bool acceso) {                                 // acceso = i sensori hanno corrente
+  if (acceso == sensori) return;
+  sensori = acceso;
+  if (acceso) Serial1.begin(921600, SERIAL_8N1, SENS_RX, SENS_TX);
+  else { Serial1.end(); pinMode(SENS_TX, INPUT); }          // nessuna tensione verso il XIAO spento
+  if (lvgl_lock(-1)) { lv_label_set_text(lblStato, acceso ? &quot;ti ascolto&quot; : &quot;privacy: mic e camera spenti&quot;); lvgl_unlock(); }
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(SYS_POWER_IO_PIN, OUTPUT); digitalWrite(SYS_POWER_IO_PIN, HIGH);  // BAT EN: resta acceso a batteria
+  Lvgl_PortInit();
+  imuInit(); drvInit();
+  pinMode(PIN_IMU_INT, INPUT); pinMode(PIN_PRIVACY, INPUT);
+  if (lvgl_lock(-1)) { uiInit(); lvgl_unlock(); }
+}
+
+float ax = 0, ay = 1, ang = 0, mostrato = 0;
+bool piatto = false, schermo = true, muove = false;
+uint32_t ultimoMoto = 0;
+
+void loop() {
+  float a[3], g[3]; imuRead(a, g);
+  // 1. dov&#x27;e&#x27; l&#x27;alto sullo schermo: media mobile della gravita&#x27; nel piano del vetro
+  ax += (SX * a[0] - ax) * 0.25f; ay += (SY * a[1] - ay) * 0.25f;
+  float m = sqrtf(ax * ax + ay * ay);                       // quanta gravita&#x27; cade sul vetro
+  if (piatto &amp;&amp; m &gt; sinf(27 * DEG_TO_RAD)) piatto = false;
+  else if (!piatto &amp;&amp; m &lt; sinf(18 * DEG_TO_RAD)) piatto = true;  // sdraiato: la UI resta ferma
+  if (!piatto) ang = atan2f(ax, ay) * RAD_TO_DEG;
+  // 2. preso in mano: giroscopio, o il pin INT1 del sensore
+  bool moto = fabsf(g[0]) + fabsf(g[1]) + fabsf(g[2]) &gt; 40 || digitalRead(PIN_IMU_INT);
+  if (moto) { if (!schermo) { Lcd_Power(true); schermo = true; buzz(1); } ultimoMoto = millis(); }
+  if (schermo &amp;&amp; millis() - ultimoMoto &gt; 30000) { Lcd_Power(false); schermo = false; }  // AMOLED spento
+  // 3. ruota la UI attorno al centro, solo oltre 4 gradi, cosi&#x27; non balla
+  float d = remainderf(ang - mostrato, 360);
+  if (schermo &amp;&amp; (fabsf(d) &gt; 4 || muove) &amp;&amp; lvgl_lock(-1)) {
+    mostrato += d * 0.35f; muove = fabsf(d) &gt; 0.6f;
+    lv_obj_set_style_transform_rotation(ui, (int32_t)(mostrato * 10), 0);   // decimi di grado
+    lvgl_unlock();
+  }
+  // 4. interruttore della privacy: legge la corrente dei sensori, non un comando
+  privacy(digitalRead(PIN_PRIVACY));
+  delay(20);                                                // 50 letture al secondo
+}
+</code></pre>
+  <p>E in <code>lvgl_port.cpp</code>, dove c'è già <code>panel_handle</code>:</p>
+<pre><code>// Da aggiungere in lvgl_port.cpp, sotto Lcd_SetBacklight: spegne e riaccende il pannello AMOLED.
+void Lcd_Power(bool on) {
+  esp_lcd_panel_disp_on_off(panel_handle, on);
+}
+</code></pre>
+</div>
+
+<div class="card">
+  <h3>Lo sketch del XIAO, modulo sensori</h3>
+  <p class="mu">Scheda <code>XIAO_ESP32S3</code>, PSRAM OPI. Le librerie <code>ESP_I2S</code> e <code>SD</code> sono già nel pacchetto esp32 di Espressif.</p>
+<pre><code>// XIAO ESP32S3 Sense come modulo sensori: registra il microfono sulla microSD, un file al minuto,
+// e avvisa la scheda AMOLED sulla seriale. Gira solo quando l&#x27;interruttore della privacy e&#x27; acceso.
+#include &quot;ESP_I2S.h&quot;
+#include &quot;FS.h&quot;
+#include &quot;SD.h&quot;
+
+I2SClass i2s;
+File f;
+uint32_t t0 = 0;
+
+void setup() {
+  Serial1.begin(921600, SERIAL_8N1, D7, D6);   // RX = D7 (GPIO44), TX = D6 (GPIO43)
+  i2s.setPinsPdmRx(42, 41);                    // microfono PDM della Sense: CLK GPIO42, DATA GPIO41
+  i2s.begin(I2S_MODE_PDM_RX, 16000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);
+  SD.begin(21);                                // microSD della Sense, CS = GPIO21
+  Serial1.println(&quot;PRONTO&quot;);
+}
+
+void loop() {
+  if (!f) { char n[24]; sprintf(n, &quot;/a%lu.raw&quot;, (unsigned long)millis()); f = SD.open(n, FILE_WRITE); t0 = millis(); }
+  uint8_t buf[1024];
+  size_t n = i2s.readBytes((char *)buf, sizeof buf);       // 16 kHz, 16 bit, mono
+  f.write(buf, n);
+  if (millis() - t0 &gt; 60000) { String nome = f.name(); f.close(); Serial1.println(&quot;CLIP &quot; + nome); }
+}
+</code></pre>
+</div>
+
+<div class="card warn">
+  <h3>Da provare</h3>
+  <p>Non ho compilato né provato questo codice su un pin vero. Usa le funzioni degli esempi Waveshare e dei pacchetti Espressif e i registri dal foglio dati ST e TI, ma la rotazione di LVGL a 466x466 potrebbe essere lenta: se scatta, ruota solo a passi di 15° o abbassa la frequenza.</p>
+</div>
+
+<div class="card">
+  <h3>Prova veloce</h3>
+  <ol class="steps">
+    <li>Sul monitor seriale deve comparire <code>IMU WHO_AM_I = 0x6A</code>. Se esce 0x00, controlla i fili SDA e SCL sulla presa a 12 pin.</li>
+    <li>Pin sul dorso, schermo in su: l'accelerometro legge circa 0, 0, 1 g. In verticale con la punta in alto: Y circa 1. Se è −1, metti <code>SY = -1</code>.</li>
+    <li>Gira il pin come un volante: la scritta deve restare orizzontale. Se gira al contrario, cambia segno a <code>SX</code>.</li>
+    <li>Sposta l'interruttore: la spia verde si spegne, sullo schermo compare "privacy" e il XIAO smette di scrivere sulla seriale.</li>
+  </ol>
+</div>
+
+
+<!-- ================= OTA ================= -->
+
+<h2>Aggiornare senza cavo</h2>
+<div class="card">
+ <ul>
+  <li><b>Due partizioni OTA</b>: lo schema di partizioni con app0 e app1 dell'ESP32-S3. Il pin scarica la versione nuova in HTTPS dal tuo server nella partizione libera (<code>esp_https_ota</code> o <code>HTTPUpdate</code> in Arduino) e riparte da lì.</li>
+  <li><b>Ritorno automatico</b>: con il rollback di ESP-IDF attivo, se la versione nuova non conferma di essere partita bene torna da sola alla vecchia.</li>
+  <li><b>Il XIAO</b> si aggiorna allo stesso modo, quando l'interruttore è acceso e c'è Wi-Fi.</li>
+  <li>La prima volta e quando qualcosa va storto: cavo USB-C dati dal Mac.</li>
+ </ul>
+</div>
+
+<footer>Codice scritto sugli esempi Waveshare 07_LVGL_V9_Test, sul pacchetto esp32 di Espressif e sui fogli dati ST (LSM6DS3TR-C) e TI (DRV2605L). Non compilato né provato su un pin vero.</footer>
+</main>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -155,6 +155,8 @@ dt{color:var(--mu)}dd{margin:0}
 .back svg{width:28px;height:28px;stroke:var(--ac2);flex:none}
 .back small{display:block;color:var(--mu);font-size:13px}
 </style>
+<link rel="stylesheet" href="ui.css">
+<meta name="theme-color" content="#09090b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -187,15 +189,11 @@ dt{color:var(--mu)}dd{margin:0}
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
 </svg>
-<nav id="nav">
-  <div class="seg"><a class="segl" href="./">Guida</a><a class="segl on" href="mercato.html">Mercato</a><a class="segl" href="lista.html">Lista</a><a class="segl" href="assemblaggio.html">Montaggio</a><a class="segl" href="3d.html">3D</a><a class="segl" href="mappa.html">Mappa</a></div>
-  <div class="nl"><a href="#sintesi">Sintesi</a><a href="#storia">Storia</a><a href="#esito">Cosa funziona</a><a href="#prodotti">Prodotti</a><a href="#trend">Trend</a><a href="#interazioni">Interazioni</a><a href="#usi">Usi</a><a href="#forme">Forme</a><a href="#scelta">Scelta</a><a href="#kit">Kit</a><a href="#fonti">Fonti</a></div>
-</nav>
 <main>
 <header class="hero">
   <div class="kick"><svg class="i" width="14" height="14"><use href="#i-trend"/></svg> Ricerca di mercato</div>
   <h1>AI wearable: <span>dove va il mercato</span></h1>
-  <p class="sub">Cosa vende, cosa è fallito, quali interazioni usano gli altri e quale forma ha senso per il tuo AI pin. In fondo, il kit minimo per provare subito. "Stima" e "deduzione" segnano quello che non viene da una fonte.</p>
+  <p class="sub">Cosa vende, cosa è fallito, quali interazioni usano gli altri e quale forma ha senso per il tuo AI pin. In fondo, come la ricerca è diventata il tuo pin. "Stima" e "deduzione" segnano quello che non viene da una fonte.</p>
   <div class="stats"><div><b>2 mln+</b><span>registratori Plaud venduti</span></div><div><b>7 mln</b><span>occhiali Meta nel 2025</span></div><div><b>116 mln $</b><span>Humane venduto a HP</span></div></div>
 </header>
 
@@ -312,37 +310,17 @@ dt{color:var(--mu)}dd{margin:0}
 </section>
 
 <section id="scelta">
-<h2><span class="ic"><svg class="i"><use href="#i-star"/></svg></span>La raccomandazione</h2>
-<p class="sub">Deduzione dalla ricerca, non da una fonte.</p>
-<div class="card hl reveal"><span class="tag t5">1 · la scelta</span><h3>Dischetto tondo da 35-45 mm, addosso e sul dock</h3><p>Si aggancia con una clip magnetica o come ciondolo e si appoggia su un dock da scrivania. Addosso registra e vibra; sul dock si ricarica, scarica l'audio via Wi-Fi e fa da cruscotto. Oggi nessuno ha questa combinazione.</p></div>
-<div class="card reveal"><span class="tag t2">2 · il primo prototipo</span><h3>Oggetto da scrivania con manopola e display tondo</h3><p>Esiste quasi pronto (kit A): provi le interazioni senza il problema della batteria.</p></div>
-<div class="card warn reveal"><h3>Da evitare per ora</h3><p>SIM, fotocamera, anello.</p></div>
-<div class="card reveal"><h3>Interazioni scelte</h3><div class="pills"><span>Tasto fisico</span><span>Tocco e scorrimento</span><span>Manopola sul dock</span><span>Vibrazione</span><span>LED di registrazione</span><span>Doppio tocco</span></div></div>
-</section>
-
-<section id="kit">
-<h2><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span>Kit minimo per provare subito</h2>
-<p class="sub">Due schede Waveshare (azienda di Shenzhen). Dollari dallo store Waveshare; i prezzi in RMB su Taobao e al SEG sono stime, di solito più bassi del cambio.</p>
-<div class="card kit reveal">
-  <span class="tag t2">Kit A · scrivania</span><h3>ESP32-S3-Knob-Touch-LCD-1.8</h3>
-  <p>Un pezzo solo, tutto incluso: LCD tondo 1.8" 360x360 touch, manopola rotante, vibrazione con driver DRV2605, microfono, microSD, Wi-Fi e Bluetooth, USB-C, cassa in metallo, batteria da 800 mAh. Niente sensore di movimento né speaker (uscita jack 3.5).</p>
-  <div class="prz"><div>Store Waveshare<b>45-47 $</b></div><div>Taobao (stima)<b>280-350 RMB</b></div></div>
-  <div class="verd">Prendi la versione con batteria e cassa.</div>
-  <div class="try"><b>Cosa provi:</b> giri la manopola per cambiare conversazione, tocchi per entrare, vibra per confermare, cambi schermata, registri su microSD e mandi al server via Wi-Fi.</div>
-</div>
-<div class="card kit reveal">
-  <span class="tag t5">Kit B · da indossare</span><h3>ESP32-S3-Touch-AMOLED-1.75C</h3>
-  <p>AMOLED tondo 1.75" 466x466 touch, due microfoni con cancellazione dell'eco, sensore di movimento (gesti e doppio tocco), orologio, gestione batteria AXP2101, cassa in alluminio da badge, due tasti laterali. Vibrazione e microSD non dichiarate.</p>
-  <div class="prz"><div>Store Waveshare<b>40-42 $</b></div><div>Taobao (stima)<b>250-320 RMB</b></div></div>
-  <div class="verd">Prendi lo SKU con batteria (33691).</div>
-  <div class="verd on">Per la vibrazione aggiungi un DRV2605L (10-20 RMB, stima) e 2-3 motorini a moneta da 8-10 mm (2-5 RMB l'uno, stima). Prima controlla sullo schema Waveshare se ci sono pad I2C liberi dove saldarli, o chiedilo al banco.</div>
-  <div class="try"><b>Cosa provi:</b> la versione da indossare: scorri sul display, tasto per parlare, doppio tocco, faccia animata sull'AMOLED, registrazione e invio.</div>
-</div>
-<div class="card reveal" id="lista"><h3>Lista della spesa</h3><div class="chk" id="chk"></div>
-<div class="tot"><span>Totale (stima)</span><b>600-800 RMB</b></div></div>
-<div class="grid2">
-  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-map"/></svg></div><h3>Dove a Shenzhen</h3><p>Negozio Taobao ufficiale Waveshare (微雪电子) o Seeed, consegna in albergo in 1-2 giorni. Oppure i banchi del SEG Electronics Market a Huaqiangbei: chiedi i codici esatti dei modelli.</p></div>
-  <div class="card reveal"><div class="ti"><svg class="i"><use href="#i-home"/></svg></div><h3>Dall'Italia</h3><p>Sullo store Waveshare 45-50 dollari l'uno più spedizione e dogana. Da rivenditori terzi molto di più (Newegg fino a 90-124 dollari).</p></div>
+<h2><span class="ic"><svg class="i"><use href="#i-star"/></svg></span>Dalla ricerca al tuo pin</h2>
+<div class="card">
+<p>La ricerca suggeriva un dischetto da indossare con un dock, senza fotocamera. Il progetto è andato in un'altra direzione, per scelta tua:</p>
+<ul>
+<li><b>Forma</b>: un ciottolo da palmo con la base tagliata, che sta in mano e in piedi sulla scrivania, invece del dischetto con il dock.</li>
+<li><b>Fotocamera sì</b>, ma con un interruttore che le toglie la corrente e una spia verde collegata alla stessa corrente: risponde al problema principale visto sul mercato, l'ascolto senza un segnale visibile.</li>
+<li><b>Schermo AMOLED</b>: col nero i pixel sono spenti, quindi lo schermo pesa meno sulla batteria piccola.</li>
+<li><b>Interazioni tenute</b>: tasto fisico, tocco, vibrazione, spia; il doppio tocco e il "preso in mano" li fa il sensore di movimento.</li>
+<li><b>Notifiche del telefono come input</b> per l'assistente, invece della SIM: il pin resta piccolo e usa la rete del telefono.</li>
+</ul>
+<p class="mu" style="margin:8px 0 0">Il progetto completo è nella <a href="index.html">pagina principale</a>, i pezzi nella <a href="lista.html">lista</a>.</p>
 </div>
 </section>
 
@@ -366,24 +344,19 @@ dt{color:var(--mu)}dd{margin:0}
 <a href="https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm">Waveshare ESP32-S3-Knob-Touch-LCD-1.8<small>waveshare.com</small></a>
 <a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.75C">Waveshare ESP32-S3-Touch-AMOLED-1.75C<small>docs.waveshare.com</small></a>
 </div>
-<a class="back reveal" href="./"><svg class="i"><use href="#i-cube"/></svg><span><b>Torna alla guida</b><small>3D, lista della spesa, collegamenti, firmware</small></span></a>
+<a class="back reveal" href="index.html"><svg class="i"><use href="#i-cube"/></svg><span><b>Torna al progetto</b><small>Il pin, il 3D, la lista e il montaggio</small></span></a>
 </section>
 
 <footer>Prezzi e numeri sono stime o vengono dalle fonti citate: controllali prima di comprare.</footer>
 </main>
 
 <script>
-const LIST=[["Schede"],"Kit A: ESP32-S3-Knob-Touch-LCD-1.8 con batteria e cassa","Kit B: ESP32-S3-Touch-AMOLED-1.75C con batteria (SKU 33691)",["Vibrazione per il kit B"],"2 moduli DRV2605L","4 motorini a moneta 8-10 mm",["Accessori"],"2 microSD da 32 GB","2 cavi USB-C dati","Saldatore piccolo e fili sottili (se mancano a Milano)"];
-let st={};try{st=JSON.parse(localStorage.getItem("aipin-mercato-kit")||"{}")}catch(e){}
-const ck=document.getElementById("chk");
-LIST.forEach(t=>{if(Array.isArray(t)){const g=document.createElement("div");g.className="grp";g.textContent=t[0];ck.append(g);return}
- const l=document.createElement("label");if(st[t])l.className="done";l.innerHTML=`<input type="checkbox" ${st[t]?"checked":""}><span></span>`;l.querySelector("span").textContent=t;
- l.querySelector("input").onchange=e=>{st[t]=e.target.checked;l.className=st[t]?"done":"";try{localStorage.setItem("aipin-mercato-kit",JSON.stringify(st))}catch(e){}};ck.append(l)});
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
 const links=[...document.querySelectorAll(".nl a")];
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));a&&a.parentElement.scrollTo({left:a.offsetLeft-a.parentElement.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}})},{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("section").forEach(s=>obs.observe(s));
 </script>
+<script src="ui.js"></script>
 </body>
 </html>

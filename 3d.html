@@ -80,9 +80,10 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
 a{color:var(--ac2)}
 svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<link rel="stylesheet" href="ui.css">
+<meta name="theme-color" content="#09090b">
 </head>
 <body>
-<nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a><a class="on" href="3d.html">3D</a><a href="mappa.html">Mappa</a></div></nav>
 <main>
 <header class="hero">
   <div class="kick">Forma B · AMOLED</div>
@@ -146,11 +147,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
   <ol class="steps">
     <li><b>Dov'è il basso:</b> 50 volte al secondo il firmware legge l'accelerometro. La parte della gravità che cade sul piano dello schermo dice dov'è il basso.</li>
     <li><b>Filtro:</b> la media mobile toglie il tremolio della mano; se il basso si sposta di meno di 4° la UI resta ferma, così non balla.</li>
-    <li><b>Rotazione:</b> la UI si disegna in un'immagine 240x240 in memoria, poi va sullo schermo ruotata attorno al centro. Con TFT_eSPI si fa con <code>pushRotated(angolo)</code>.</li>
+    <li><b>Rotazione:</b> tutta la UI sta in un contenitore LVGL da 466x466 che gira attorno al centro dello schermo con <code>lv_obj_set_style_transform_rotation</code>, di qualsiasi angolo.</li>
     <li><b>Piatto sul tavolo:</b> se lo schermo guarda il soffitto la gravità non ha un "basso" sullo schermo. Sotto 18° di inclinazione la UI resta com'era; riparte solo oltre 27°, così non salta avanti e indietro.</li>
     <li><b>Preso in mano:</b> se fermo da più di 30 secondi e poi il giroscopio supera 40°/s, o l'accelerazione cambia di più di 0,15 g, il pin si sveglia: schermo acceso e una vibrazione breve.</li>
   </ol>
-  <p class="mu">Il codice completo è nella <a href="./#imu">guida, sezione IMU</a>. Le soglie sono un punto di partenza da provare con il pin vero.</p>
+  <p class="mu">Il codice completo è nella pagina <a href="firmware.html">Firmware</a>. Le soglie sono un punto di partenza da provare con il pin vero.</p>
 </div>
 
 <a class="back" href="assemblaggio.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>Montaggio</b><small>Misure, collegamenti pin a pin, ordine di montaggio, cassa da stampare</small></span></a>
@@ -174,7 +175,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 <script type="module">
 const box=document.getElementById("v3d"),err=document.getElementById("err3d"),hud=document.getElementById("hud");
 let THREE=null;
-for(const u of["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","https://unpkg.com/three@0.160.0/build/three.module.js"]){try{THREE=await import(u);break}catch(e){}}
+for(const u of["./lib/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","https://unpkg.com/three@0.160.0/build/three.module.js"]){try{THREE=await import(u);break}catch(e){}}
 if(!THREE){err.style.display="flex"}else try{
 const {T,rOf,cutPt,cutD,PARTS,byK,FLAT,BTN,KILL,MIC,LENS,LED,AMO,innerR}=PIN,Dg=Math.PI/180;
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;box.prepend(R.domElement);
@@ -211,7 +212,7 @@ function shellGeo(L){const pos=[],idx=[];
    p=cutPt(p);pos.push(...p)}});
  for(let j=0;j<L.length-1;j++)for(let i=0;i<NP;i++){const a=j*NP+i,b=j*NP+(i+1)%NP,c=(j+1)*NP+i,d=(j+1)*NP+(i+1)%NP;idx.push(a,c,b,b,c,d)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
-const caseM=M(0x9aa3b8,{metalness:.05,roughness:.38,side:THREE.DoubleSide});
+const caseM=M(0xe6e0d6,{metalness:0,roughness:.5,side:THREE.DoubleSide});
 const [Lb,Lt]=rows();
 const cs=grp("cassa",0),csTop=new THREE.Group();csTop.userData={k:"cassa",lev:6};root.add(csTop);list.push(csTop);
 const shellB=new THREE.Mesh(shellGeo(Lb),caseM),shellT=new THREE.Mesh(shellGeo(Lt),caseM);shellB.castShadow=shellT.castShadow=true;cs.add(shellB);csTop.add(shellT);
@@ -461,5 +462,6 @@ world.visible=false;gArrow.visible=gl.visible=false;
 const h=location.hash.slice(1);if(["tavolo","ui"].includes(h))setMode(h);
 }catch(e){console.error(e);err.style.display="flex";err.textContent="Il 3D non parte su questo telefono ("+e.message+")."}
 </script>
+<script src="ui.js"></script>
 </body>
 </html>

@@ -177,9 +177,10 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 .prev2 img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .prev2 b{display:block;padding:8px 11px 0;font-size:15px}.prev2 small{display:block;padding:0 11px;color:var(--mu);font-size:12.5px}
 </style>
+<link rel="stylesheet" href="ui.css">
+<meta name="theme-color" content="#09090b">
 </head>
 <body>
-<nav id="nav"><div class="seg"><a class="segl" href="./">Guida</a><a class="segl" href="mercato.html">Mercato</a><a class="segl" href="lista.html">Lista</a><a class="segl on" href="assemblaggio.html">Montaggio</a><a class="segl" href="3d.html">3D</a><a class="segl" href="mappa.html">Mappa</a></div></nav>
 <main>
 <header class="hero">
   <div class="kick">Montaggio · forma B, AMOLED</div>
@@ -243,17 +244,15 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 <rect x="8" y="16" width="120" height="196" rx="14" fill="#0b1f4d" stroke="#2563eb"/>
 <text x="68" y="36" fill="#eef1f7" font-weight="700" text-anchor="middle">Scheda AMOLED</text>
 <text x="68" y="51" fill="#9ba4b8" text-anchor="middle" font-size="10">presa SH1.0 12 pin</text>
-<g fill="#eef1f7" font-size="10.5"><text x="20" y="76">VSYS</text><text x="20" y="100">GPIO2</text><text x="20" y="124">TXD (43)</text><text x="20" y="148">RXD (44)</text><text x="20" y="172">GND</text><text x="20" y="196">3V3 · SDA · SCL · GPIO1</text></g>
+<g fill="#eef1f7" font-size="10.5"><text x="20" y="76">BAT+ batteria</text><text x="20" y="100">GPIO2</text><text x="20" y="124">TXD (43)</text><text x="20" y="148">RXD (44)</text><text x="20" y="172">GND</text><text x="20" y="196">3V3 · SDA · SCL · GPIO1</text></g>
 <g fill="#4fd1ff"><circle cx="128" cy="72" r="3"/><circle cx="128" cy="96" r="3"/><circle cx="128" cy="120" r="3"/><circle cx="128" cy="144" r="3"/><circle cx="128" cy="168" r="3"/></g>
 <rect x="150" y="54" width="62" height="38" rx="9" fill="#3b0d40" stroke="#e879f9"/>
 <text x="181" y="70" fill="#f5d0fe" text-anchor="middle" font-weight="700">interruttore</text><text x="181" y="84" fill="#f5d0fe" text-anchor="middle" font-size="10">privacy</text>
 <path d="M131 72H150" stroke="#e879f9" stroke-width="2"/>
-<path d="M212 72H236" stroke="#e879f9" stroke-width="2"/>
-<rect x="236" y="62" width="34" height="20" rx="5" fill="#1f2937" stroke="#9ba4b8"/><text x="253" y="76" fill="#eef1f7" text-anchor="middle" font-size="9.5">BAT54</text>
-<path d="M270 72H290" stroke="#e879f9" stroke-width="2"/>
+<path d="M212 72H290" stroke="#e879f9" stroke-width="2"/>
 <rect x="290" y="16" width="62" height="196" rx="14" fill="#0f3d2e" stroke="#34d399"/>
 <text x="321" y="36" fill="#eef1f7" font-weight="700" text-anchor="middle">XIAO</text><text x="321" y="50" fill="#9ba4b8" text-anchor="middle" font-size="10">+ Sense</text>
-<g fill="#eef1f7" font-size="10.5" text-anchor="end"><text x="346" y="76">5V</text><text x="346" y="124">D7 RX</text><text x="346" y="148">D6 TX</text><text x="346" y="172">GND</text></g>
+<g fill="#eef1f7" font-size="10.5" text-anchor="end"><text x="346" y="76">BAT+</text><text x="346" y="124">D7 RX</text><text x="346" y="148">D6 TX</text><text x="346" y="172">GND</text></g>
 <text x="321" y="196" fill="#c4b5fd" text-anchor="middle" font-size="9.5">mic · camera</text><text x="321" y="207" fill="#c4b5fd" text-anchor="middle" font-size="9.5">microSD</text>
 <path d="M224 72V110" stroke="#e879f9" stroke-width="1.5"/><circle cx="224" cy="72" r="2.5" fill="#e879f9"/>
 <rect x="214" y="110" width="20" height="12" rx="2" fill="#1f2937" stroke="#9ba4b8"/><text x="245" y="119" fill="#9ba4b8" font-size="9">100k</text>
@@ -275,7 +274,7 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 <text x="180" y="286" fill="#f5b84b" text-anchor="middle" font-size="10">Il microfono della scheda AMOLED va tolto (dissaldato).</text>
 </svg>
 
-<p class="mu">Il diodo BAT54 evita che, con il XIAO collegato al computer, la sua USB spinga corrente verso la batteria. Il XIAO riceve la tensione della batteria (3,4-4,2 V dopo il diodo) sul pin 5V: sotto circa 3,5 V potrebbe spegnersi prima della scheda AMOLED. Da provare al banco.</p>
+<p class="mu">Il XIAO prende la corrente direttamente dal filo positivo della batteria, attraverso l'interruttore, sui suoi pad BAT+ e BAT− sul retro: è come se avesse una batteria sua. Così lavora fino a circa 3,2 V come la scheda AMOLED (stima: il suo regolatore 3,3 V va in saturazione e segue la batteria). Prima passava dal pin 5V con un diodo BAT54: si perdevano 0,3-0,4 V e il XIAO si sarebbe spento a batteria ancora carica. Quando lo programmi dal Mac tieni l'interruttore spento, così il suo caricatore non lavora insieme a quello della scheda AMOLED. Da provare al banco.</p>
 </div>
 </section>
 
@@ -365,7 +364,7 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 <div class="tw"><table>
 <tr><th>Pin</th><th>Va a</th><th>Note</th></tr>
 <tr><td>GND</td><td>GND di XIAO, IMU, DRV2605L, partitore, spia</td><td>massa comune</td></tr>
-<tr><td>VSYS</td><td>interruttore privacy, poi BAT54, poi XIAO 5V</td><td>tensione della batteria (o della USB)</td></tr>
+<tr><td>VSYS</td><td>niente</td><td>il XIAO prende la batteria dal suo filo, vedi sotto</td></tr>
 <tr><td>3V3</td><td>IMU VIN, DRV2605L VIN</td><td>3,3 V</td></tr>
 <tr><td>GPIO0</td><td>niente</td><td>è il tasto BOOT</td></tr>
 <tr><td>GPIO1</td><td>IMU INT1</td><td>risveglio quando lo prendi in mano</td></tr>
@@ -383,7 +382,8 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 <tr><th>Da</th><th>A</th><th>Note</th></tr>
 <tr><td>Fotocamera (flat 24 pin)</td><td>connettore della Sense</td><td>contatti verso la scheda; alza la levetta, infila, chiudi</td></tr>
 <tr><td>Motorino rosso / blu</td><td>DRV2605L OUT+ / OUT−</td><td>modalità ERM nel firmware</td></tr>
-<tr><td>Spia verde + 1 kΩ</td><td>dopo il diodo BAT54, e GND</td><td>si accende con la corrente dei sensori</td></tr>
+<tr><td>Positivo della batteria</td><td>presa BAT della scheda AMOLED e, attraverso l'interruttore, pad BAT+ del XIAO</td><td>giunta sul filo rosso, con guaina termorestringente</td></tr>
+<tr><td>Spia verde + 1 kΩ</td><td>dopo l'interruttore, e GND</td><td>si accende con la corrente dei sensori</td></tr>
 <tr><td>Batteria</td><td>presa MX1.25 "BAT" della scheda AMOLED</td><td>controlla la polarità</td></tr>
 <tr><td>Microfono della scheda AMOLED</td><td>da togliere</td><td>al banco di riparazione</td></tr>
 </table></div>
@@ -402,7 +402,7 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
   <li><b>Prova le due schede separate</b>: la scheda AMOLED con l'esempio Waveshare LVGL, il XIAO Sense con gli esempi Seeed di microfono, microSD e fotocamera.</li>
   <li><b>I2C sul tavolo:</b> IMU e DRV2605L sulla presa SH1.0. Lo scanner I2C deve vedere 0x15, 0x18, 0x5A e 0x6A.</li>
   <li><b>Togli il microfono</b> della scheda AMOLED (banco di riparazione). Riprova lo schermo: deve funzionare come prima.</li>
-  <li><b>Interruttore privacy:</b> salda interruttore, BAT54, partitore e spia sul filo VSYS, poi il XIAO sul 5V. Prova: spento, il XIAO e la spia sono spenti; acceso, il XIAO parte e risponde sulla seriale.</li>
+  <li><b>Interruttore privacy:</b> giunta il filo rosso della batteria, salda interruttore, partitore e spia dopo l'interruttore, poi i pad BAT+ e BAT− del XIAO. Prova: spento, il XIAO e la spia sono spenti; acceso, il XIAO parte e risponde sulla seriale.</li>
   <li><b>Fotocamera nuova:</b> prova il modulo col flat da 40 mm (o la prolunga) prima di montarlo. Deve fare una foto.</li>
   <li><b>Batteria:</b> controlla la polarità e attaccala alla presa BAT. Tieni premuto il tasto PWR: deve accendersi senza cavo.</li>
   <li><b>Nella scocca, dal fondo:</b> batteria col biadesivo, verticale e spostata verso la punta; sopra la batteria IMU a sinistra e DRV2605L a destra; il motorino sotto la punta; poi XIAO con la Sense e il flat.</li>
@@ -438,7 +438,7 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 
 <a class="back" href="3d.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg><span><b>Il 3D</b><small>Pezzi, sul tavolo, UI dritta</small></span></a>
 <a class="back" href="lista.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></svg><span><b>Lista della spesa</b><small>Gli stessi pezzi, da spuntare</small></span></a>
-<a class="back" href="./#imu"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg><span><b>Guida</b><small>Firmware dell'IMU: preso in mano e UI dritta</small></span></a>
+<a class="back" href="firmware.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg><span><b>Guida</b><small>Firmware dell'IMU: preso in mano e UI dritta</small></span></a>
 <footer>Fonti: documentazione e disegno quotato Waveshare ESP32-S3-Touch-AMOLED-1.32 (pin, misure, tabella delle schede AMOLED), esempi Arduino Waveshare, modello 3D Seeed XIAO ESP32S3 Sense (STEP), wiki Seeed XIAO ESP32S3, scheda ST LSM6DS3TR-C. Le stime sono segnate.</footer>
 </main>
 <script src="pin.js"></script>
@@ -528,5 +528,6 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
 </script>
+<script src="ui.js"></script>
 </body>
 </html>

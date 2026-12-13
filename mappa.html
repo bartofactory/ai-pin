@@ -88,9 +88,10 @@ dt{color:var(--mu)}dd{margin:0}
 footer{color:var(--mu);font-size:12.5px;text-align:center;padding:24px 10px}
 footer a{color:var(--mu)}
 </style>
+<link rel="stylesheet" href="ui.css">
+<meta name="theme-color" content="#09090b">
 </head>
 <body>
-<nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a><a href="3d.html">3D</a><a class="on" href="mappa.html">Mappa</a></div></nav>
 <main>
 <div class="kick">Huaqiangbei, Shenzhen</div>
 <h1>Dove comprare <span>ogni pezzo</span></h1>
@@ -144,7 +145,7 @@ const B=[
  go:"<b>Linea 1 Huaqiang Road, uscita A</b>: circa 150 m, 2 minuti. Oppure <b>linee 2/7 Huaqiangbei, uscita D1</b>: circa 120 m verso sud.",
  hrs:"circa 10:00-18:30",
  fl:[
-  {p:"1F",t:"Componenti: resistenze, connettori, interruttori, LED, cavi. Anche batterie e alimentatori.",tag:"f",pz:["kill","pas","sh","bat","usb"]},
+  {p:"1F",t:"Componenti: resistenze, connettori, interruttori, LED, cavi. Anche batterie e alimentatori.",tag:"f",pz:["kill","pas","sh","bat","usb","mag"]},
   {p:"2F",t:"Schede di sviluppo (ESP32, STM32, RP2040), moduli, display OLED/TFT, strumenti. Le schede Seeed e Waveshare forse ci sono, ma è più sicuro Taobao.",tag:"g",pz:["drv","xiao","amo"]},
   {p:"3F",t:"Sensori, moduli fotocamera, micromotori, batterie LiPo.",tag:"g",pz:["cam","mot","imu","bat"]},
   {p:"4-10F",t:"Computer, portatili, memorie, periferiche. Le guide non sono d'accordo su quale piano. Per la microSD scegli un negozio di marca.",tag:"d",pz:["sd"]}
@@ -189,9 +190,9 @@ const P=[
 {id:"kill",n:"Interruttore a slitta SS-12D07",q:4,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
  why:"Interruttori e passivi al 1F. È l'interruttore della privacy: chiedi quello con la leva sul lato.",
  zh:"有 SS-12D07 拨动开关吗？侧拨的，要能过 0.5A。",it:"Avete l'interruttore a slitta SS-12D07? Con la leva sul lato, almeno 0,5 A."},
-{id:"pas",n:"BAT54, resistenze 1k e 100k, LED verde",q:1,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
+{id:"pas",n:"Resistenze 1k e 100k, LED verde, guaina",q:1,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
  why:"Componenti passivi al 1F. Ti venderanno una bustina, non un pezzo solo.",
- zh:"BAT54 肖特基二极管，0603 的 1K 和 100K 电阻，0603 绿色 LED，各一小包。",it:"Diodo Schottky BAT54, resistenze 0603 da 1k e 100k, LED verdi 0603: una bustina di ciascuno."},
+ zh:"0603 的 1K 和 100K 电阻，0603 绿色 LED，各一小包，再加一点 2mm 热缩管。",it:"Resistenze 0603 da 1k e 100k, LED verdi 0603, una bustina di ciascuno, e un po' di guaina termorestringente da 2 mm."},
 {id:"sh",n:"Cavo SH1.0 12 poli",q:2,b:"SEG",f:"1F",bid:"seg",tag:"d",alt:"Huaqiang Plaza 6F (connettori e cavi)",
  why:"Al 1F ci sono connettori e cavi. Porta la scheda AMOLED e provalo nella presa a 12 pin.",
  zh:"SH1.0 12P 单头线，10 公分，一头插头一头剥线。可以插在这个板子上试一下吗？",it:"Cavo SH1.0 a 12 poli, 10 cm, connettore da un lato e fili sciolti dall'altro. Posso provarlo su questa scheda?"},
@@ -210,7 +211,7 @@ const P=[
 {id:"bat",n:"Batteria LiPo 402030",q:3,b:"SEG",f:"1F o 3F",bid:"seg",tag:"f",alt:"Le fonti cinesi dicono 1F, la guida 2026 dice 3F",
  why:"Porta la scheda AMOLED: la presa MX1.25 deve entrare nella presa BAT e il rosso deve andare sul +.",
  zh:"402030 聚合物锂电池，3.7V，带保护板，插头是 MX1.25 的。能接在这个插座上试一下吗？",it:"Batteria LiPo 402030 3,7 V con protezione e presa MX1.25. Posso provarla su questa presa?"},
-{id:"sd",n:"microSD 32 GB",q:2,b:"Negozio di marca",f:"qualsiasi",tag:"d",alt:"SEG piani alti (memorie)",
+{id:"sd",n:"microSD 32 GB",q:1,b:"Negozio di marca",f:"qualsiasi",tag:"d",alt:"SEG piani alti (memorie)",
  why:"Ai banchi ci sono molte schede false. Comprala da un negozio di marca (SanDisk, Samsung, Kingston) o da Taobao/JD ufficiali.",
  zh:"要正品 32G TF 卡，闪迪或三星的。",it:"Una microSD 32 GB originale, SanDisk o Samsung."},
 {id:"cam",n:"Fotocamera con flat 40 mm",q:2,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"Feiyang Times (dalle 13) per allungare il flat",
@@ -218,7 +219,13 @@ const P=[
  zh:"OV2640 摄像头模组，24P 排线，长度 40mm。或者 24P 0.5mm间距 同向 延长排线 加转接板。",it:"Modulo fotocamera OV2640 con flat 24 pin da 40 mm. Oppure una prolunga 24 pin passo 0,5 con contatti dallo stesso lato e la schedina di giunzione."},
 {id:"usb",n:"Cavo USB-C dati",q:2,b:"Ovunque",f:"SEG 1F",bid:"seg",tag:"d",alt:"",
  why:"Deve passare i dati, non solo la ricarica, e avere la spina lunga: la presa è dentro il taglio.",
- zh:"Type-C 数据线，要能传数据的，插头长一点的。",it:"Cavo USB-C che trasmette i dati, con la spina un po' lunga."}
+ zh:"Type-C 数据线，要能传数据的，插头长一点的。",it:"Cavo USB-C che trasmette i dati, con la spina un po' lunga."},
+{id:"case",n:"Cassa stampata in resina",q:2,b:"Online",f:"JLC3DP",tag:"d",alt:"Un laboratorio di stampa 3D a Shenzhen (Taobao: 3D打印 深圳)",
+ why:"Non si compra al mercato: si manda il file della cassa a un servizio di stampa in resina. JLC3DP è di Shenzhen e consegna in pochi giorni (stima). Il file va ancora completato con le parti interne.",
+ zh:"光敏树脂 3D 打印外壳，白色，磨砂，要两套。",it:"Stampa 3D in resina della cassa, bianca, opaca, due copie."},
+{id:"mag",n:"Magnete 10 x 2 mm e piastrina",q:2,b:"SEG",f:"1F",bid:"seg",tag:"d",alt:"Taobao",
+ why:"Facoltativo, per attaccare il pin alla giacca: un dischetto al neodimio nel dorso e una piastrina d'acciaio dall'altra parte della stoffa.",
+ zh:"钕铁硼强磁，圆形，10x2毫米，再加一个铁片。",it:"Magnete al neodimio tondo 10 x 2 mm, più una piastrina di ferro."}
 ];
 const PH=[
  ["请问，开发板和模块在几楼？","Scusi, a che piano ci sono le schede e i moduli?"],
@@ -294,5 +301,6 @@ const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/
 s.onload=leaflet;s.onerror=()=>{const s2=document.createElement("script");s2.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";const c2=document.createElement("link");c2.rel="stylesheet";c2.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c2);s2.onload=leaflet;s2.onerror=svgMap;document.head.appendChild(s2)};
 document.head.appendChild(s);
 </script>
+<script src="ui.js"></script>
 </body>
 </html>
