@@ -6,225 +6,131 @@
 <meta name="theme-color" content="#0a0c12">
 <title>AI pin: cosa comprare</title>
 <style>
-:root{--bg:#0a0c12;--bg2:#10131c;--card:#151925;--card2:#1a1f2e;--line:#262c3d;--tx:#eef1f7;--mu:#9ba4b8;--ac:#8b7cff;--ac2:#4fd1ff;--ok:#34d399;--wa:#f5b84b;--rd:#f87171;--grad:linear-gradient(135deg,#8b7cff 0%,#4fd1ff 100%);--sh:0 10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.03) inset}
+:root{--bg:#0a0c12;--bg2:#10131c;--card:#151925;--card2:#1a1f2e;--line:#262c3d;--tx:#eef1f7;--mu:#9ba4b8;--ac:#8b7cff;--ac2:#4fd1ff;--ok:#34d399;--wa:#f5b84b;--grad:linear-gradient(135deg,#8b7cff 0%,#4fd1ff 100%);--sh:0 10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.03) inset}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:112px}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(79,209,255,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Inter,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(79,209,255,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Inter,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+body.lock{overflow:hidden}
 nav{position:sticky;top:0;z-index:20;background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
 .seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:720px;margin:0 auto}
-.seg button{flex:1;font:inherit;font-size:15px;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 6px;font-weight:600;transition:all .25s}
-.seg button.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
-.nl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px auto 0;max-width:720px}
-.nl::-webkit-scrollbar{display:none}
-.nl[hidden]{display:none}
-nav a{flex:none;color:var(--tx);text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);transition:all .2s}
-nav a.on{background:#2a2550;border-color:var(--ac);color:#fff}
-main{max-width:720px;margin:0 auto;padding:12px 14px}
-.hero{padding:18px 2px 4px}
-.kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2)}
-h1{font-size:32px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.02em}
+.seg a{flex:1;text-align:center;font-size:15px;color:var(--mu);text-decoration:none;border-radius:10px;padding:9px 4px;font-weight:600}
+.seg a.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
+main{max-width:720px;margin:0 auto;padding:12px 14px 30px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2);margin-top:14px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 6px;letter-spacing:-.02em}
 h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:22px;margin:36px 2px 12px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
-h2 .ic{width:34px;height:34px;border-radius:11px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(139,124,255,.3)}
-h2 .ic svg{width:19px;height:19px;stroke:#0a0c12}
-h3{font-size:17px;margin:0 0 6px;letter-spacing:-.005em}
-.sub{color:var(--mu);margin:0 2px 12px;font-size:15px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
-.card p{margin:6px 0}
-.card ul,.card ol{margin:6px 0;padding-left:20px}
-.card li{margin:4px 0}
-.hl{border-color:rgba(139,124,255,.55);background:linear-gradient(180deg,#1f1b3a,#161a28)}
-.mu{color:var(--mu);font-size:14px}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;margin:0 4px 6px 0;letter-spacing:.02em}
-.t1{background:#3a2a10;color:var(--wa)}.t2{background:#13304a;color:#7cc4ff}.t3{background:#123826;color:var(--ok)}.t4{background:#3a1717;color:var(--rd)}.t5{background:#2a2550;color:#c4bbff}
-.prz{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.prz div{background:#0d1018;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--mu)}
-.prz div b{display:block;font-size:15px;color:var(--tx);margin:1px 0}
-.verd{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(52,211,153,.1);color:#a7f3d0;border:1px solid rgba(52,211,153,.25)}
-.verd.on{background:rgba(124,196,255,.1);color:#bfdbfe;border-color:rgba(124,196,255,.25)}
-code,pre{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
-code{background:#0b0d14;border:1px solid var(--line);padding:1px 5px;border-radius:6px;word-break:break-word}
-pre{background:#0b0d14;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;margin:8px 0;white-space:pre}
-.steps{counter-reset:s;list-style:none;padding:0!important}
-.steps>li{counter-increment:s;position:relative;padding-left:36px!important;margin:12px 0!important}
-.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:9px;background:var(--grad);color:#0a0c12;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.warn{border-color:#5a4313;background:linear-gradient(180deg,#221b0e,#1a150b)}
-.warn h3{color:var(--wa)}
-#v3d{position:relative;height:min(92vw,440px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#262d48 0%,#121522 55%,#0a0c12 100%);border:1px solid var(--line);touch-action:none;box-shadow:var(--sh),0 0 60px rgba(139,124,255,.15)}
-#v3d canvas{display:block;width:100%!important;height:100%!important}
-#v3d .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mu);pointer-events:none;background:rgba(10,12,18,.6);padding:3px 8px;border-radius:99px}
-#v3d .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mu)}
-.btns{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
-.btns button{flex:1;min-width:120px;font:inherit;font-size:15px;font-weight:600;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px;transition:all .2s}
-.btns button.on{background:var(--grad);color:#0a0c12;border-color:transparent}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{font:inherit;font-size:13px;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 11px;display:flex;align-items:center;gap:6px}
-.chips button i{width:10px;height:10px;border-radius:5px;display:inline-block}
-.chips button.on{border-color:var(--ac);background:#2a2550}
-#pdesc{min-height:3.2em;font-size:14px;color:var(--mu);margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
-.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
-.chk label:first-child{border-top:0}
-.chk input{width:21px;height:21px;margin-top:2px;flex:none;accent-color:var(--ok)}
-.chk label.done span{text-decoration:line-through;color:var(--mu)}
-.chk .grp{font-size:12px;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 2px}
-.zh{font-size:21px;line-height:1.35}
-.zh small{display:block;font-size:13px;color:var(--mu)}
-.diag{width:100%;height:auto;display:block;margin:8px 0}
-.tw{overflow-x:auto;margin:6px -4px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{border-top:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
-th{color:var(--mu);font-weight:600}
-td.y{color:var(--ok)}td.n{color:var(--rd)}
-a{color:var(--ac2)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
-.stats b{display:block;font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats span{font-size:11.5px;color:var(--mu)}
-.flow{display:grid;gap:8px;margin:8px 0}
-.flow div{display:flex;gap:12px;align-items:flex-start;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px}
-.flow svg{width:22px;height:22px;flex:none;stroke:var(--ac2);margin-top:1px}
-.opt{display:grid;gap:10px}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-footer{color:var(--mu);font-size:13px;text-align:center;padding:30px 10px 40px}
-svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-.seg a.segl{flex:1;text-align:center;font-size:15px;color:var(--mu);background:none;border:0;border-radius:10px;padding:9px 6px;font-weight:600;transition:all .25s}
-.seg a.segl.on{background:var(--grad);color:#0a0c12;box-shadow:0 4px 16px rgba(139,124,255,.35)}
-.big{font-size:19px;line-height:1.35;margin:2px 0 10px;letter-spacing:-.01em}
-.big b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ticks{list-style:none;padding:0!important}
-.ticks li{position:relative;padding-left:26px;margin:9px 0!important}
-.ticks li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:4px;background:var(--grad)}
-.tl{position:relative;margin:6px 0 0 8px;padding-left:20px;border-left:2px solid var(--line)}
-.ev{position:relative;display:flex;flex-direction:column;gap:2px;margin:0 0 14px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:var(--sh)}
-.ev:before{content:"";position:absolute;left:-28px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(139,124,255,.6)}
-.ev.bad:before{background:var(--rd);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(248,113,113,.6)}
-.ev.good:before{background:var(--ok);box-shadow:0 0 0 4px var(--bg),0 0 12px rgba(52,211,153,.6)}
-.ev.next{border-style:dashed}.ev.next:before{background:var(--ac2)}
-.ev .yr{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac2)}
-.ev p{margin:2px 0 0;color:var(--mu);font-size:14.5px}
-.vs{display:grid;gap:10px}
-@media(min-width:600px){.vs,.grid2{grid-template-columns:1fr 1fr}}
-.vs .card{margin:0}
-.vs ul{list-style:none;padding:0!important}
-.vs li{padding:7px 0 7px 28px!important;position:relative;border-top:1px dashed var(--line);margin:0!important;font-size:15px}
-.vs li:first-child{border-top:0}
-.yes{border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,#10261e,#121a19)}.yes h3{color:var(--ok)}
-.no{border-color:rgba(248,113,113,.35);background:linear-gradient(180deg,#2a1416,#1a1314)}.no h3{color:var(--rd)}
-.yes li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
-.no li:before{content:"✕";position:absolute;left:4px;color:var(--rd);font-weight:800}
-.pc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:4px 2px 14px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
-.pc::-webkit-scrollbar{display:none}
-.p{flex:0 0 74%;max-width:280px;scroll-snap-align:start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}
-.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px}
-.ph b{font-size:16.5px;line-height:1.2}
-.ph .tag{margin:0;flex:none}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
-dt{color:var(--mu)}dd{margin:0}
-.grid2{display:grid;gap:10px}.grid2 .card{margin:0}
-.ti{width:38px;height:38px;border-radius:12px;background:rgba(139,124,255,.14);border:1px solid rgba(139,124,255,.35);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.ti svg{width:20px;height:20px;stroke:var(--ac2)}
-.ix{display:grid;gap:8px}
-.it{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--sh)}
-.it p{margin:2px 0 0;color:var(--mu);font-size:14.5px}
-.v{flex:none;min-width:54px;text-align:center;font-size:12px;font-weight:800;padding:5px 6px;border-radius:10px;margin-top:1px}
-.v.y{background:rgba(52,211,153,.14);color:var(--ok)}.v.m{background:rgba(124,196,255,.14);color:#7cc4ff}.v.n{background:rgba(245,184,75,.14);color:var(--wa)}
-.flow4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.flow4 div{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:12px 8px;font-size:13.5px}
-.flow4 svg{width:26px;height:26px;stroke:var(--ac2)}
-.uc .tag{margin-bottom:4px}
-.ff{display:grid;gap:10px}@media(min-width:600px){.ff{grid-template-columns:1fr 1fr}}
-.ff .card{margin:0}
-.fh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.fh h3{margin:0}
-.fi{width:46px;height:46px;flex:none;fill:none;stroke:var(--ac2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:#0d1018;border:1px solid var(--line);border-radius:14px;padding:5px}
-.pp p{margin:5px 0;padding-left:24px;position:relative;font-size:14.5px}
-.pro:before{content:"+";position:absolute;left:4px;color:var(--ok);font-weight:800}
-.con:before{content:"−";position:absolute;left:5px;color:var(--rd);font-weight:800}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pills span{font-size:13.5px;padding:6px 11px;border-radius:99px;background:#2a2550;border:1px solid rgba(139,124,255,.5)}
-.kit h3{font-size:18.5px}
-.try{margin-top:10px;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.tot b{font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.src a{display:block;text-decoration:none;color:var(--tx);padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
-.src a small{display:block;color:var(--ac2);font-size:12px}
-.back{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx);margin:14px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(139,124,255,.25),rgba(79,209,255,.15));border:1px solid rgba(139,124,255,.5);box-shadow:var(--sh)}
-.back svg{width:28px;height:28px;stroke:var(--ac2);flex:none}
-.back small{display:block;color:var(--mu);font-size:13px}
-</style>
-<style>
-.pz{display:flex;gap:12px;align-items:flex-start}
-.pz .ico{width:46px;height:46px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(139,124,255,.3);font-size:22px}
-.pz h3{margin:0 0 2px}
-.pz .zhn{font-size:17px;margin:6px 0 2px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.meta span{font-size:12.5px;background:#0d1018;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--mu)}
-.meta span b{color:var(--tx)}
-.pz input{width:24px;height:24px;margin-left:auto;flex:none;accent-color:var(--ok)}
-.card.done{opacity:.55}
-.tot{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.sub{color:var(--mu);margin:0 0 14px;font-size:15px}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 4px 8px}
+.list{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:active{background:rgba(139,124,255,.08)}
+.row .th{width:48px;height:48px;border-radius:12px;background:#fff;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.row .th img,.row .th svg{width:100%;height:100%;object-fit:contain}
+.row .th.ill{background:#0d1018;border:1px solid var(--line)}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;font-size:15.5px;line-height:1.25}
+.row .nm small{color:var(--mu);font-size:13px}
+.row .pr{text-align:right;font-size:13px;color:var(--mu);flex:none}
+.row .pr b{display:block;color:var(--tx);font-size:14.5px}
+.row input{width:26px;height:26px;flex:none;accent-color:var(--ok);margin:0}
+.row.done .nm b{text-decoration:line-through;color:var(--mu)}
+.row.done .th{opacity:.5}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(139,124,255,.55);background:linear-gradient(180deg,#1f1b3a,#161a28);box-shadow:var(--sh)}
+.tot span{font-size:15px}.tot span small{display:block;color:var(--mu);font-size:12.5px}
 .tot b{font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.disc{width:150px;height:150px;border-radius:50%;margin:10px auto 4px;background:radial-gradient(circle at 35% 30%,#3b3470,#151a2c 70%);border:2px solid rgba(139,124,255,.6);box-shadow:0 0 40px rgba(139,124,255,.35);display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:700}
-.disc small{color:var(--mu);font-weight:500}
-.back{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.prog{height:6px;border-radius:3px;background:var(--bg2);margin:10px 2px 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.note{color:var(--mu);font-size:13.5px;margin:10px 4px}
+.how{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:var(--sh);font-size:14.5px}
+.how p{margin:6px 0}
+.back{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin:10px 0;box-shadow:var(--sh)}
 .back small{display:block;color:var(--mu);font-size:13px}
-.back svg{width:22px;height:22px;stroke:var(--ac2);flex:none}
+.back svg{width:22px;height:22px;stroke:var(--ac2);flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* bottom sheet */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+#ov.on{opacity:1;pointer-events:auto}
+#sh{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:720px;margin:0 auto;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
+#sh.on{transform:none}
+#sh .grab{width:42px;height:5px;border-radius:3px;background:#3a4157;margin:4px auto 10px}
+#sh .x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-size:18px;line-height:1}
+#sh .ph{background:#fff;border-radius:16px;height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#sh .ph img{max-width:100%;max-height:100%;object-fit:contain}
+#sh .ph.ill{background:radial-gradient(circle at 50% 40%,#262d48,#10131c);border:1px solid var(--line)}
+#sh .ph.ill svg{width:62%;height:auto;max-height:200px}
+#sh .src{font-size:11.5px;color:var(--mu);margin:6px 2px 0}
+#sh h3{font-size:20px;margin:14px 0 4px;letter-spacing:-.01em}
+#sh .why{color:var(--mu);margin:0 0 12px;font-size:15px}
+.zh{background:var(--bg2);border:1px solid rgba(139,124,255,.45);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:22px;line-height:1.35}
+.zh small{display:block;font-size:12px;color:var(--mu)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14.5px}
+dt{color:var(--mu)}dd{margin:0}
+#sh .lk{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:14px;background:var(--grad);color:#0a0c12;font-weight:700;text-decoration:none}
+#sh .ck{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
+#sh .ck input{width:22px;height:22px;accent-color:var(--ok);margin:0}
+@media (prefers-reduced-motion:reduce){#sh,#ov{transition:none}}
+footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 10px}
 </style>
 </head>
 <body>
-<nav id="nav"><div class="seg"><a class="segl" href="./">Guida</a><a class="segl" href="mercato.html">Mercato</a><a class="segl on" href="lista.html">Lista</a><a class="segl" href="assemblaggio.html">Montaggio</a></div></nav>
+<nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a class="on" href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a></div></nav>
 <main>
-<header class="hero">
-  <div class="kick">Lista della spesa</div>
-  <h1>Il pin <span>più piccolo</span>, pezzo per pezzo</h1>
-  <p class="sub">Tondo, a colori e touch, con Wi-Fi, Bluetooth, microfono, vibrazione, microSD, USB-C e batteria. I prezzi in RMB sono stime: controllali al banco.</p>
-  <div class="disc">Ø 46 mm<small>spessore ≈ 19 mm</small></div>
-  <p class="mu" style="text-align:center">Misura stimata con cassa stampata in 3D: il vetro del display da solo fa 43 mm. <a href="assemblaggio.html">Vedi il montaggio in 3D</a></p>
-</header>
-<section id="a">
-<h2>Combinazione principale</h2>
-<p class="sub">Due schede Seeed che si innestano una sull'altra, più vibrazione e batteria. Le quantità sono doppie per avere un ricambio.</p>
-<div class="card reveal " data-id="xiao"><div class="pz"><div class="ico">🧠</div><div><h3>Seeed XIAO ESP32S3 Sense</h3><p class="mu">Il cervello: Wi-Fi, Bluetooth, microfono, slot microSD, ricarica della batteria, USB-C. 21x18 mm.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">矽递 XIAO ESP32S3 Sense<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>2</b></span><span>Prezzo <b>100-130 RMB</b></span><span>Dove <b>Taobao 矽递 Seeed o SEG</b></span></div></div><div class="card reveal " data-id="round"><div class="pz"><div class="ico">⭕</div><div><h3>Seeed Round Display for XIAO 1.28"</h3><p class="mu">Lo schermo tondo a colori 240x240 con touch. Disco da 39 mm, con orologio e slot microSD. Il XIAO si innesta sopra senza saldare.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">矽递 XIAO 1.28寸 圆形触摸屏<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>2</b></span><span>Prezzo <b>90-130 RMB</b></span><span>Dove <b>Taobao 矽递 Seeed o SEG</b></span></div></div><div class="card reveal " data-id="drv"><div class="pz"><div class="ico">📳</div><div><h3>Modulo DRV2605L</h3><p class="mu">Il driver della vibrazione: va sull'I2C insieme al touch (4 fili).</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">DRV2605L 触觉振动马达驱动模块<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>2</b></span><span>Prezzo <b>10-20 RMB</b></span><span>Dove <b>SEG o Taobao</b></span></div></div><div class="card reveal " data-id="mot"><div class="pz"><div class="ico">🌀</div><div><h3>Motorino a moneta 1027, 3 V</h3><p class="mu">La vibrazione: 10 mm di diametro, 2,7 mm di spessore.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">1027 扁平振动马达 3V<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>4</b></span><span>Prezzo <b>1-3 RMB l'uno</b></span><span>Dove <b>SEG</b></span></div></div><div class="card reveal " data-id="bat"><div class="pz"><div class="ico">🔋</div><div><h3>Batteria LiPo 502030, 3,7 V circa 250 mAh, presa JST 1.25</h3><p class="mu">Piatta, 5x20x30 mm: sta dietro al disco. Controlla la polarità della presa.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">502030 锂电池 3.7V 带 1.25 插头<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>3</b></span><span>Prezzo <b>10-20 RMB</b></span><span>Dove <b>SEG, banchi batterie</b></span></div></div><div class="card reveal " data-id="sd"><div class="pz"><div class="ico">💾</div><div><h3>microSD 32 GB</h3><p class="mu">Dove registra l'audio prima di mandarlo al server.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">32G TF 卡<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>2</b></span><span>Prezzo <b>25-35 RMB</b></span><span>Dove <b>Ovunque</b></span></div></div><div class="card reveal " data-id="usb"><div class="pz"><div class="ico">🔌</div><div><h3>Cavo USB-C dati</h3><p class="mu">Per caricare e flashare il firmware. Deve essere un cavo dati, non solo ricarica.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">Type-C 数据线<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>2</b></span><span>Prezzo <b>10-15 RMB</b></span><span>Dove <b>Ovunque</b></span></div></div>
-<div class="card hl reveal"><div class="tot"><span>Totale stimato</span><b>300-450 RMB</b></div><p class="mu">Con i ricambi. Un pin solo costa circa 200-250 RMB.</p></div>
-</section>
-<section id="b">
+<div class="kick">Lista della spesa</div>
+<h1>Il pin <span>più piccolo</span></h1>
+<p class="sub">Ø 46 mm, spessore circa 19 mm. Tocca un pezzo per foto e dettagli, spunta quando l'hai preso.</p>
+<div class="prog"><i id="pg"></i></div>
+<h2>Da comprare</h2>
+<div class="list" id="L"></div>
+<div class="tot"><span>Totale stimato<small>con i ricambi; prezzi da controllare al banco</small></span><b id="T"></b></div>
 <h2>Alternativa, schermo più bello</h2>
-<div class="card reveal " data-id="amo"><div class="pz"><div class="ico">✨</div><div><h3>Waveshare ESP32-S3-Touch-AMOLED-1.32</h3><p class="mu">Schermo AMOLED tondo 466x466 più bello, touch, microfono, ricarica batteria, Wi-Fi e Bluetooth in un pezzo solo. Niente slot microSD: registra nella memoria interna (8 MB, circa un'ora di audio, stima). Aggiungi lo stesso DRV2605L, motorino e batteria.</p></div><input type="checkbox" aria-label="Preso"></div>
-<p class="zh zhn">微雪 ESP32-S3 1.32寸 AMOLED 触摸开发板<small>da mostrare al banco</small></p>
-<div class="meta"><span>Quantità <b>1</b></span><span>Prezzo <b>150-180 RMB</b></span><span>Dove <b>Taobao 微雪电子 Waveshare o SEG</b></span></div></div>
-<div class="card reveal"><div class="tot"><span>Con vibrazione e batteria</span><b>190-240 RMB</b></div><p class="mu">Misure della scheda da controllare al banco.</p></div>
-</section>
-<section id="come">
+<div class="list" id="A"></div>
+<p class="note">Al posto di XIAO e Round Display. Se la prendi, aggiungi gli stessi vibrazione e batteria.</p>
 <h2>Come si monta</h2>
-<div class="card reveal"><ol class="steps"><li>Innesta il XIAO sul retro del Round Display, con la scheda Sense (microfono) attaccata al XIAO. Usa la microSD della Sense.</li><li>Collega il DRV2605L ai pin I2C (D4 e D5, gli stessi del touch), più 3,3 V e massa. Salda il motorino sul DRV2605L e la batteria sulla presa JST. Da verificare: i pin liberi sullo schema Seeed.</li></ol></div>
-</section>
-<a class="back reveal" href="./"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span><b>Guida</b><small>3D, collegamenti, firmware</small></span></a>
-<a class="back reveal" href="mercato.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg><span><b>Ricerca di mercato</b><small>Cosa vende, forme, interazioni</small></span></a>
+<div class="how"><p>Il XIAO con la Sense si innesta sotto il Round Display, senza saldare. Il driver della vibrazione va con 4 fili corti su 3V3, GND, D4 e D5, e il motorino si salda sul driver.</p><p>Batteria, motorino e driver vanno sul fondo della cassa. I passi sono nella pagina Montaggio.</p></div>
+<a class="back" href="assemblaggio.html"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span><b>Montaggio in 3D</b><small>Collegamenti pin a pin e ingombro</small></span></a>
+<a class="back" href="./"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span><b>Guida</b><small>Firmware, OTA, versioni</small></span></a>
 <footer>AI pin · lista della spesa</footer>
 </main>
+<div id="ov"></div>
+<div id="sh" role="dialog" aria-modal="true" aria-label="Dettaglio componente"><div class="grab"></div><button class="x" aria-label="Chiudi">✕</button><div id="SC"></div></div>
 <script>
-const K="aipin-lista";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-document.querySelectorAll(".card[data-id]").forEach(c=>{const i=c.dataset.id,x=c.querySelector("input");x.checked=!!st[i];c.classList.toggle("done",x.checked);
-x.onchange=()=>{st[i]=x.checked;c.classList.toggle("done",x.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}});
-const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
+const S={
+drv:'<svg viewBox="0 0 120 90"><rect x="10" y="12" width="100" height="66" rx="6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><rect x="44" y="32" width="26" height="26" rx="3" fill="#111827"/><g fill="#fbbf24">'+[0,1,2,3,4,5].map(i=>`<circle cx="${22+i*15}" cy="70" r="3.5"/>`).join("")+'</g><text x="60" y="27" fill="#e0f2fe" font-size="9" text-anchor="middle" font-family="sans-serif">DRV2605L</text></svg>',
+mot:'<svg viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="36" ry="12" fill="#6b7280"/><rect x="24" y="40" width="72" height="12" fill="#9ca3af"/><ellipse cx="60" cy="40" rx="36" ry="12" fill="#d1d5db" stroke="#9ca3af"/><path d="M84 48c10 2 18 0 26-6" stroke="#ef4444" stroke-width="2.5" fill="none"/><path d="M84 52c12 4 20 4 28-2" stroke="#3b82f6" stroke-width="2.5" fill="none"/><text x="60" y="44" fill="#4b5563" font-size="9" text-anchor="middle" font-family="sans-serif">1027</text></svg>',
+bat:'<svg viewBox="0 0 120 90"><rect x="14" y="16" width="80" height="58" rx="5" fill="#a3a3a3" stroke="#e5e5e5" stroke-width="2"/><rect x="22" y="26" width="64" height="38" rx="3" fill="#f5f5f5"/><text x="54" y="44" fill="#333" font-size="10" text-anchor="middle" font-family="sans-serif">3.7V</text><text x="54" y="57" fill="#333" font-size="9" text-anchor="middle" font-family="sans-serif">502030</text><path d="M94 36h10" stroke="#ef4444" stroke-width="2.5"/><path d="M94 46h10" stroke="#111" stroke-width="2.5"/><rect x="104" y="32" width="10" height="18" rx="2" fill="#fafafa" stroke="#d4d4d4"/></svg>',
+sd:'<svg viewBox="0 0 120 90"><path d="M38 10h36l10 10v60H38z" fill="#1f2937" stroke="#6b7280" stroke-width="2"/><g fill="#fbbf24">'+[0,1,2,3,4,5,6].map(i=>`<rect x="${42+i*5.5}" y="14" width="3" height="10"/>`).join("")+'</g><text x="61" y="52" fill="#e5e7eb" font-size="10" text-anchor="middle" font-family="sans-serif">micro</text><text x="61" y="65" fill="#e5e7eb" font-size="12" font-weight="700" text-anchor="middle" font-family="sans-serif">32GB</text></svg>',
+usb:'<svg viewBox="0 0 120 90"><path d="M20 70c20-40 60 10 80-40" stroke="#e5e7eb" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="8" y="64" width="22" height="14" rx="4" fill="#9ca3af"/><rect x="90" y="18" width="22" height="14" rx="4" fill="#9ca3af"/><rect x="12" y="68" width="14" height="6" rx="3" fill="#374151"/><rect x="94" y="22" width="14" height="6" rx="3" fill="#374151"/></svg>'
+};
+const P=[
+{id:"xiao",n:"Seeed XIAO ESP32S3 Sense",s:"Il cervello",q:2,u:[55,70],img:"img/xiao-esp32s3-sense.webp",src:"Foto: Seeed Studio, wiki ufficiale",why:"Il cervello: Wi-Fi e Bluetooth, microfono digitale, slot microSD, ricarica della batteria e USB-C. La scheda Sense (con la fotocamera) si aggancia sopra: per il pin serve il microfono, la fotocamera si può staccare.",model:"XIAO ESP32S3 Sense (ESP32-S3R8, 8 MB PSRAM, 8 MB flash)",zh:"矽递 XIAO ESP32S3 Sense",where:"Taobao, negozio ufficiale 矽递科技 Seeed; oppure SEG a Huaqiangbei",dim:"21 x 17,8 mm; con la Sense circa 15 mm di spessore (stima)",link:"https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"},
+{id:"round",n:"Seeed Round Display for XIAO 1.28\"",s:"Lo schermo tondo touch",q:2,u:[50,70],img:"img/round-display-xiao.webp",src:"Foto: Seeed Studio, wiki ufficiale",why:"Lo schermo tondo a colori con touch, dove l'assistente mostra scritte e animazioni. Ha anche un orologio, un altro slot microSD e la presa per la batteria. Il XIAO si innesta sul retro senza saldare.",model:"Round Display for XIAO, 1,28\" IPS 240x240, GC9A01, touch CHSC6X",zh:"矽递 XIAO 1.28寸 圆形触摸屏",where:"Taobao 矽递科技 Seeed o SEG",dim:"vetro Ø 43 mm (datasheet), è lui che decide il diametro del pin",link:"https://wiki.seeedstudio.com/get_start_round_display/"},
+{id:"drv",n:"Modulo DRV2605L",s:"Driver della vibrazione",q:2,u:[8,15],svg:"drv",src:"Illustrazione: i moduli cinesi cambiano colore e forma da banco a banco",why:"Fa vibrare il motorino con effetti diversi (tocco, doppio tocco, avviso). Si collega all'I2C insieme al touch, con 4 fili.",model:"Modulo breakout DRV2605L (I2C, indirizzo 0x5A)",zh:"DRV2605L 触觉振动马达驱动模块",where:"SEG o Taobao, banchi moduli",dim:"circa 18 x 13 mm; scegli il più piccolo",link:"https://www.ti.com/product/DRV2605L"},
+{id:"mot",n:"Motorino a moneta 1027, 3 V",s:"La vibrazione",q:4,u:[1,3],svg:"mot",src:"Illustrazione",why:"Il motorino che vibra. Va incollato sul fondo della cassa, dove si sente meglio.",model:"Motore a vibrazione piatto 1027, 3 V, con fili",zh:"1027 扁平振动马达 3V",where:"SEG, banchi motori e componenti",dim:"Ø 10 mm, spessore 2,7 mm",link:""},
+{id:"bat",n:"Batteria LiPo 502030, circa 250 mAh",s:"L'energia",q:3,u:[8,15],svg:"bat",src:"Illustrazione",why:"La batteria piatta che sta sotto al disco. Si attacca alla presa del Round Display. Controlla la polarità della presa prima di collegarla: se il rosso e il nero sono invertiti, brucia la scheda.",model:"LiPo 3,7 V 502030 con presa JST 1.25 (2 poli)",zh:"502030 锂电池 3.7V 带 1.25 插头",where:"SEG, banchi batterie",dim:"5 x 20 x 30 mm",link:""},
+{id:"sd",n:"microSD 32 GB",s:"Dove registra",q:2,u:[25,35],svg:"sd",src:"Illustrazione",why:"Dove il pin registra l'audio prima di mandarlo al server. Formattala FAT32.",model:"microSD 32 GB classe 10 / A1 (Samsung, SanDisk o Kingston)",zh:"32G TF 卡",where:"Ovunque; meglio un negozio di marca per evitare le false",dim:"15 x 11 mm",link:""},
+{id:"usb",n:"Cavo USB-C dati",s:"Ricarica e firmware",q:2,u:[10,15],svg:"usb",src:"Illustrazione",why:"Per caricare e per caricare il firmware dal computer. Deve passare i dati, non solo la ricarica.",model:"Cavo USB-C dati (USB-A o USB-C dall'altro lato, come il tuo Mac)",zh:"Type-C 数据线",where:"Ovunque",dim:"",link:""}
+];
+const ALT=[
+{id:"amo",n:"Waveshare ESP32-S3-Touch-AMOLED-1.32",s:"Tutto in uno, AMOLED",q:1,u:[150,180],img:"img/waveshare-amoled-132.webp",src:"Foto: Waveshare, pagina prodotto",why:"Schermo AMOLED tondo più bello, touch, microfono, ricarica della batteria, Wi-Fi e Bluetooth in un pezzo solo. Non ha lo slot microSD: registra nella memoria interna, circa un'ora di audio (stima).",model:"ESP32-S3-Touch-AMOLED-1.32, 466x466",zh:"微雪 ESP32-S3 1.32寸 AMOLED 触摸开发板",where:"Taobao 微雪电子 Waveshare o SEG",dim:"da controllare al banco",link:"https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.32"}
+];
+const K="aipin-lista2";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const rng=p=>[p.u[0]*p.q,p.u[1]*p.q];
+const th=p=>p.img?`<div class="th"><img src="${p.img}" alt="" loading="lazy"></div>`:`<div class="th ill">${S[p.svg]}</div>`;
+function draw(box,arr){box.innerHTML=arr.map(p=>{const r=rng(p);return `<div class="row${st[p.id]?" done":""}" data-id="${p.id}">${th(p)}<div class="nm"><b>${p.n}</b><small>${p.q} pz · ${p.s}</small></div><div class="pr"><b>${r[0]}-${r[1]}</b>RMB</div><input type="checkbox" aria-label="Preso" ${st[p.id]?"checked":""}></div>`}).join("")}
+const all=[...P,...ALT],byId=Object.fromEntries(all.map(p=>[p.id,p]));
+function tot(){const a=P.reduce((s,p)=>s+rng(p)[0],0),b=P.reduce((s,p)=>s+rng(p)[1],0);document.getElementById("T").textContent=`${a}-${b} RMB`;document.getElementById("pg").style.width=(P.filter(p=>st[p.id]).length/P.length*100)+"%"}
+function setDone(id,v){st[id]=v;save();document.querySelectorAll(`.row[data-id="${id}"]`).forEach(r=>{r.classList.toggle("done",v);r.querySelector("input").checked=v});tot()}
+draw(document.getElementById("L"),P);draw(document.getElementById("A"),ALT);tot();
+document.addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;const id=r.dataset.id;if(e.target.matches("input")){setDone(id,e.target.checked);return}open(id)});
+const ov=document.getElementById("ov"),sh=document.getElementById("sh"),SC=document.getElementById("SC");
+function open(id){const p=byId[id],r=rng(p);
+SC.innerHTML=`<div class="ph${p.img?"":" ill"}">${p.img?`<img src="${p.img}" alt="${p.n}">`:S[p.svg]}</div><div class="src">${p.src}</div><h3>${p.n}</h3><p class="why">${p.why}</p><div class="zh">${p.zh}<small>mostralo al banco</small></div><dl><dt>Modello</dt><dd>${p.model}</dd><dt>Quantità</dt><dd>${p.q}</dd><dt>Prezzo</dt><dd>${p.u[0]}-${p.u[1]} RMB l'uno, ${r[0]}-${r[1]} in tutto (stima)</dd><dt>Dove</dt><dd>${p.where}</dd>${p.dim?`<dt>Misure</dt><dd>${p.dim}</dd>`:""}</dl>${p.link?`<a class="lk" href="${p.link}" target="_blank" rel="noopener">Scheda ufficiale</a>`:""}<label class="ck"><input type="checkbox" ${st[id]?"checked":""}> Preso</label>`;
+SC.querySelector(".ck input").onchange=e=>setDone(id,e.target.checked);
+sh.scrollTop=0;ov.classList.add("on");sh.classList.add("on");document.body.classList.add("lock")}
+function close(){ov.classList.remove("on");sh.classList.remove("on");document.body.classList.remove("lock")}
+ov.onclick=close;sh.querySelector(".x").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+let y0=null;sh.addEventListener("touchstart",e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+sh.addEventListener("touchmove",e=>{if(y0!==null&&e.touches[0].clientY-y0>80){y0=null;close()}},{passive:true});
 </script>
 </body>
 </html>
