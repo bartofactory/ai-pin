@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c12">
-<title>AI pin in 3D: il ciottolo, sul tavolo e con la UI sempre dritta</title>
+<title>AI pin in 3D: il ciottolo AMOLED, sul tavolo, con la UI sempre dritta e l'interruttore della privacy</title>
 <style>
 :root{--bg:#0a0c12;--bg2:#10131c;--card:#151925;--card2:#1a1f2e;--line:#262c3d;--tx:#eef1f7;--mu:#9ba4b8;--ac:#8b7cff;--ac2:#4fd1ff;--ok:#34d399;--wa:#f5b84b;--rd:#f87171;--lime:#a3e635;--grad:linear-gradient(135deg,#8b7cff 0%,#4fd1ff 100%);--sh:0 10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.03) inset}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -85,9 +85,9 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 <nav><div class="seg"><a href="./">Guida</a><a href="mercato.html">Mercato</a><a href="lista.html">Lista</a><a href="assemblaggio.html">Montaggio</a><a class="on" href="3d.html">3D</a><a href="mappa.html">Mappa</a></div></nav>
 <main>
 <header class="hero">
-  <div class="kick">Forma B · il ciottolo</div>
+  <div class="kick">Forma B · AMOLED</div>
   <h1>Il pin <span>in 3D</span></h1>
-  <p class="sub">Una goccia morbida che sta nel palmo, con l'appoggio per il pollice e la base tagliata per stare in piedi sul tavolo. Dentro c'è un sensore di movimento: capisce quando lo prendi e tiene la UI sempre dritta.</p>
+  <p class="sub">Una goccia morbida che sta nel palmo, con lo schermo AMOLED, l'appoggio per il pollice e la base tagliata per stare in piedi sul tavolo. Il sensore di movimento capisce quando lo prendi e tiene la UI sempre dritta; sotto il pollice c'è l'interruttore che toglie la corrente a microfono e fotocamera.</p>
   <div class="stats" id="stats"></div>
 </header>
 
@@ -105,10 +105,10 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
   <div class="card sl">
     <div class="slh"><span>Assemblato</span><b id="exv">0%</b><span>Esploso</span></div>
     <input type="range" id="ex" min="0" max="100" value="0" aria-label="Vista esplosa">
-    <div class="btns"><button id="bC" class="on">Cassa: piena</button><button id="bN" class="on">Numeri</button><button id="bQ">Quote</button><button id="bS">Copri obiettivo</button></div>
+    <div class="btns"><button id="bC" class="on">Cassa: piena</button><button id="bN" class="on">Numeri</button><button id="bQ">Quote</button><button id="bS">Copri obiettivo</button><button id="bK">Privacy: off</button></div>
   </div>
   <div class="chips" id="chips"></div>
-  <div id="pdesc">Tocca un pezzo per vederlo da solo e leggere cos'è. Il verde lime è il sensore di movimento nuovo.</div>
+  <div id="pdesc">Tocca un pezzo per vederlo da solo e leggere cos'è. Il rosa è l'interruttore della privacy, il verde lime il sensore di movimento.</div>
 </div>
 
 <!-- Sul tavolo -->
@@ -154,8 +154,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 </div>
 
 <a class="back" href="assemblaggio.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>Montaggio</b><small>Misure, collegamenti pin a pin, ordine di montaggio, cassa da stampare</small></span></a>
-<a class="back" href="lista.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></svg><span><b>Lista della spesa</b><small>Gli stessi 16 pezzi, da spuntare</small></span></a>
-<footer>Misure di XIAO e Sense dal modello 3D ufficiale Seeed (STEP), schermo dal datasheet GJX0128A4, IMU dal datasheet ST LSM6DS3TR-C. Pesi, baricentro e stabilità sono stime.</footer>
+<a class="back" href="lista.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></svg><span><b>Lista della spesa</b><small>Gli stessi pezzi, da spuntare, con i prezzi</small></span></a>
+<footer>Scheda AMOLED dal disegno quotato Waveshare (ESP32-S3-Touch-AMOLED-1.32), XIAO e Sense dal modello 3D ufficiale Seeed (STEP), IMU dal datasheet ST LSM6DS3TR-C. Pesi, baricentro, stabilità e posizione esatta dei componenti sul retro della scheda AMOLED sono stime.</footer>
 </main>
 <script src="pin.js"></script>
 <script>
@@ -164,7 +164,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
  document.getElementById("stats").innerHTML=`<div><b>${f(e.w)} x ${f(e.h)} mm</b><span>larghezza x altezza</span></div><div><b>≈ ${f(e.t)} mm</b><span>spessore</span></div><div><b>≈ ${f(c.m)} g</b><span>16 pezzi (stima)</span></div>`;
  window.__stand=s;
  document.getElementById("taglio").innerHTML=`<li><b>Dove:</b> il taglio è dietro, in basso, sul lato opposto alla fotocamera. È piatto, con il bordo raccordato da circa 3 mm: in mano non si sente uno spigolo.</li>
- <li><b>Perché 20°:</b> più lo inclini, più il pin cade all'indietro, perché il taglio non può salire oltre il bordo dello schermo. Con 20° regge una spinta all'indietro di circa ${f(s.back)}°; con 25° solo 7°, con 30° circa 5°.</li>
+ <li><b>Perché 20°:</b> più lo inclini, più il pin cade all'indietro, perché il taglio non può salire oltre il bordo dello schermo. Con 20° regge una spinta all'indietro di circa ${f(s.back)}° (stima).</li>
  <li><b>Impronta:</b> circa ${f1(s.len)} x ${f1(s.wid)} mm. Un adesivo antiscivolo da 0,5 mm sul taglio aiuta.</li>
  <li><b>Tre modi di stare:</b> in mano, in piedi sul taglio (lo schermo guarda te), sdraiato sul dorso (lo schermo guarda il soffitto).</li>
  <li><b>La USB-C</b> esce sul taglio: si ricarica sdraiato o in mano, non mentre sta in piedi.</li>
@@ -176,7 +176,7 @@ const box=document.getElementById("v3d"),err=document.getElementById("err3d"),hu
 let THREE=null;
 for(const u of["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","https://unpkg.com/three@0.160.0/build/three.module.js"]){try{THREE=await import(u);break}catch(e){}}
 if(!THREE){err.style.display="flex"}else try{
-const {T,rOf,cutPt,cutD,PARTS,byK,FLAT,ANT,BTN,MIC,LENS,LED,innerR}=PIN,Dg=Math.PI/180;
+const {T,rOf,cutPt,cutD,PARTS,byK,FLAT,BTN,KILL,MIC,LENS,LED,AMO,innerR}=PIN,Dg=Math.PI/180;
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;box.prepend(R.domElement);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,1,1200);
 S.add(new THREE.HemisphereLight(0xdde6ff,0x1c1c2a,1.15));
@@ -220,11 +220,11 @@ const darkM=M(0x05060a,{roughness:.9});
 {const m=new THREE.Mesh(new THREE.CircleGeometry(LENS.r,40),darkM);m.rotation.x=-Math.PI/2;m.position.set(LENS.x,T.H+.03,LENS.z);csTop.add(m);
  const ring=new THREE.Mesh(new THREE.RingGeometry(LENS.r,LENS.r+.35,40),M(0x2a2f3c,{metalness:.6,roughness:.3}));ring.rotation.x=-Math.PI/2;ring.position.set(LENS.x,T.H+.04,LENS.z);csTop.add(ring);
  const ln=new THREE.Mesh(new THREE.CircleGeometry(1.35,32),M(0x2b6cff,{metalness:.7,roughness:.05}));ln.rotation.x=-Math.PI/2;ln.position.set(LENS.x,T.H+.05,LENS.z);csTop.add(ln);
- const ld=new THREE.Mesh(new THREE.CircleGeometry(.6,20),M(0xff3b3b,{emissive:0xff1010,emissiveIntensity:1.4}));ld.rotation.x=-Math.PI/2;ld.position.set(LED.x,T.H+.05,LED.z);csTop.add(ld)}
+ const ld=new THREE.Mesh(new THREE.CircleGeometry(.6,20),M(0x22c55e,{emissive:0x22c55e,emissiveIntensity:1.6}));ld.rotation.x=-Math.PI/2;ld.position.set(LED.x,T.H+.05,LED.z);csTop.add(ld);window.__ledTop=ld.material}
 MIC.z.forEach(z=>{const x=-(rOf(180))-.02;const m=new THREE.Mesh(new THREE.CircleGeometry(.55,16),darkM);m.rotation.y=-Math.PI/2;m.position.set(x,MIC.y,z);cs.add(m)});
 // USB-C sul taglio
 const Nv=new THREE.Vector3(...T.N);
-{const y=12.25,z=(T.cutC-T.N[1]*y)/T.N[2];const shp=new THREE.Shape();const w=4.75,h=1.7,r=1.6;shp.moveTo(-w+r,-h);shp.lineTo(w-r,-h);shp.absarc(w-r,0,h,-Math.PI/2,Math.PI/2);shp.lineTo(-w+r,h);shp.absarc(-w+r,0,h,Math.PI/2,Math.PI*1.5);
+{const y=T.pcb-1.6,z=(T.cutC-T.N[1]*y)/T.N[2];const shp=new THREE.Shape();const w=4.75,h=1.7,r=1.6;shp.moveTo(-w+r,-h);shp.lineTo(w-r,-h);shp.absarc(w-r,0,h,-Math.PI/2,Math.PI/2);shp.lineTo(-w+r,h);shp.absarc(-w+r,0,h,Math.PI/2,Math.PI*1.5);
  const m=new THREE.Mesh(new THREE.ShapeGeometry(shp,16),darkM);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),Nv);const v=Nv.clone().multiplyScalar(.04);m.position.set(v.x,y+v.y,z+v.z);m.userData.usb=1;cs.add(m)}
 // incavo del magnete sul dorso
 {const m=new THREE.Mesh(new THREE.RingGeometry(4.2,5,48),M(0x6b7388));m.rotation.x=Math.PI/2;m.position.set(0,-.03,-2);cs.add(m)}
@@ -242,25 +242,41 @@ function face(t){const c=x2;c.setTransform(1,0,0,1,0,0);c.fillStyle="#000";c.fil
  c.fillStyle="#9ba4b8";c.font="600 30px system-ui";c.fillText("ti ascolto…",0,140);
  c.fillStyle="#a3e635";c.beginPath();c.moveTo(0,196);c.lineTo(-11,178);c.lineTo(11,178);c.fill();
  c.restore();
- if(recOn){c.strokeStyle="#ef4444";c.lineWidth=12;c.beginPath();c.arc(256,256,244,0,Math.PI*2);c.stroke()}
+ if(recOn&&!killed){c.strokeStyle="#22c55e";c.lineWidth=8;c.beginPath();c.arc(256,256,246,0,Math.PI*2);c.stroke()}
+ if(killed){c.save();c.translate(256,256);c.rotate(-uiRot);c.fillStyle="rgba(0,0,0,.78)";c.beginPath();c.arc(0,0,250,0,Math.PI*2);c.fill();
+  c.strokeStyle="#e879f9";c.lineWidth=10;c.lineCap="round";c.beginPath();c.roundRect(-26,-112,52,92,26);c.stroke();c.beginPath();c.arc(0,-46,52,0,Math.PI);c.stroke();c.beginPath();c.moveTo(0,6);c.lineTo(0,30);c.stroke();
+  c.beginPath();c.moveTo(-70,-120);c.lineTo(70,30);c.stroke();c.fillStyle="#eef1f7";c.font="700 40px system-ui";c.textAlign="center";c.fillText("privacy",0,96);c.fillStyle="#9ba4b8";c.font="600 26px system-ui";c.fillText("mic e camera senza corrente",0,136);c.restore()}
  if(awake<1){c.fillStyle=`rgba(0,0,0,${(1-awake)*.88})`;c.fillRect(0,0,512,512)}}
-let recOn=true;const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
-const lc=grp("lcd",5),bl=byK.lcd.b;cyl3(lc,21.5,bl.y0,bl.y1-.5,M(0x0b0b0b));
-const fc=new THREE.Mesh(new THREE.CircleGeometry(16.4,96),new THREE.MeshBasicMaterial({map:tex,transparent:true}));fc.rotation.x=-Math.PI/2;fc.position.y=bl.y1-.49;lc.add(fc);
-cyl3(lc,21.5,bl.y1-.5,bl.y1,new THREE.MeshPhysicalMaterial({color:0xbfd7ff,transparent:true,opacity:.16,roughness:0,metalness:0,clearcoat:1,depthWrite:false}));
-// scheda display, XIAO, Sense, microSD
-const rd=grp("rd",4);cyl3(rd,19.5,byK.rd.b.y0,byK.rd.b.y1,M(0x0b1f4d));byK.rd.sub.forEach(q=>box3(rd,q,M(0x111827)));
+let recOn=true,killed=false;const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+const lc=grp("lcd",5),bl=byK.lcd.b,F=T.front;
+cyl3(lc,17.6,F-5.2,F-2.29,M(0x6b7280,{metalness:.75,roughness:.3}));            // telaio metallico
+cyl3(lc,17.0,F-2.29,F-1.3,M(0x050505));                                         // spessore
+cyl3(lc,17.15,F-1.3,F-.55,M(0x0b0b0b));                                         // pannello AMOLED
+const fc=new THREE.Mesh(new THREE.CircleGeometry(16.6,96),new THREE.MeshBasicMaterial({map:tex,transparent:true}));fc.rotation.x=-Math.PI/2;fc.position.y=F-.54;lc.add(fc);
+cyl3(lc,17.15,F-.55,F,new THREE.MeshPhysicalMaterial({color:0xbfd7ff,transparent:true,opacity:.16,roughness:0,metalness:0,clearcoat:1,depthWrite:false}));
+// scheda ESP32-S3 AMOLED: PCB, modulo PICO, prese, tasti, fori
+const rd=grp("amo",4),pcbM=M(0x0b1f4d),blkM=M(0x111827),wM=M(0xe5e7eb,{roughness:.4}),gM=M(0xd4a017,{metalness:.9,roughness:.2});
+cyl3(rd,18.25,T.pcb,F-5.2,pcbM);
+box3(rd,AMO.pico,M(0x9ca3af,{metalness:.7,roughness:.3}));
+box3(rd,AMO.sh,wM);box3(rd,AMO.bat,wM);box3(rd,AMO.spk,wM);
+box3(rd,AMO.usb,M(0xc0c4cc,{metalness:.85,roughness:.25}));
+box3(rd,{x0:-5,x1:-1,y0:T.pcb-.9,y1:T.pcb,z0:-7,z1:-3},blkM);box3(rd,{x0:5,x1:9,y0:T.pcb-.9,y1:T.pcb,z0:-6,z1:-2},blkM);
+[AMO.pwr,AMO.boot].forEach(b=>box3(rd,{x0:b.x-1.6,x1:b.x+1.6,y0:T.pcb-2.6,y1:T.pcb,z0:b.z-1.6,z1:b.z+1.6},M(0xf4f4f5)));
+AMO.holes.forEach(([v,x])=>{const m=cyl3(rd,1.6,T.pcb-.05,F-5.15,gM,x,-v,24)});
+{const m=box3(rd,{x0:AMO.mic.x-1.4,x1:AMO.mic.x+1.4,y0:T.pcb-1.1,y1:T.pcb,z0:AMO.mic.z-1.8,z1:AMO.mic.z+1.8},M(0x9ca3af,{metalness:.6}));m.userData.mic=1;window.__amoMic=m}
+// XIAO e Sense: modulo sensori dietro la scheda
 const xi=grp("xiao",3);box3(xi,byK.xiao.b,M(0x0f3d2e));byK.xiao.sub.forEach(q=>box3(xi,q,M(q.c||0x0f3d2e,{metalness:q.m||.1,roughness:.3})));
-[-7.62,7.62].forEach(x=>{for(let i=0;i<7;i++)cyl3(xi,.32,14.7,17.2,M(0xd4a017,{metalness:.9,roughness:.2}),x,-7.62+i*2.54,10);box3(xi,{x0:x-1.27,x1:x+1.27,y0:14.7,y1:17.2,z0:-8.9,z1:8.9},M(0x1f2937))});
 const se=grp("sense",2);box3(se,byK.sense.b,M(0x3b2a70));byK.sense.sub.forEach(q=>box3(se,q,M(q.c||0x3b2a70)));
-const sd=grp("sd",1.6);box3(sd,byK.sd.b,M(0x1f2937));box3(sd,{x0:-6.86,x1:5.23,y0:6.2,y1:6.35,z0:9,z1:13.59},M(0xf97316));byK.sd.sub.forEach(q=>box3(sd,q,M(q.c,{metalness:.7,roughness:.3})));
+const sd=grp("sd",1.6);box3(sd,byK.sd.b,M(0x1f2937));byK.sd.sub.forEach(q=>box3(sd,q,M(q.c,{metalness:.7,roughness:.3})));
 // fotocamera, flat
 const cm=grp("cam",5);box3(cm,byK.cam.b,M(0x18181b));{const l=byK.cam.lens;cyl3(cm,l.r,l.y0,l.y1-.3,M(0x0b0b0b),l.x,l.z,40)}
 const fl=grp("flat",2.5),fm=M(0xd97706,{side:THREE.DoubleSide});
 for(let i=0;i<FLAT.length-1;i++){const[a,b]=[FLAT[i],FLAT[i+1]];const dz=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dz,dy);const m=new THREE.Mesh(new THREE.BoxGeometry(9,.15,len+.1),fm);m.position.set(0,(a[1]+b[1])/2,(a[0]+b[0])/2);m.rotation.x=-Math.atan2(dy,dz);fl.add(m)}
-// antenna: nastro sulla parete interna
-const an=grp("ant",3);{const pos=[],idx=[],n=40;for(let j=0;j<2;j++)for(let i=0;i<=n;i++){const ph=ANT.a0+(ANT.a1-ANT.a0)*i/n,y=j?ANT.y1:ANT.y0,r=innerR(ph,y)-ANT.gap;pos.push(r*Math.cos(ph*Dg),y,-r*Math.sin(ph*Dg))}
- for(let i=0;i<n;i++)idx.push(i,i+1,n+1+i,i+1,n+2+i,n+1+i);const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();an.add(new THREE.Mesh(g,M(0xd4a017,{metalness:.5,side:THREE.DoubleSide,opacity:.75})))}
+// interruttore della privacy: corpo sulla parete interna, leva che esce nell'incavo del pollice
+const kg=grp("kill",3);let lever=null;
+{const a=KILL.a*Dg,yc=(KILL.y0+KILL.y1)/2,ri=innerR(KILL.a,yc)-1.9;const body=new THREE.Mesh(new THREE.BoxGeometry(3.6,KILL.y1-KILL.y0,KILL.len),M(0x1f2937));
+ body.position.set(ri*Math.cos(a),yc,-ri*Math.sin(a));body.rotation.y=a;kg.add(body);
+ const ro=rOf(KILL.a)+.3;lever=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.6,3.2),M(0xe879f9,{roughness:.3,emissive:0x701a75,emissiveIntensity:.5}));lever.userData={a,ro,yc};kg.add(lever)}
 // batteria, motorino, DRV, IMU
 const bt=grp("bat",.6);box3(bt,byK.bat.b,M(0xc9cfd8,{metalness:.6,roughness:.3}));box3(bt,{x0:-15,x1:-10,y0:3,y1:5.4,z0:10,z1:12},M(0xf5b84b));
 const mt=grp("mot",.6);{const b=byK.mot.b;cyl3(mt,5,b.y0,b.y1,M(0xb8bec9,{metalness:.7,roughness:.25}),b.cx,b.cz,40)}
@@ -268,18 +284,18 @@ const dv=grp("drv",1.2);box3(dv,byK.drv.b,M(0x6d28d9));box3(dv,{x0:12.5,x1:15.5,
 const im=grp("imu",1.2);box3(im,byK.imu.b,M(0x3f6212));byK.imu.sub.forEach(q=>box3(im,q,M(0x0b0b0b)));
 [-17.5,-16,-10.5,-9.5].forEach((x,i)=>box3(im,{x0:x-.4,x1:x+.4,y0:6.6,y1:6.8,z0:5.2,z1:6.2},M(0xd4a017,{metalness:.8})));
 // LED + otturatore
-const ld=grp("led",6);box3(ld,byK.led.b,M(0xef4444,{emissive:0xff2020,emissiveIntensity:1.2}));
-const shut=box3(ld,{x0:-7.4,x1:-2.4,y0:T.H+.05,y1:T.H+.3,z0:-29.6,z1:-24.4},M(0x9aa3b8,{metalness:.35,roughness:.35}));
+const ld=grp("led",6);const ledM=M(0x22c55e,{emissive:0x16a34a,emissiveIntensity:1.3});box3(ld,byK.led.b,ledM);
+const shut=box3(ld,{x0:-7.4,x1:-2.4,y0:T.H+.05,y1:T.H+.3,z0:-25.1,z1:-19.9},M(0x9aa3b8,{metalness:.35,roughness:.35}));
 // tasto laterale
-const btg=grp("btn",3);{const a=BTN.a*Dg,ri=innerR(BTN.a,12)-1.8;const m=new THREE.Mesh(new THREE.BoxGeometry(3.5,BTN.y1-BTN.y0,6),M(0x22d3ee));m.position.set(ri*Math.cos(a),(BTN.y0+BTN.y1)/2,-ri*Math.sin(a));m.rotation.y=a;btg.add(m);
+const btg=grp("btn",3);{const a=BTN.a*Dg,ri=innerR(BTN.a,14.5)-1.8;const m=new THREE.Mesh(new THREE.BoxGeometry(3.5,BTN.y1-BTN.y0,6),M(0x22d3ee));m.position.set(ri*Math.cos(a),(BTN.y0+BTN.y1)/2,-ri*Math.sin(a));m.rotation.y=a;btg.add(m);
  const ro=rOf(BTN.a)+.6;const k=new THREE.Mesh(new THREE.CapsuleGeometry(1.2,3.2,6,12),M(0x0e7490));k.rotation.x=Math.PI/2;k.position.set(ro*Math.cos(a),(BTN.y0+BTN.y1)/2,-ro*Math.sin(a));k.rotation.z=0;btg.add(k)}
 // USB (presa)
-const ug=grp("usb",0);{const pl=new THREE.Mesh(new THREE.BoxGeometry(8.9,3.2,.4),M(0x9ca3af,{metalness:.8}));pl.position.set(0,12.25,12.2);ug.add(pl)}
+const ug=grp("usb",0);{const pl=new THREE.Mesh(new THREE.BoxGeometry(8.9,3.2,.4),M(0x9ca3af,{metalness:.8}));pl.position.set(0,T.pcb-1.6,18.7);ug.add(pl)}
 root.traverse(o=>{if(o.isMesh)o.castShadow=true});
 
 /* ===== Numeri e quote ===== */
 const tags=new THREE.Group();root.add(tags);
-const TAGPOS={cassa:[-25.5,9,9],lcd:[0,22.6,6],rd:[-14,18.6,-6],xiao:[0,15.5,-2],sense:[4,9.9,-5],sd:[-1,5.6,12],cam:[0,22.8,-27],flat:[0,5.2,-21],ant:[22,17.6,-16],bat:[6,.8,4],mot:[0,.9,-16.5],drv:[14,7.9,3],led:[7.8,22.4,-27],btn:[24.4,15.2,8.9],usb:[0,12.2,23.4],imu:[-13.5,8.2,4]};
+const TAGPOS={cassa:[-21.5,10,11],lcd:[0,24.6,4],amo:[-12,16.6,-12],xiao:[0,15.6,4],sense:[4,10.4,-4],sd:[-1,5.6,14],cam:[0,23.9,-22.5],flat:[0,10.4,-15.5],kill:[-21,8,-12],bat:[6,.8,6],mot:[0,9.6,-21],drv:[14,7.9,3],led:[7.8,23.6,-22.5],btn:[19.6,14.5,-11.6],usb:[0,T.pcb-1.6,21],imu:[-13.5,8.2,4]};
 function spr(t,col){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.fillStyle=col||"#2a2550";g.beginPath();g.arc(32,32,28,0,Math.PI*2);g.fill();g.strokeStyle="#8b7cff";g.lineWidth=4;g.stroke();g.fillStyle="#fff";g.font="700 30px system-ui";g.textAlign="center";g.textBaseline="middle";g.fillText(t,32,34);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(3.6,3.6,1);s.renderOrder=10;return s}
 PARTS.forEach(p=>{const pp=TAGPOS[p.k];if(!pp)return;const s=spr(String(p.num),p.k=="imu"?"#3f6212":null);s.position.set(...pp);s.userData={k:p.k,lev:(groups[p.k]||{userData:{lev:0}}).userData.lev,base:pp};tags.add(s)});
@@ -337,8 +353,8 @@ function apply(){list.forEach(g=>{const k=g.userData.k;g.position.y=g.userData.l
   if(sel&&k!==sel)op=isCase?(vis?.08:0):.07;
   g.visible=vis;setOp(g,op)});
  tags.children.forEach(s=>{const k=s.userData.k;s.position.y=s.userData.base[1]+s.userData.lev*ex*9;s.position.z=s.userData.base[2]-((k=="cam"||k=="led")?ex*10:0);
-  s.visible=mode=="pezzi"&&showNum&&(!sel||sel===k)&&!(k=="cassa"&&caseMode==2)&&(sel||caseMode>0||ex>.05||["cassa","lcd","cam","led","btn","usb"].includes(k))});
- dims.visible=mode=="pezzi"&&showDims&&ex<.05&&!sel;shutX+=(shutT-shutX)*.2;shut.position.x=-4.9+shutX*4.9}
+  s.visible=mode=="pezzi"&&showNum&&(!sel||sel===k)&&!(k=="cassa"&&caseMode==2)&&(sel||caseMode>0||ex>.05||["cassa","lcd","cam","led","btn","usb","kill"].includes(k))});
+ dims.visible=mode=="pezzi"&&showDims&&ex<.05&&!sel;if(lever){const u=lever.userData,o=killed?-1.7:1.7;lever.position.set(u.ro*Math.cos(u.a)-Math.sin(u.a)*o,u.yc,-u.ro*Math.sin(u.a)-Math.cos(u.a)*o);lever.rotation.y=u.a}shutX+=(shutT-shutX)*.2;shut.position.x=-4.9+shutX*4.9}
 const pts=new Map();let pd=0;const cvs=R.domElement;
 cvs.addEventListener("pointerdown",e=>{cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);auto=false;yawT=pitchT=null;if(pts.size==2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 cvs.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
@@ -357,6 +373,7 @@ const bC=document.getElementById("bC"),CM=["Cassa: piena","Cassa: trasparente","
 const setCase=m=>{caseMode=m;bC.textContent=CM[m];bC.classList.toggle("on",m<2)};bC.onclick=()=>setCase((caseMode+1)%3);
 document.getElementById("bN").onclick=e=>{showNum=!showNum;e.target.classList.toggle("on",showNum)};
 document.getElementById("bQ").onclick=e=>{showDims=!showDims;e.target.classList.toggle("on",showDims);distT=showDims?225:165;if(showDims){setEx(0);sel=null;[...chips.children].forEach(c=>c.classList.remove("on"));look(0,1.45,225,[0,10,-4])}};
+document.getElementById("bK").onclick=e=>{killed=!killed;e.target.classList.toggle("on",killed);e.target.textContent=killed?"Privacy: on":"Privacy: off";[ledM,window.__ledTop].forEach(m=>{if(m){m.emissiveIntensity=killed?0:1.4;m.color.set(killed?0x14532d:0x22c55e)}});if(killed){pdesc.textContent="9. Interruttore privacy: spento, il modulo sensori (XIAO, microfono, fotocamera, microSD) non ha corrente. La spia verde si spegne con lui, senza passare dal firmware.";setCase(0);setEx(0);look(-2.15,.5,120,[-8,12,-6])}else{pdesc.textContent=DEF}};
 document.getElementById("bS").onclick=e=>{shutT=shutT?0:1;e.target.classList.toggle("on",!!shutT);e.target.textContent=shutT?"Scopri obiettivo":"Copri obiettivo";recOn=!shutT};
 const VW={fuori:{yaw:.42,pitch:.78,c:0,ex:0},dentro:{yaw:.9,pitch:.42,c:2,ex:55},retro:{yaw:Math.PI+.55,pitch:-.6,c:0,ex:0},lato:{yaw:Math.PI/2,pitch:.06,c:1,ex:0}};
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{const v=VW[b.dataset.v];document.querySelectorAll("#views button").forEach(x=>x.classList.toggle("on",x===b));look(v.yaw,v.pitch,165,[0,10,-4]);setCase(v.c);setEx(v.ex)});

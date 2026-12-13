@@ -94,7 +94,7 @@ footer a{color:var(--mu)}
 <main>
 <div class="kick">Huaqiangbei, Shenzhen</div>
 <h1>Dove comprare <span>ogni pezzo</span></h1>
-<p class="sub">Quasi tutto sta in un edificio solo: SEG Plaza (赛格广场), ai piani 1, 2 e 3. Le due schede Seeed conviene ordinarle su Taobao. Tocca un pezzo per il piano e la frase in cinese da mostrare al banco.</p>
+<p class="sub">Quasi tutto sta in un edificio solo: SEG Plaza (赛格广场), ai piani 1, 2 e 3. La scheda AMOLED Waveshare e il XIAO Seeed conviene ordinarli su Taobao. Tocca un pezzo per il piano e la frase in cinese da mostrare al banco.</p>
 <div class="leg"><span class="tag t-f">fonte</span> da guide o mappe con più conferme <span class="tag t-g">guida 2026</span> una sola guida recente, da confermare <span class="tag t-d">deduzione</span> mia stima</div>
 
 <h2>La mappa</h2>
@@ -124,8 +124,8 @@ footer a{color:var(--mu)}
 <h2>Prima di pagare</h2>
 <div class="box card">
   <ul>
-    <li>Porta con te la Sense e il Round Display (ordinati su Taobao): prima di comprare, prova la fotocamera, la batteria e il connettore direttamente sulla scheda.</li>
-    <li>Batteria: guarda bene la presa e la polarità (rosso = +) rispetto al connettore del Round Display. Se sono invertite, la scheda si brucia.</li>
+    <li>Porta con te la Sense e la scheda AMOLED (ordinate su Taobao): prima di comprare, prova la fotocamera, la batteria e il cavo a 12 poli direttamente sulle schede.</li>
+    <li>Batteria: guarda bene la presa (MX1.25) e la polarità (rosso = +) rispetto alla presa BAT della scheda AMOLED. Se sono invertite, la scheda si brucia.</li>
     <li>Ai banchi spesso c'è un minimo d'acquisto. Chiedi se ti vendono un pezzo solo: di solito sì, ma a un prezzo più alto.</li>
     <li>Paghi con Alipay o WeChat Pay. Tieni un po' di contanti per i banchi più piccoli.</li>
   </ul>
@@ -144,8 +144,8 @@ const B=[
  go:"<b>Linea 1 Huaqiang Road, uscita A</b>: circa 150 m, 2 minuti. Oppure <b>linee 2/7 Huaqiangbei, uscita D1</b>: circa 120 m verso sud.",
  hrs:"circa 10:00-18:30",
  fl:[
-  {p:"1F",t:"Componenti: resistenze, connettori, interruttori, LED, cavi. Anche batterie e alimentatori.",tag:"f",pz:["btn","led","bat","ant","usb"]},
-  {p:"2F",t:"Schede di sviluppo (ESP32, STM32, RP2040), moduli, display OLED/TFT, strumenti. Le schede Seeed forse ci sono, ma è più sicuro Taobao.",tag:"g",pz:["drv","xiao","round"]},
+  {p:"1F",t:"Componenti: resistenze, connettori, interruttori, LED, cavi. Anche batterie e alimentatori.",tag:"f",pz:["kill","pas","sh","bat","usb"]},
+  {p:"2F",t:"Schede di sviluppo (ESP32, STM32, RP2040), moduli, display OLED/TFT, strumenti. Le schede Seeed e Waveshare forse ci sono, ma è più sicuro Taobao.",tag:"g",pz:["drv","xiao","amo"]},
   {p:"3F",t:"Sensori, moduli fotocamera, micromotori, batterie LiPo.",tag:"g",pz:["cam","mot","imu","bat"]},
   {p:"4-10F",t:"Computer, portatili, memorie, periferiche. Le guide non sono d'accordo su quale piano. Per la microSD scegli un negozio di marca.",tag:"d",pz:["sd"]}
  ]},
@@ -153,21 +153,21 @@ const B=[
  go:"Di fronte a SEG, lato ovest della strada. <b>Linea 1 Huaqiang Road, uscita A</b>: circa 100 m.",
  hrs:"circa 9:30-18:30",
  fl:[
-  {p:"1-2F",t:"Componenti elettronici e chip: alternativa a SEG per i pezzi piccoli.",tag:"f",pz:["btn","led"]},
+  {p:"1-2F",t:"Componenti elettronici e chip: alternativa a SEG per i pezzi piccoli.",tag:"f",pz:["kill","pas"]},
   {p:"3-4F",t:"Computer, indossabili, prodotti finiti.",tag:"g",pz:[]}
  ]},
 {id:"hqp",k:"3",n:"Huaqiang Plaza",zh:"华强广场 · 华强电子世界 (深圳二店)",ll:[22.54575,114.08108],addr:"华强广场 1-6楼",
  go:"Lato ovest, circa 170 m a nord di Huaqiang Electronic World. <b>Linee 2/7 Huaqiangbei, uscita A</b>: circa 120 m.",
  hrs:"circa 9:30-18:30",
  fl:[
-  {p:"1F",t:"Componenti elettronici.",tag:"f",pz:["led"]},
-  {p:"6F",t:"Connettori, cavi, strumenti di misura: utile per l'antenna IPEX se al SEG non la trovi.",tag:"g",pz:["ant"]}
+  {p:"1F",t:"Componenti elettronici.",tag:"f",pz:["pas"]},
+  {p:"6F",t:"Connettori, cavi, strumenti di misura: utile per il cavo SH1.0 a 12 poli se al SEG non lo trovi.",tag:"g",pz:["sh"]}
  ]},
 {id:"fy",k:"4",n:"Feiyang Times",zh:"飞扬时代大厦",ll:[22.54204,114.08449],addr:"华强北 南端, 振华路 附近",alt:true,
  go:"Piano B se al SEG non trovi la fotocamera con il flat lungo. A sud-est di SEG, circa 300 m a piedi. <b>Linea 7 Huaqiangnan, uscita B</b>: circa 300 m.",
  hrs:"molti banchi aprono alle 13",
  fl:[
-  {p:"",t:"Ricambi per telefoni: schermi, moduli fotocamera, flat, microsaldatura. Possono anche allungarti il flat o saldarlo.",tag:"g",pz:["cam"]}
+  {p:"",t:"Ricambi per telefoni: schermi, moduli fotocamera, flat, microsaldatura. Possono anche allungarti il flat o saldarlo, e togliere il microfono dalla scheda AMOLED.",tag:"g",pz:["cam","mic"]}
  ]}
 ];
 // Uscite metro (OpenStreetMap)
@@ -180,42 +180,45 @@ const M=[
 ];
 // Pezzi della lista
 const P=[
+{id:"amo",n:"Scheda AMOLED 1.32 Waveshare",q:2,b:"Taobao",f:"Waveshare 微雪电子",tag:"f",alt:"Forse al SEG 2F, banchi schede (deduzione)",
+ why:"Waveshare è un'azienda di Shenzhen, ma non ho trovato un suo negozio a Huaqiangbei. Ordinala sul negozio ufficiale 微雪电子 su Taobao o Tmall, con consegna in albergo.",
+ zh:"有 微雪 ESP32-S3-Touch-AMOLED-1.32 吗？1.32寸 圆形 AMOLED 触摸屏开发板。",it:"Avete la Waveshare ESP32-S3-Touch-AMOLED-1.32? La scheda con lo schermo AMOLED tondo touch da 1,32\"."},
 {id:"xiao",n:"XIAO ESP32S3 Sense",q:2,b:"Taobao",f:"Seeed 矽递科技",tag:"f",alt:"Forse al SEG 2F, banchi schede (deduzione)",
  why:"Non ho trovato negozi Seeed a Huaqiangbei. Al SEG puoi trovare dei cloni o niente. Ordinala sul negozio ufficiale Seeed su Taobao, con consegna in albergo.",
  zh:"有 Seeed XIAO ESP32S3 Sense 吗？",it:"Avete la Seeed XIAO ESP32S3 Sense?"},
-{id:"round",n:"Round Display 1.28\"",q:2,b:"Taobao",f:"Seeed 矽递科技",tag:"f",alt:"Forse al SEG 2F (deduzione)",
- why:"Lo stesso discorso del XIAO: è un pezzo Seeed. Ordinalo insieme alla Sense.",
- zh:"有 XIAO 用的 1.28寸 圆形触摸屏 扩展板 吗？",it:"Avete il display tondo touch da 1,28\" per XIAO?"},
+{id:"kill",n:"Interruttore a slitta SS-12D07",q:4,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
+ why:"Interruttori e passivi al 1F. È l'interruttore della privacy: chiedi quello con la leva sul lato.",
+ zh:"有 SS-12D07 拨动开关吗？侧拨的，要能过 0.5A。",it:"Avete l'interruttore a slitta SS-12D07? Con la leva sul lato, almeno 0,5 A."},
+{id:"pas",n:"BAT54, resistenze 1k e 100k, LED verde",q:1,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
+ why:"Componenti passivi al 1F. Ti venderanno una bustina, non un pezzo solo.",
+ zh:"BAT54 肖特基二极管，0603 的 1K 和 100K 电阻，0603 绿色 LED，各一小包。",it:"Diodo Schottky BAT54, resistenze 0603 da 1k e 100k, LED verdi 0603: una bustina di ciascuno."},
+{id:"sh",n:"Cavo SH1.0 12 poli",q:2,b:"SEG",f:"1F",bid:"seg",tag:"d",alt:"Huaqiang Plaza 6F (connettori e cavi)",
+ why:"Al 1F ci sono connettori e cavi. Porta la scheda AMOLED e provalo nella presa a 12 pin.",
+ zh:"SH1.0 12P 单头线，10 公分，一头插头一头剥线。可以插在这个板子上试一下吗？",it:"Cavo SH1.0 a 12 poli, 10 cm, connettore da un lato e fili sciolti dall'altro. Posso provarlo su questa scheda?"},
+{id:"mic",n:"Togliere il microfono della scheda AMOLED",q:1,b:"Feiyang Times",f:"banchi riparazione",bid:"fy",tag:"d",alt:"Banchi di riparazione telefoni vicino al SEG",
+ why:"Ai banchi di riparazione telefoni lo dissaldano con l'aria calda in pochi minuti. Indica il componente con la scritta MIC vicino alla USB-C.",
+ zh:"帮我把这个板子上的麦克风拆掉，就是这个 MIC。多少钱？",it:"Mi togliete il microfono da questa scheda? È questo, con la scritta MIC. Quanto costa?"},
 {id:"drv",n:"DRV2605L",q:2,b:"SEG",f:"2F",bid:"seg",tag:"d",alt:"Taobao",
  why:"Moduli e schede stanno al 2F, secondo la guida 2026. Il DRV2605L è un modulo comune, ma non ho una fonte per un banco preciso.",
  zh:"有 DRV2605L 振动马达驱动模块 吗？要最小的。",it:"Avete il modulo DRV2605L per il motorino? Il più piccolo."},
 {id:"imu",n:"IMU LSM6DS3TR-C",q:2,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"SEG 2F, banchi moduli; oppure Taobao",
- why:"Alla guida 2026 i sensori stanno al 3F. È un modulo comune (giroscopio e accelerometro), ma non ho una fonte per un banco preciso. Prendi il più piccolo: deve stare in 13 x 10 mm. Va bene anche LSM6DS3 o BMI270.",
+ why:"Alla guida 2026 i sensori stanno al 3F. È un modulo comune (giroscopio e accelerometro), ma non ho una fonte per un banco preciso. Prendi il più piccolo, con il pin INT1: deve stare in 12 x 10 mm. Va bene anche LSM6DS3.",
  zh:"有 LSM6DS3TR-C 六轴模块吗？就是陀螺仪加速度计，I2C 接口，3.3V 的，要最小的。",it:"Avete il modulo a 6 assi LSM6DS3TR-C, giroscopio e accelerometro? I2C, 3,3 V, il più piccolo."},
 {id:"mot",n:"Motorino 1027",q:4,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"SEG 1F, banchi componenti",
  why:"Alla guida 2026 i micromotori stanno al 3F.",
  zh:"1027 扁平振动马达 3V，带线，要4个。",it:"Motorino piatto 1027, 3 V, con fili, ne prendo 4."},
 {id:"bat",n:"Batteria LiPo 402030",q:3,b:"SEG",f:"1F o 3F",bid:"seg",tag:"f",alt:"Le fonti cinesi dicono 1F, la guida 2026 dice 3F",
- why:"Porta il Round Display: la presa deve entrare (JST 1.25 o 2.0, è da verificare) e il rosso deve andare sul +.",
- zh:"402030 聚合物锂电池，3.7V，带保护板，插头是 1.25mm 的。能接在这个插座上试一下吗？",it:"Batteria LiPo 402030 3,7 V con protezione e presa 1.25. Posso provarla su questa presa?"},
+ why:"Porta la scheda AMOLED: la presa MX1.25 deve entrare nella presa BAT e il rosso deve andare sul +.",
+ zh:"402030 聚合物锂电池，3.7V，带保护板，插头是 MX1.25 的。能接在这个插座上试一下吗？",it:"Batteria LiPo 402030 3,7 V con protezione e presa MX1.25. Posso provarla su questa presa?"},
 {id:"sd",n:"microSD 32 GB",q:2,b:"Negozio di marca",f:"qualsiasi",tag:"d",alt:"SEG piani alti (memorie)",
  why:"Ai banchi ci sono molte schede false. Comprala da un negozio di marca (SanDisk, Samsung, Kingston) o da Taobao/JD ufficiali.",
  zh:"要正品 32G TF 卡，闪迪或三星的。",it:"Una microSD 32 GB originale, SanDisk o Samsung."},
 {id:"cam",n:"Fotocamera con flat 40 mm",q:2,b:"SEG",f:"3F",bid:"seg",tag:"g",alt:"Feiyang Times (dalle 13) per allungare il flat",
  why:"I moduli fotocamera stanno al 3F, secondo la guida 2026. Porta la Sense e falla provare al banco: deve scattare una foto.",
  zh:"OV2640 摄像头模组，24P 排线，长度 40mm。或者 24P 0.5mm间距 同向 延长排线 加转接板。",it:"Modulo fotocamera OV2640 con flat 24 pin da 40 mm. Oppure una prolunga 24 pin passo 0,5 con contatti dallo stesso lato e la schedina di giunzione."},
-{id:"ant",n:"Antenna FPC 2,4 GHz",q:2,b:"SEG",f:"1F",bid:"seg",tag:"d",alt:"Huaqiang Plaza 6F (connettori e cavi)",
- why:"Al 1F ci sono connettori e cavi. Non ho una fonte per i banchi di antenne: chiedi al primo banco di connettori.",
- zh:"2.4G FPC 内置天线，小尺寸，IPEX 一代接头，线长 5cm。",it:"Antenna FPC 2,4 GHz piccola, connettore IPEX 1, cavo 5 cm."},
-{id:"btn",n:"Tasto laterale",q:4,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
- why:"Interruttori e passivi al 1F.",
- zh:"侧按轻触开关，贴片，3x6mm 左右。",it:"Microswitch laterale SMD, circa 3x6 mm."},
-{id:"led",n:"LED rosso + resistenze 1 kΩ",q:1,b:"SEG",f:"1F",bid:"seg",tag:"g",alt:"Huaqiang Electronic World 1-2F",
- why:"Componenti passivi al 1F. Ti venderanno una bustina, non un pezzo solo.",
- zh:"0603 红色贴片 LED，还有 1K 电阻，各一小包。",it:"LED rossi SMD 0603 e resistenze da 1 kΩ, una bustina di ciascuno."},
 {id:"usb",n:"Cavo USB-C dati",q:2,b:"Ovunque",f:"SEG 1F",bid:"seg",tag:"d",alt:"",
- why:"Deve passare i dati, non solo la ricarica.",
- zh:"Type-C 数据线，要能传数据的。",it:"Cavo USB-C che trasmette i dati."}
+ why:"Deve passare i dati, non solo la ricarica, e avere la spina lunga: la presa è dentro il taglio.",
+ zh:"Type-C 数据线，要能传数据的，插头长一点的。",it:"Cavo USB-C che trasmette i dati, con la spina un po' lunga."}
 ];
 const PH=[
  ["请问，开发板和模块在几楼？","Scusi, a che piano ci sono le schede e i moduli?"],

@@ -117,7 +117,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 <nav id="nav">
   <div class="seg"><button id="ts" class="on">Semplice · Wi-Fi</button><button id="tc">Stile Meta Charm</button></div>
-  <div class="nl" id="nl-s"><a href="#d3">3D</a><a href="#idea">Idea</a><a href="#scelta">Scelta</a><a href="#compra">Compra</a><a href="#spesa">Lista</a><a href="#hqb">Huaqiangbei</a><a href="#collega">Collega</a><a href="#firmware">Firmware</a><a href="#imu">IMU</a><a href="#ota">OTA</a><a href="#milano">Milano</a></div>
+  <div class="nl" id="nl-s"><a href="#d3">3D</a><a href="#idea">Idea</a><a href="#scelta">Scelta</a><a href="#compra">Compra</a><a href="#spesa">Lista</a><a href="#hqb">Huaqiangbei</a><a href="#collega">Collega</a><a href="#firmware">Firmware</a><a href="#imu">Firmware pin</a><a href="#ota">OTA</a><a href="#milano">Milano</a></div>
   <div class="nl" id="nl-c" hidden><a href="#c-cosa">Cos'è</a><a href="#c-confronto">Confronto</a><a href="#c-arch">Come</a><a href="#c-compra">Compra</a><a href="#c-lista">Lista</a><a href="#c-fw">Firmware</a></div>
 </nav>
 <main>
@@ -130,9 +130,9 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
   <div class="stats"><div><b>38 mm</b><span>disco, 12 mm di spessore</span></div><div><b>2-3 gg</b><span>autonomia stimata</span></div><div><b>Wi-Fi+BT</b><span>nRF5340 + nRF7002</span></div></div>
 </header>
 <a class="mk" href="mercato.html"><svg class="i"><use href="#i-trend"/></svg><span><b>Ricerca di mercato</b><small>Cosa vende, cosa è fallito, forme, interazioni e kit minimo</small></span></a>
-<a class="mk" href="lista.html"><svg class="i"><use href="#i-cart"/></svg><span><b>Lista della spesa</b><small>Il pin più piccolo, pezzo per pezzo, da spuntare</small></span></a>
-<a class="mk" href="3d.html"><svg class="i"><use href="#i-cube"/></svg><span><b>Il pin in 3D, forma B</b><small>Il ciottolo con la base tagliata: pezzi, sul tavolo, UI sempre dritta</small></span></a>
-<a class="mk" href="assemblaggio.html"><svg class="i"><use href="#i-plug"/></svg><span><b>Montaggio</b><small>Misure, collegamenti pin a pin, IMU, cassa da stampare</small></span></a>
+<a class="mk" href="lista.html"><svg class="i"><use href="#i-cart"/></svg><span><b>Lista della spesa</b><small>Il pin AMOLED, pezzo per pezzo, da spuntare</small></span></a>
+<a class="mk" href="3d.html"><svg class="i"><use href="#i-cube"/></svg><span><b>Il pin in 3D, forma B AMOLED</b><small>Il ciottolo con la base tagliata: pezzi, sul tavolo, UI dritta, interruttore della privacy</small></span></a>
+<a class="mk" href="assemblaggio.html"><svg class="i"><use href="#i-plug"/></svg><span><b>Montaggio</b><small>Misure, presa a 12 pin, interruttore della privacy, cassa da stampare</small></span></a>
 <a class="mk" href="mappa.html"><svg class="i"><use href="#i-map"/></svg><span><b>Dove comprare a Huaqiangbei</b><small>Mappa, edifici, piani e frasi in cinese per ogni pezzo</small></span></a>
 
 <!-- ================= 3D ================= -->
@@ -538,130 +538,201 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 <!-- ================= IMU ================= -->
 <section id="imu">
-<h2><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span>Sensore di movimento: preso in mano e UI dritta</h2>
-<p class="sub">Per il pin con XIAO ESP32S3 Sense e Round Display, forma B. Il sensore è un LSM6DS3TR-C sull'I2C (D4, D5), indirizzo 0x6A. Lo vedi in 3D nella <a href="3d.html#ui">pagina 3D, modo UI dritta</a>.</p>
+<h2><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span>Firmware del pin AMOLED</h2>
+<p class="sub">Per il pin forma B con la scheda Waveshare ESP32-S3-Touch-AMOLED-1.32, l'IMU LSM6DS3TR-C e il XIAO ESP32S3 Sense come modulo sensori. Lo vedi in 3D nella <a href="3d.html#ui">pagina 3D</a>, i fili nel <a href="assemblaggio.html#fili">Montaggio</a>.</p>
 
 <div class="card hl reveal">
-  <h3>Cosa fa il firmware</h3>
+  <h3>Cosa fa la scheda AMOLED</h3>
   <ol class="steps">
-    <li><b>Legge</b> accelerometro e giroscopio 50 volte al secondo. Non ci sono pin liberi per gli interrupt, quindi interroga il sensore.</li>
-    <li><b>Trova il basso</b>: la parte della gravità che cade sul piano dello schermo (assi X e Y del sensore) dà l'angolo. Una media mobile toglie il tremolio della mano.</li>
-    <li><b>Gira la UI</b>: disegna tutto in un'immagine 240x240 in memoria (PSRAM) e la manda allo schermo ruotata con <code>pushRotated</code> di TFT_eSPI. Ridisegna solo se l'angolo cambia di almeno 4°.</li>
-    <li><b>Piatto</b>: se lo schermo guarda il soffitto (meno di 18° di inclinazione) la UI resta com'era; riparte sopra 27°.</li>
-    <li><b>Preso in mano</b>: dopo 30 secondi fermo, se il giroscopio supera 40°/s o l'accelerazione cambia di più di 0,15 g, accende lo schermo e dà una vibrazione corta con il DRV2605L.</li>
+    <li><b>Schermo scuro</b>: sfondo nero e poche scritte. Sull'AMOLED i pixel neri sono spenti, quindi consuma solo quello che si vede.</li>
+    <li><b>UI dritta</b>: 50 volte al secondo legge l'accelerometro; la parte della gravità che cade sul vetro dice dov'è l'alto. La UI sta in un contenitore LVGL che ruota attorno al centro con <code>lv_obj_set_style_transform_rotation</code>, di qualsiasi angolo: lo schermo è tondo, non si taglia niente.</li>
+    <li><b>Niente balletti</b>: media mobile sulla gravità, rotazione solo oltre 4°; sdraiato sul tavolo (meno di 18° di inclinazione) la UI resta com'era e riparte sopra 27°.</li>
+    <li><b>Preso in mano</b>: il sensore stesso si accorge del movimento e alza il GPIO1; anche il giroscopio sopra 40°/s conta. Schermo acceso e una vibrazione corta.</li>
+    <li><b>Schermo spento</b>: dopo 30 secondi fermo, il pannello AMOLED si spegne del tutto (non solo nero).</li>
+    <li><b>Interruttore della privacy</b>: il GPIO2 legge se il modulo sensori ha corrente. Quando è spento, la scheda chiude la seriale e lo scrive sullo schermo. Non può riaccendere i sensori: l'interruttore è un filo.</li>
   </ol>
 </div>
 
 <div class="card reveal">
-  <h3>Librerie</h3>
+  <h3>Da dove si parte</h3>
   <ul>
-    <li><b>Seeed Arduino LSM6DS3</b> (Gestore librerie: "Seeed Arduino LSM6DS3"): riconosce sia LSM6DS3 sia LSM6DS3TR-C.</li>
-    <li><b>TFT_eSPI</b>, configurata per il Round Display come negli esempi Seeed (<code>Seeed_Arduino_RoundDisplay</code>).</li>
-    <li><b>Adafruit DRV2605</b> per la vibrazione.</li>
+    <li>Il <a href="https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.32">repository Waveshare della scheda</a>: copia nella cartella delle librerie Arduino la cartella <code>Arduino_Libraries/lvgl9</code> (non insieme a lvgl8) e apri l'esempio <code>Example/Arduino/07_LVGL_V9_Test</code>.</li>
+    <li>Arduino IDE 2 con il pacchetto "esp32" di Espressif, scheda ESP32S3 Dev Module: le impostazioni esatte (PSRAM, flash, partizioni) sono nell'immagine <code>Tools Configuration.png</code> dello stesso repository.</li>
+    <li>Nel <code>lv_conf.h</code> abilita <code>LV_FONT_MONTSERRAT_48</code>.</li>
+    <li>Niente librerie in più per IMU e vibrazione: il codice scrive i loro registri sullo stesso bus I2C degli esempi Waveshare (driver <code>i2c_master</code> di ESP-IDF). Usare <code>Wire</code> sugli stessi pin andrebbe in conflitto.</li>
   </ul>
-  <p class="mu">Scheda <code>XIAO_ESP32S3</code>, PSRAM su OPI: l'immagine da 240x240 occupa 115 KB e va in PSRAM.</p>
 </div>
 
 <div class="card reveal">
-  <h3>Lo sketch, essenziale</h3>
-<pre><code>#include &lt;Wire.h&gt;
-#include &lt;TFT_eSPI.h&gt;
-#include "LSM6DS3.h"
-#include "Adafruit_DRV2605.h"
+  <h3>Lo sketch della scheda AMOLED</h3>
+<pre><code>// Pin AMOLED: UI sempre dritta, preso in mano, schermo spento, interruttore della privacy.
+// Parte dal progetto Waveshare 07_LVGL_V9_Test: copia la cartella, sostituisci il .ino con questo.
+#include &quot;user_config.h&quot;
+#include &quot;lvgl_port.h&quot;
+#include &quot;lvgl.h&quot;
+#include &quot;src/i2c_bsp/i2c_bsp.h&quot;
+#include &lt;math.h&gt;
 
-TFT_eSPI tft;
-TFT_eSprite ui(&amp;tft);
-LSM6DS3 imu(I2C_MODE, 0x6A);
-Adafruit_DRV2605 drv;
+extern I2cMasterBus i2c_dev;      // il bus I2C del touch (GPIO47, GPIO48), creato in lvgl_port.cpp
+void Lcd_Power(bool on);          // da aggiungere in lvgl_port.cpp, vedi sotto
 
-// Montaggio: asse X del sensore verso destra, Y verso la punta, Z fuori dallo schermo.
-// Se lo monti girato, cambia solo questi segni.
-const int SX = 1, SY = 1;
+#define PIN_IMU_INT 1             // SH1.0 GPIO1  &lt;- INT1 dell&#x27;IMU
+#define PIN_PRIVACY 2             // SH1.0 GPIO2  &lt;- partitore sulla corrente dei sensori
+#define SENS_TX    43             // SH1.0 TXD -&gt; 1 kOhm -&gt; XIAO D7 (RX)
+#define SENS_RX    44             // SH1.0 RXD &lt;- XIAO D6 (TX)
+const float SX = 1, SY = 1;       // segni degli assi: si cambiano qui se l&#x27;IMU e&#x27; girato
 
-float fx = 0, fy = 1;        // gravità filtrata sul piano dello schermo (g)
-int shown = 0;               // angolo della UI ora sullo schermo (gradi, orario)
-bool flat = false, awake = true;
-uint32_t stillSince = 0, lastRead = 0;
-float lastA = 1;
+static i2c_master_dev_handle_t imu, drv;
+static lv_obj_t *ui, *lblOra, *lblStato;
 
-void drawUI() {              // qui disegni la tua UI, sempre dritta
-  ui.fillSprite(TFT_BLACK);
-  ui.setTextDatum(MC_DATUM);
-  ui.setTextColor(TFT_WHITE);
-  ui.drawString("ti ascolto...", 120, 150, 4);
+static i2c_master_dev_handle_t addDev(uint8_t addr) {
+  i2c_device_config_t c = {};
+  c.dev_addr_length = I2C_ADDR_BIT_LEN_7; c.device_address = addr; c.scl_speed_hz = 400000;
+  i2c_master_dev_handle_t h = NULL;
+  i2c_master_bus_add_device(i2c_dev.Get_I2cBusHandle(), &amp;c, &amp;h);
+  return h;
+}
+static void wr(i2c_master_dev_handle_t d, uint8_t reg, uint8_t v) { i2c_dev.i2c_write_buff(d, reg, &amp;v, 1); }
+
+void imuInit() {
+  imu = addDev(0x6A);
+  uint8_t who = 0; i2c_dev.i2c_read_buff(imu, 0x0F, &amp;who, 1);
+  Serial.printf(&quot;IMU WHO_AM_I = 0x%02X (atteso 0x6A)\n&quot;, who);
+  wr(imu, 0x10, 0x40);   // CTRL1_XL: accelerometro 104 Hz, +-2 g
+  wr(imu, 0x11, 0x40);   // CTRL2_G: giroscopio 104 Hz, 245 dps
+  wr(imu, 0x5B, 0x02);   // WAKE_UP_THS: soglia di risveglio, circa 62 mg
+  wr(imu, 0x5C, 0x00);   // WAKE_UP_DUR
+  wr(imu, 0x58, 0x80);   // TAP_CFG: interrupt di base abilitati
+  wr(imu, 0x5E, 0x20);   // MD1_CFG: risveglio su INT1, quindi sul GPIO1
+}
+void imuRead(float a[3], float g[3]) {
+  uint8_t b[12]; i2c_dev.i2c_read_buff(imu, 0x22, b, 12);   // giroscopio e accelerometro, X Y Z
+  for (int i = 0; i &lt; 3; i++) {
+    g[i] = (int16_t)(b[2*i]   | b[2*i+1] &lt;&lt; 8) * 0.00875f;  // gradi al secondo
+    a[i] = (int16_t)(b[6+2*i] | b[7+2*i] &lt;&lt; 8) * 0.000061f; // g
+  }
+}
+void drvInit() {                  // DRV2605L, motore ERM, libreria interna
+  drv = addDev(0x5A);
+  wr(drv, 0x01, 0x00);            // MODE: trigger interno, fuori dallo standby
+  wr(drv, 0x03, 0x01);            // LIBRARY: ERM A
+}
+void buzz(uint8_t effetto) { wr(drv, 0x04, effetto); wr(drv, 0x05, 0); wr(drv, 0x0C, 1); }
+
+void uiInit() {
+  lv_obj_t *scr = lv_screen_active();
+  lv_obj_set_style_bg_color(scr, lv_color_black(), 0);      // nero = pixel spenti sull&#x27;AMOLED
+  ui = lv_obj_create(scr);
+  lv_obj_set_size(ui, LCD_H_RES, LCD_V_RES); lv_obj_center(ui);
+  lv_obj_set_style_bg_opa(ui, LV_OPA_TRANSP, 0); lv_obj_set_style_border_width(ui, 0, 0);
+  lv_obj_set_style_transform_pivot_x(ui, LCD_H_RES / 2, 0);
+  lv_obj_set_style_transform_pivot_y(ui, LCD_V_RES / 2, 0);
+  lblOra = lv_label_create(ui); lv_label_set_text(lblOra, &quot;--:--&quot;);
+  lv_obj_set_style_text_font(lblOra, &amp;lv_font_montserrat_48, 0);   // abilitalo in lv_conf.h
+  lv_obj_set_style_text_color(lblOra, lv_color_white(), 0);
+  lv_obj_align(lblOra, LV_ALIGN_CENTER, 0, -20);
+  lblStato = lv_label_create(ui); lv_label_set_text(lblStato, &quot;&quot;);
+  lv_obj_set_style_text_color(lblStato, lv_color_hex(0x9BA4B8), 0);
+  lv_obj_align(lblStato, LV_ALIGN_CENTER, 0, 40);
 }
 
-void buzz() {
-  drv.setWaveform(0, 1);     // effetto 1: click forte
-  drv.setWaveform(1, 0);
-  drv.go();
+bool sensori = false;
+void privacy(bool acceso) {                                 // acceso = i sensori hanno corrente
+  if (acceso == sensori) return;
+  sensori = acceso;
+  if (acceso) Serial1.begin(921600, SERIAL_8N1, SENS_RX, SENS_TX);
+  else { Serial1.end(); pinMode(SENS_TX, INPUT); }          // nessuna tensione verso il XIAO spento
+  if (lvgl_lock(-1)) { lv_label_set_text(lblStato, acceso ? &quot;ti ascolto&quot; : &quot;privacy: mic e camera spenti&quot;); lvgl_unlock(); }
 }
 
 void setup() {
-  tft.begin();
-  tft.fillScreen(TFT_BLACK);
-  tft.setPivot(120, 120);    // il centro dello schermo tondo
-  ui.createSprite(240, 240); // in PSRAM se c'è
-  imu.settings.accelRange = 2;        // ±2 g: più risoluzione
-  imu.settings.accelSampleRate = 52;
-  imu.settings.gyroRange = 245;
-  imu.settings.gyroSampleRate = 52;
-  if (imu.begin() != 0) Serial.println("IMU non trovato su 0x6A");
-  drv.begin();
-  drv.selectLibrary(1);
-  drv.setMode(DRV2605_MODE_INTTRIG);
-  drv.useERM();
-  drawUI();
-  ui.pushRotated(0);
+  Serial.begin(115200);
+  pinMode(SYS_POWER_IO_PIN, OUTPUT); digitalWrite(SYS_POWER_IO_PIN, HIGH);  // BAT EN: resta acceso a batteria
+  Lvgl_PortInit();
+  imuInit(); drvInit();
+  pinMode(PIN_IMU_INT, INPUT); pinMode(PIN_PRIVACY, INPUT);
+  if (lvgl_lock(-1)) { uiInit(); lvgl_unlock(); }
+}
+
+float ax = 0, ay = 1, ang = 0, mostrato = 0;
+bool piatto = false, schermo = true, muove = false;
+uint32_t ultimoMoto = 0;
+
+void loop() {
+  float a[3], g[3]; imuRead(a, g);
+  // 1. dov&#x27;e&#x27; l&#x27;alto sullo schermo: media mobile della gravita&#x27; nel piano del vetro
+  ax += (SX * a[0] - ax) * 0.25f; ay += (SY * a[1] - ay) * 0.25f;
+  float m = sqrtf(ax * ax + ay * ay);                       // quanta gravita&#x27; cade sul vetro
+  if (piatto &amp;&amp; m &gt; sinf(27 * DEG_TO_RAD)) piatto = false;
+  else if (!piatto &amp;&amp; m &lt; sinf(18 * DEG_TO_RAD)) piatto = true;  // sdraiato: la UI resta ferma
+  if (!piatto) ang = atan2f(ax, ay) * RAD_TO_DEG;
+  // 2. preso in mano: giroscopio, o il pin INT1 del sensore
+  bool moto = fabsf(g[0]) + fabsf(g[1]) + fabsf(g[2]) &gt; 40 || digitalRead(PIN_IMU_INT);
+  if (moto) { if (!schermo) { Lcd_Power(true); schermo = true; buzz(1); } ultimoMoto = millis(); }
+  if (schermo &amp;&amp; millis() - ultimoMoto &gt; 30000) { Lcd_Power(false); schermo = false; }  // AMOLED spento
+  // 3. ruota la UI attorno al centro, solo oltre 4 gradi, cosi&#x27; non balla
+  float d = remainderf(ang - mostrato, 360);
+  if (schermo &amp;&amp; (fabsf(d) &gt; 4 || muove) &amp;&amp; lvgl_lock(-1)) {
+    mostrato += d * 0.35f; muove = fabsf(d) &gt; 0.6f;
+    lv_obj_set_style_transform_rotation(ui, (int32_t)(mostrato * 10), 0);   // decimi di grado
+    lvgl_unlock();
+  }
+  // 4. interruttore della privacy: legge la corrente dei sensori, non un comando
+  privacy(digitalRead(PIN_PRIVACY));
+  delay(20);                                                // 50 letture al secondo
+}
+</code></pre>
+  <p>E in <code>lvgl_port.cpp</code>, dove c'è già <code>panel_handle</code>:</p>
+<pre><code>// Da aggiungere in lvgl_port.cpp, sotto Lcd_SetBacklight: spegne e riaccende il pannello AMOLED.
+void Lcd_Power(bool on) {
+  esp_lcd_panel_disp_on_off(panel_handle, on);
+}
+</code></pre>
+</div>
+
+<div class="card reveal">
+  <h3>Lo sketch del XIAO, modulo sensori</h3>
+  <p class="mu">Scheda <code>XIAO_ESP32S3</code>, PSRAM OPI. Le librerie <code>ESP_I2S</code> e <code>SD</code> sono già nel pacchetto esp32 di Espressif.</p>
+<pre><code>// XIAO ESP32S3 Sense come modulo sensori: registra il microfono sulla microSD, un file al minuto,
+// e avvisa la scheda AMOLED sulla seriale. Gira solo quando l&#x27;interruttore della privacy e&#x27; acceso.
+#include &quot;ESP_I2S.h&quot;
+#include &quot;FS.h&quot;
+#include &quot;SD.h&quot;
+
+I2SClass i2s;
+File f;
+uint32_t t0 = 0;
+
+void setup() {
+  Serial1.begin(921600, SERIAL_8N1, D7, D6);   // RX = D7 (GPIO44), TX = D6 (GPIO43)
+  i2s.setPinsPdmRx(42, 41);                    // microfono PDM della Sense: CLK GPIO42, DATA GPIO41
+  i2s.begin(I2S_MODE_PDM_RX, 16000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);
+  SD.begin(21);                                // microSD della Sense, CS = GPIO21
+  Serial1.println(&quot;PRONTO&quot;);
 }
 
 void loop() {
-  if (millis() - lastRead &lt; 20) return;   // 50 volte al secondo
-  lastRead = millis();
-  float ax = SX * imu.readFloatAccelX();
-  float ay = SY * imu.readFloatAccelY();
-  float az = imu.readFloatAccelZ();
-  float gx = imu.readFloatGyroX(), gy = imu.readFloatGyroY(), gz = imu.readFloatGyroZ();
+  if (!f) { char n[24]; sprintf(n, &quot;/a%lu.raw&quot;, (unsigned long)millis()); f = SD.open(n, FILE_WRITE); t0 = millis(); }
+  uint8_t buf[1024];
+  size_t n = i2s.readBytes((char *)buf, sizeof buf);       // 16 kHz, 16 bit, mono
+  f.write(buf, n);
+  if (millis() - t0 &gt; 60000) { String nome = f.name(); f.close(); Serial1.println(&quot;CLIP &quot; + nome); }
+}
+</code></pre>
+</div>
 
-  // 1. preso in mano
-  float a = sqrtf(ax*ax + ay*ay + az*az);
-  float w = sqrtf(gx*gx + gy*gy + gz*gz);
-  bool moving = w &gt; 40 || fabsf(a - lastA) &gt; 0.15;
-  lastA = a;
-  if (!moving &amp;&amp; w &lt; 5) {
-    if (!stillSince) stillSince = millis();
-    if (awake &amp;&amp; millis() - stillSince &gt; 30000) { awake = false; analogWrite(D6, 20); }
-  } else if (moving) {
-    if (!awake) { awake = true; analogWrite(D6, 255); buzz(); }
-    stillSince = 0;
-  }
-
-  // 2. dov'è il basso, con media mobile
-  fx += (ax - fx) * 0.25;
-  fy += (ay - fy) * 0.25;
-  float m = sqrtf(fx*fx + fy*fy);               // 1 = schermo verticale, 0 = piatto
-  if (flat &amp;&amp; m &gt; 0.45) flat = false;           // sin 27°
-  else if (!flat &amp;&amp; m &lt; 0.31) flat = true;      // sin 18°
-  if (flat) return;                              // piatto: la UI resta com'era
-
-  // 3. angolo della UI: il "giù" dello schermo è (-fx, -fy)
-  int target = (int)lroundf(-atan2f(-fy, -fx) * 57.2958f - 90);
-  int d = ((target - shown) % 360 + 540) % 360 - 180;
-  if (abs(d) &gt;= 4) {
-    shown = (shown + d + 360) % 360;
-    drawUI();
-    ui.pushRotated(shown);                       // orario, attorno al centro
-  }
-}</code></pre>
-  <p class="mu">Il codice usa solo funzioni che esistono nelle tre librerie (<code>readFloatAccelX</code>, <code>pushRotated</code>, <code>setWaveform</code>), ma non l'ho compilato né provato su un pin vero. La retroilluminazione su D6 con <code>analogWrite</code> va controllata con lo schema del Round Display.</p>
+<div class="card warn reveal">
+  <h3>Da provare</h3>
+  <p>Non ho compilato né provato questo codice su un pin vero. Usa le funzioni degli esempi Waveshare e dei pacchetti Espressif e i registri dal foglio dati ST e TI, ma la rotazione di LVGL a 466x466 potrebbe essere lenta: se scatta, ruota solo a passi di 15° o abbassa la frequenza.</p>
 </div>
 
 <div class="card reveal">
   <h3>Prova veloce</h3>
   <ol class="steps">
-    <li>Carica prima l'esempio <code>I2C_Scanner</code>: deve vedere 0x2E (touch), 0x51 (orologio), 0x5A (vibrazione) e 0x6A (IMU).</li>
-    <li>Stampa ax, ay, az sul monitor seriale. Pin sul dorso, schermo in su: circa 0, 0, 1. In verticale con la punta in alto: ay circa 1. Se è −1, metti <code>SY = -1</code>.</li>
+    <li>Sul monitor seriale deve comparire <code>IMU WHO_AM_I = 0x6A</code>. Se esce 0x00, controlla i fili SDA e SCL sulla presa a 12 pin.</li>
+    <li>Pin sul dorso, schermo in su: l'accelerometro legge circa 0, 0, 1 g. In verticale con la punta in alto: Y circa 1. Se è −1, metti <code>SY = -1</code>.</li>
     <li>Gira il pin come un volante: la scritta deve restare orizzontale. Se gira al contrario, cambia segno a <code>SX</code>.</li>
+    <li>Sposta l'interruttore: la spia verde si spegne, sullo schermo compare "privacy" e il XIAO smette di scrivere sulla seriale.</li>
   </ol>
 </div>
 </section>
