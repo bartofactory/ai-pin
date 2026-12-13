@@ -426,7 +426,7 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 <div class="card warn reveal">
 <ul>
   <li><b>Due processori:</b> con i sensori accesi lavorano sia la scheda AMOLED sia il XIAO, e la batteria da 200 mAh dura meno. Con l'interruttore spento il XIAO consuma zero.</li>
-  <li><b>Il XIAO a batteria bassa:</b> riceve la tensione della batteria meno il diodo; sotto circa 3,5 V può spegnersi (stima). Da misurare.</li>
+  <li><b>Il XIAO a batteria bassa:</b> prende la batteria dai suoi pad, senza diodo; dovrebbe reggere fino a circa 3,2 V come la scheda AMOLED (stima). Da misurare con la batteria quasi scarica.</li>
   <li><b>Le posizioni dei componenti sul retro della scheda AMOLED</b> le ho prese dalle foto Waveshare: misura l'altezza delle prese col calibro prima di stampare.</li>
   <li><b>In piedi è leggero</b> (circa 27 g, stima): un tocco deciso sullo schermo lo fa cadere all'indietro. Un adesivo antiscivolo sul taglio aiuta.</li>
   <li><b>Il modulo IMU</b> deve stare in 12 x 10 mm e il DRV2605L in 8 x 10. I moduli cinesi cambiano da banco a banco: misurali prima di comprarli.</li>
@@ -438,7 +438,7 @@ td.s{color:var(--wa)}td.f{color:#7cc4ff}
 
 <a class="back" href="3d.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg><span><b>Il 3D</b><small>Pezzi, sul tavolo, UI dritta</small></span></a>
 <a class="back" href="lista.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/></svg><span><b>Lista della spesa</b><small>Gli stessi pezzi, da spuntare</small></span></a>
-<a class="back" href="firmware.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg><span><b>Guida</b><small>Firmware dell'IMU: preso in mano e UI dritta</small></span></a>
+<a class="back" href="firmware.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg><span><b>Firmware</b><small>IMU, notifiche, interruttore della privacy</small></span></a>
 <footer>Fonti: documentazione e disegno quotato Waveshare ESP32-S3-Touch-AMOLED-1.32 (pin, misure, tabella delle schede AMOLED), esempi Arduino Waveshare, modello 3D Seeed XIAO ESP32S3 Sense (STEP), wiki Seeed XIAO ESP32S3, scheda ST LSM6DS3TR-C. Le stime sono segnate.</footer>
 </main>
 <script src="pin.js"></script>
