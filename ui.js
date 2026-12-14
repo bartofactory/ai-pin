@@ -6,8 +6,8 @@ const TABS=[
  ["lista.html","Lista",'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/>'],
  ["mappa.html","Mappa",'<path d="M12 21.5s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/>'],
  ["assemblaggio.html","Guida",'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/>']];
-const GUIDA=["assemblaggio.html","firmware.html","mercato.html"];
-const NAMES={"index.html":"Il progetto","3d.html":"Modello 3D","lista.html":"Lista della spesa","mappa.html":"Dove comprare","assemblaggio.html":"Montaggio","firmware.html":"Firmware","mercato.html":"Il mercato"};
+const GUIDA=["assemblaggio.html","schema.html","firmware.html","mercato.html"];
+const NAMES={"index.html":"Il progetto","3d.html":"Modello 3D","lista.html":"Lista della spesa","mappa.html":"Dove comprare","assemblaggio.html":"Montaggio","schema.html":"Schema elettrico","firmware.html":"Firmware","mercato.html":"Il mercato"};
 let cur=(location.pathname.split("/").pop()||"index.html");if(!/\.html$/.test(cur))cur="index.html";
 const tb=document.createElement("header");tb.className="topbar";
 tb.innerHTML=`<a class="brand" href="index.html"><i></i>AI Pin</a><span class="pg">${NAMES[cur]||""}</span>`;
@@ -18,7 +18,7 @@ nav.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linear
 document.body.appendChild(nav);
 // sotto-sezioni della guida
 if(GUIDA.includes(cur)){const m=document.querySelector("main");if(m){const s=document.createElement("div");s.className="seg2 guidesub";
- s.innerHTML=[["assemblaggio.html","Montaggio"],["firmware.html","Firmware"],["mercato.html","Mercato"]].map(([h,t])=>`<a href="${h}"${h===cur?' class="on"':""}>${t}</a>`).join("");m.prepend(s)}}
+ s.innerHTML=[["assemblaggio.html","Montaggio"],["schema.html","Schema"],["firmware.html","Firmware"],["mercato.html","Mercato"]].map(([h,t])=>`<a href="${h}"${h===cur?' class="on"':""}>${t}</a>`).join("");m.prepend(s)}}
 addEventListener("scroll",()=>tb.classList.toggle("sc",scrollY>8),{passive:true});
 const els=document.querySelectorAll("main .card, main h2, main .box, main .rvx, main figure");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
